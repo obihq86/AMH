@@ -14331,8 +14331,8 @@ export default function App({ cloudSyncEnabled = true } = {}) {
                           <span className="text-[9px] font-bold text-slate-400">— এই বোর্ডের খোলা সেটিংস</span>
                           <span className="flex-1 border-b border-dashed border-slate-400/50" />
                         </div>
-                        <div className="grid grid-cols-1 sm:grid-cols-[auto_auto] sm:justify-start gap-2.5 text-[11px]">
-                                <div className="tv-quad col-span-full grid grid-cols-1 gap-2.5">
+                        <div className="grid grid-cols-1 gap-2.5 text-[11px]">
+                                <div className="tv-quad col-span-full flex flex-col gap-2.5">
                                   {/* প্যানেল দেখান — পিল টগল */}
                                   <div className={TV_FIELD_BOX}>
                                     {tvFieldLabel(LayoutGrid, 'প্যানেল দেখান')}
@@ -14383,7 +14383,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
                                   </div>
                                 </div>
                                 {/* উপাদান-ভিত্তিক চেইন এডিটর (১ প্যানেল → ২ উপাদান → ৩ মান) */}
-                                <div className={TV_FIELD_BOX + " min-[1100px]:w-[480px] min-[1100px]:shrink-0"}>
+                                <div className={TV_FIELD_BOX + " w-full"}>
                                   {tvFieldLabel(MousePointerClick, 'উপাদান কাস্টমাইজ', '১ প্যানেল → ২ উপাদান → ৩ মান')}
                                   <div className="flex flex-wrap items-center gap-1.5 mb-1.5">
                                     <span className={tvStepNum(!!tvChainSel[n]?.panel)}>১</span>
@@ -14424,7 +14424,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
                                   })()}
                                 </div>
                                 {/* প্যানেল-ডিজাইন চেইন (১ প্যানেল → ২ টার্গেট → ৩ ফিল/ইফেক্ট — একাধিক ইফেক্ট স্ট্যাক করা যায়) */}
-                                <div className={TV_FIELD_BOX + " min-[1100px]:w-[480px] min-[1100px]:shrink-0"}>
+                                <div className={TV_FIELD_BOX + " w-full"}>
                                   {tvFieldLabel(Layers, 'প্যানেল ডিজাইন', '২–৩ ইফেক্ট একসাথে — ১ম নিচে, শেষেরটা সবার উপরে')}
                                   <div className="flex flex-wrap items-center gap-1.5 mb-1.5">
                                     <span className={tvStepNum(!!tvDesignSel[n]?.panel)}>১</span>
