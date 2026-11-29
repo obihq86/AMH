@@ -923,7 +923,7 @@ html.amh-screen-rotation-active #root > div {
 @media (max-width: 639px) { .amh-wm { display: none !important; } }
 
 /* ===== Liquid glass + vibrant mesh — content surfaces only; Dark Gold and fixed navigation stay untouched ===== */
-.amh-t-aurora { --amh-glass-tint:#7C3AED; --amh-glass-surface:rgba(255,255,255,.28); --amh-glass-sub:rgba(255,255,255,.20); --amh-glass-line:rgba(255,255,255,.65); }
+.amh-t-aurora { --amh-glass-tint:#14b8a6; --amh-glass-surface:rgba(255,255,255,.68); --amh-glass-sub:rgba(240,253,250,.58); --amh-glass-line:rgba(20,184,166,.30); }
 .amh-t-mesh { --amh-glass-tint:#d946ef; --amh-glass-surface:rgba(255,255,255,.70); --amh-glass-sub:rgba(253,244,255,.60); --amh-glass-line:rgba(217,70,239,.30); }
 .amh-t-auroraglass { --amh-glass-tint:#10b981; --amh-glass-surface:rgba(255,255,255,.64); --amh-glass-sub:rgba(236,253,245,.56); --amh-glass-line:rgba(16,185,129,.30); }
 .amh-t-immersive { --amh-glass-tint:#06b6d4; --amh-glass-surface:rgba(255,255,255,.68); --amh-glass-sub:rgba(240,249,255,.58); --amh-glass-line:rgba(6,182,212,.30); }
@@ -4788,15 +4788,15 @@ export default function App({ cloudSyncEnabled = true } = {}) {
     if (activeTheme === 'aurora-ui') {
       return {
         id: 'aurora-ui',
-        wrapper: 'min-h-screen bg-[#F2EFE9] bg-[radial-gradient(at_0%_0%,rgba(139,92,246,0.1)_0,transparent_50%),radial-gradient(at_100%_0%,rgba(45,212,191,0.1)_0,transparent_50%),radial-gradient(at_50%_100%,rgba(253,164,175,0.1)_0,transparent_50%)] text-slate-900',
-        header: 'bg-white/28 backdrop-blur-[24px] backdrop-saturate-[1.8] border-b border-white/65 text-[#18181B] shadow-[0_4px_16px_rgba(0,0,0,0.04)] relative sm:sticky sm:top-0 z-40',
-        brandBox: 'w-full sm:w-auto bg-white rounded-[9999px] text-[#18181B] border-none px-5 py-2.5 shadow-[0_6px_16px_rgba(0,0,0,0.06)] ring-1 ring-black/5 transition-all duration-300',
-        brandSubtext: 'text-slate-500',
-        brandDot: 'bg-violet-500 shadow-violet-500 shadow-lg animate-pulse',
-        card: 'bg-white/28 backdrop-blur-[24px] backdrop-saturate-[1.8] border border-white/65 rounded-[24px] text-slate-900 shadow-[inset_1.5px_1.5px_2px_rgba(255,255,255,0.9),inset_-1.5px_-1.5px_3px_rgba(255,255,255,0.3),0_18px_38px_-12px_rgba(15,23,42,0.08)]',
-        subCard: 'bg-white/28 backdrop-blur-[24px] backdrop-saturate-[1.8] border border-white/65 rounded-[16px] text-slate-900 shadow-[inset_1.5px_1.5px_2px_rgba(255,255,255,0.9),inset_-1.5px_-1.5px_3px_rgba(255,255,255,0.3),0_10px_20px_-8px_rgba(15,23,42,0.05)]',
-        input: 'bg-white rounded-[9999px] border-none text-[#18181B] placeholder-slate-400 shadow-[0_6px_16px_rgba(0,0,0,0.06)] focus:ring-2 focus:ring-violet-500/20 rounded-[9999px]',
-        buttonPrimary: 'bg-gradient-to-r from-[#7C3AED] to-[#6366F1] text-white font-bold rounded-[9999px] shadow-[0_10px_24px_-4px_rgba(124,58,237,0.35),inset_0_1.5px_2px_rgba(255,255,255,0.7)] hover:opacity-90 active:scale-[0.98] transition',
+        wrapper: 'min-h-screen bg-gradient-to-br from-[#E2F7F4] via-[#EEF9F6] to-[#E3EFFB] text-slate-800',
+        header: 'bg-gradient-to-r from-[#005C53] via-[#042940] to-[#0D3B66] border-b border-cyan-400/40 text-cyan-50 shadow-xl shadow-teal-950/20 relative sm:sticky sm:top-0 z-40',
+        brandBox: 'w-full sm:w-auto bg-[#042940]/80 text-cyan-50 border-cyan-400/40 backdrop-blur-xl border rounded-2xl sm:rounded-3xl px-4 sm:px-5 py-3 sm:py-2.5 shadow-xl ring-1 ring-cyan-300/20 transition-all duration-300',
+        brandSubtext: 'text-cyan-200',
+        brandDot: 'bg-emerald-300 shadow-emerald-300 shadow-md animate-pulse',
+        card: 'bg-white/95 backdrop-blur-md border border-teal-200/90 rounded-2xl sm:rounded-3xl text-slate-800 shadow-[0_12px_32px_rgba(4,41,64,0.09),0_0_15px_rgba(0,92,83,0.06)]',
+        subCard: 'bg-gradient-to-br from-[#EEFAF8] to-[#EAF2FA] border border-teal-200/70 rounded-2xl text-slate-800',
+        input: 'bg-white border border-teal-300 text-slate-800 placeholder-teal-600/40 focus:ring-2 focus:ring-teal-500 focus:border-cyan-500 rounded-xl shadow-xs',
+        buttonPrimary: 'bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 hover:from-emerald-700 hover:to-cyan-700 active:scale-[0.98] text-white font-bold rounded-xl transition shadow-lg shadow-teal-600/25',
         navActive: 'bg-white text-teal-950 shadow-sm font-black ring-1 ring-cyan-400',
         navInactive: 'text-cyan-100 hover:bg-white/10',
         badgeChild: 'bg-gradient-to-br from-cyan-600 to-blue-600 text-white font-black shadow-xs',
@@ -4894,29 +4894,29 @@ export default function App({ cloudSyncEnabled = true } = {}) {
     if (activeTheme === 'aurora-glassmorphism-ui') {
       return {
         id: 'aurora-glassmorphism-ui',
-        wrapper: 'min-h-screen bg-gradient-to-br from-emerald-50 via-teal-50 to-indigo-50 text-slate-900',
-        header: 'bg-white/70 backdrop-blur-3xl backdrop-saturate-[2] border-b border-white/80 text-slate-900 shadow-[0_4px_30px_rgba(0,0,0,0.05)] relative sm:sticky sm:top-0 z-40',
-        brandBox: 'w-full sm:w-auto bg-white/60 text-emerald-900 border-white/80 backdrop-blur-2xl border rounded-2xl sm:rounded-3xl px-4 py-3 shadow-[0_8px_32px_rgba(13,148,136,0.1),inset_0_1px_1px_rgba(255,255,255,0.9)] ring-1 ring-white/50',
-        brandSubtext: 'text-emerald-700/80',
-        brandDot: 'bg-emerald-400 shadow-emerald-400 shadow-lg animate-pulse',
-        card: 'bg-white/70 backdrop-blur-2xl backdrop-saturate-[1.9] border border-white/80 rounded-2xl sm:rounded-3xl text-slate-900 shadow-[0_20px_50px_rgba(4,41,64,0.12),inset_0_1px_1px_rgba(255,255,255,0.8),inset_0_-1px_1px_rgba(0,0,0,0.05),inset_0_0px_1px_rgba(4,41,64,0.12),inset_0_-1px_1px_rgba(0,0,0,0.06)]',
-        subCard: 'bg-white/55 backdrop-blur-xl backdrop-saturate-[1.7] border border-white/70 rounded-2xl text-slate-900 shadow-[inset_0_1px_3px_rgba(255,255,255,0.9),inset_0_-1px_1px_rgba(0,0,0,0.05),inset_0_-1px_1px_rgba(0,0,0,0.03)]',
-        input: 'bg-white/60 backdrop-blur-xl border border-white/80 text-slate-900 placeholder-slate-400 focus:ring-2 focus:ring-emerald-400/50 rounded-xl shadow-[inset_0_1px_2px_rgba(0,0,0,0.05)]',
-        buttonPrimary: 'bg-gradient-to-r from-emerald-500/90 via-teal-500/90 to-indigo-500/90 backdrop-blur-md hover:from-emerald-600 hover:to-indigo-600 text-white font-bold rounded-xl transition shadow-[0_10px_25px_rgba(20,184,166,0.25),inset_0_1px_1px_rgba(255,255,255,0.4)]',
-        navActive: 'bg-white/80 backdrop-blur-xl text-teal-950 shadow-[0_8px_20px_rgba(0,0,0,0.05)] font-black ring-1 ring-white/60',
-        navInactive: 'text-cyan-800 hover:bg-white/20 backdrop-filter backdrop-blur-sm',
-        badgeChild: 'bg-gradient-to-r from-purple-600/80 to-pink-600/80 backdrop-blur-md text-white font-black shadow-[0_4px_15px_rgba(217,70,239,0.2)]',
-        badgeGen: 'bg-gradient-to-r from-emerald-600/80 to-teal-600/80 backdrop-blur-md text-white font-black shadow-[0_4px_15px_rgba(16,185,129,0.2)]',
+        wrapper: 'min-h-screen bg-gradient-to-br from-[#DCFCE7] via-[#E0F2FE] to-[#F3E8FF] text-slate-800',
+        header: 'bg-gradient-to-r from-emerald-600/85 via-teal-600/85 to-indigo-600/85 backdrop-blur-2xl backdrop-saturate-150 border-b border-white/40 text-white shadow-xl shadow-teal-900/15 relative sm:sticky sm:top-0 z-40',
+        brandBox: 'w-full sm:w-auto bg-white/20 text-white border-white/40 backdrop-blur-2xl border rounded-2xl sm:rounded-3xl px-4 sm:px-5 py-3 sm:py-2.5 shadow-[0_8px_32px_rgba(0,0,0,0.15),inset_0_1px_2px_rgba(255,255,255,0.5)] ring-1 ring-white/30 transition-all duration-300',
+        brandSubtext: 'text-cyan-100',
+        brandDot: 'bg-cyan-300 shadow-cyan-300 shadow-lg animate-pulse',
+        card: 'bg-white/85 backdrop-blur-xl border border-white/90 rounded-2xl sm:rounded-3xl text-slate-800 shadow-[0_12px_40px_rgba(13,148,136,0.09),0_4px_16px_rgba(99,102,241,0.05),inset_0_1px_1px_rgba(255,255,255,0.9)]',
+        subCard: 'bg-white/65 backdrop-blur-lg border border-white/80 rounded-2xl text-slate-800 shadow-[inset_0_1px_2px_rgba(255,255,255,0.95)]',
+        input: 'bg-white/90 backdrop-blur-md border border-teal-200 text-slate-800 placeholder-slate-400 focus:ring-2 focus:ring-teal-400 focus:border-cyan-400 rounded-xl shadow-xs',
+        buttonPrimary: 'bg-gradient-to-r from-emerald-500 via-teal-500 to-indigo-500 hover:from-emerald-600 hover:to-indigo-600 active:scale-[0.98] text-white font-bold rounded-xl transition shadow-[0_8px_20px_rgba(20,184,166,0.3),inset_0_1px_1px_rgba(255,255,255,0.4)]',
+        navActive: 'bg-white/90 backdrop-blur-md text-teal-950 shadow-md font-black ring-1 ring-cyan-400',
+        navInactive: 'text-cyan-100 hover:bg-white/15',
+        badgeChild: 'bg-gradient-to-r from-purple-500 to-pink-500 text-white font-black shadow-xs',
+        badgeGen: 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-black shadow-xs',
         borderGen: 'border-l-teal-500',
         borderChild: 'border-l-purple-500',
-        dateActive: 'bg-gradient-to-r from-teal-600/90 to-indigo-600/90 backdrop-blur-sm text-white border-white/50 ring-1 ring-white/40 shadow-[0_6px_18px_rgba(13,148,136,0.25)] font-bold',
-        submitButton: 'bg-gradient-to-r from-emerald-500/90 via-teal-500/90 to-indigo-500/90 backdrop-blur-md hover:from-emerald-600 hover:to-indigo-600 text-white font-bold active:scale-95 disabled:opacity-40 shadow-[0_10px_28px_rgba(20,184,166,0.28),inset_0_1px_1px_rgba(255,255,255,0.4)] border border-white/50',
-        bottomNav: 'bg-white/60 backdrop-blur-2xl backdrop-saturate-[1.8] text-emerald-900 border-t border-white/60 shadow-[0_-8px_30px_rgba(4,41,64,0.06)]',
-        presetActive: 'bg-gradient-to-r from-teal-600/90 to-indigo-600/90 backdrop-blur-sm text-white border-white/50 ring-1 ring-white/40 shadow-[0_6px_18px_rgba(13,148,136,0.25)] font-bold',
-        quickSymBtn: 'bg-white/55 backdrop-blur-md hover:bg-white/80 text-teal-950 border-white/70 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]',
-        accentBadge: 'bg-white/65 backdrop-blur-md text-teal-900 border-white/70 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]',
-        settingsBorder: 'border-white/70',
-        settingsText: 'text-emerald-800',
+        dateActive: 'bg-gradient-to-r from-teal-600 to-indigo-600 text-white border-teal-700 ring-1 ring-cyan-300 shadow-sm font-bold',
+        submitButton: 'bg-gradient-to-r from-emerald-500 via-teal-500 to-indigo-500 hover:from-emerald-600 hover:to-indigo-600 text-white font-bold active:scale-95 disabled:opacity-40 shadow-lg shadow-teal-500/30 border border-white/50',
+        bottomNav: 'bg-gradient-to-r from-emerald-700/[0.03] via-teal-700/[0.03] to-indigo-800/[0.03] backdrop-blur-md text-white',
+        presetActive: 'bg-gradient-to-r from-teal-600 to-indigo-600 text-white border-teal-700 shadow-sm font-bold',
+        quickSymBtn: 'bg-white/80 hover:bg-white text-teal-950 border-teal-200/80 shadow-2xs',
+        accentBadge: 'bg-white/85 text-teal-900 border-teal-200/80',
+        settingsBorder: 'border-teal-300/80',
+        settingsText: 'text-teal-800',
         // TV Mood — Aurora Glassmorphism
         tvHeaderBanner: 'bg-gradient-to-br from-emerald-950/92 via-teal-950/88 to-indigo-950/94 backdrop-blur-2xl border border-white/25 ring-1 ring-white/10 shadow-[0_22px_60px_-18px_rgba(16,185,129,0.45),0_8px_20px_-10px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.30)]',
         tvClockCard: 'bg-white/10 backdrop-blur-2xl border border-white/40 text-cyan-50 shadow-[0_0_25px_rgba(6,182,212,0.35)]',
@@ -13922,16 +13922,14 @@ export default function App({ cloudSyncEnabled = true } = {}) {
         {/* Settings Panel */}
         {activeTab === 'settings' && (
           <SpotlightCard className="max-w-2xl mx-auto">
-          <div className={`${themeStyles.card} bg-emerald-50/45 backdrop-blur-xl border border-white/60 shadow-2xl shadow-emerald-900/10 rounded-[32px] p-6 space-y-5 relative overflow-hidden`}>
-            {/* Glass Shine Effect */}
-            <div className="absolute -top-24 -left-24 w-48 h-48 bg-white/20 blur-3xl rounded-full pointer-events-none" />
-            <div className="absolute -bottom-24 -right-24 w-48 h-48 bg-emerald-200/20 blur-3xl rounded-full pointer-events-none" />
+          <div className={`${themeStyles.card} p-6 space-y-5`}>
+              {/* TV বোর্ড কনফিগারেশন — শুধুমাত্র এডমিনের জন্য (সেটিংস প্যানেলে) */}
 
-            <div className="relative z-10 space-y-5">
+
               {/* মোবাইল অ্যাপ (PWA) ইনস্টল */}
               {!pwaInstalled && (
                 <SpotlightCard variant="sub">
-                  <div className="bg-white/28 backdrop-blur-[24px] backdrop-saturate-[1.8] border border-white/65 rounded-[16px] text-slate-900 shadow-[inset_1.5px_1.5px_2px_rgba(255,255,255,0.9),inset_-1.5px_-1.5px_3px_rgba(255,255,255,0.3),0_10px_20px_-8px_rgba(15,23,42,0.05)] bg-white/[0.02] p-4 space-y-2">>
+                  <div className={`${themeStyles.subCard} p-4 space-y-2`}>
                     <div className="flex items-center gap-2">
                       <span className="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
                         <Download className="w-4 h-4" />
@@ -14334,7 +14332,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
                           <span className="flex-1 border-b border-dashed border-slate-400/50" />
                         </div>
                         <div className="grid grid-cols-1 sm:grid-cols-[auto_auto] sm:justify-start gap-2.5 text-[11px]">
-                                <div className="tv-quad col-span-full grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                <div className="tv-quad col-span-full grid grid-cols-1 gap-2.5">
                                   {/* প্যানেল দেখান — পিল টগল */}
                                   <div className={TV_FIELD_BOX}>
                                     {tvFieldLabel(LayoutGrid, 'প্যানেল দেখান')}
@@ -15050,14 +15048,13 @@ export default function App({ cloudSyncEnabled = true } = {}) {
           }}
           className="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center p-2 sm:p-4 animate-fadeIn cursor-pointer"
         >
-          <SpotlightCard className="w-[96vw] max-w-6xl xl:max-w-7xl h-[92vh] max-h-[94vh]">
+          <SpotlightCard dark className="w-[96vw] max-w-6xl xl:max-w-7xl h-[92vh] max-h-[94vh]">
           <div
             onClick={(e) => e.stopPropagation()}
-            className="cursor-default bg-white text-slate-900 w-full h-full p-4 sm:p-6 shadow-2xl flex flex-col border-2 border-amber-400 rounded-3xl overflow-hidden"
-            data-select-ask-modal="true"
+            className="cursor-default bg-slate-900 text-white w-full h-full p-4 sm:p-6 shadow-2xl flex flex-col border-2 border-amber-400 rounded-3xl overflow-hidden"
           >
             {/* Modal Header */}
-            <div className="flex items-center justify-between border-b border-slate-300 pb-3 shrink-0">
+            <div className="flex items-center justify-between border-b border-slate-700 pb-3 shrink-0">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center border border-amber-400/40 shadow-inner">
                   <MousePointerClick className="w-5 h-5" />
@@ -15071,7 +15068,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
                       সক্রিয়
                     </span>
                   </h3>
-                  <p className="text-xs text-slate-700">
+                  <p className="text-xs text-slate-400">
                     {selectedElementsList.length > 1
                       ? 'নির্বাচিত উপাদানগুলোর জন্য সমন্বিত পরিবর্তনের নির্দেশ লিখুন বা ১০০টি প্রিসেট থেকে বেছে নিন'
                       : 'সহজে পড়তে ও দ্রুত সিলেক্ট করতে সর্বোচ্চ বড় আকারের প্যানেলে সাজানো প্রম্পট জেনারেটর'}
@@ -15096,11 +15093,11 @@ export default function App({ cloudSyncEnabled = true } = {}) {
               {/* বাম পাশ: ১০০টি প্রিসেট ব্রাউজার */}
               <div className="lg:col-span-7 flex flex-col space-y-2.5 h-full min-h-0">
                 <div className="flex items-center justify-between gap-2 flex-wrap shrink-0">
-                  <label className="block text-xs font-black text-slate-700 flex items-center gap-1.5">
-                    <span className="text-amber-600">⚡</span>
+                  <label className="block text-xs font-black text-slate-200 flex items-center gap-1.5">
+                    <span className="text-amber-400">⚡</span>
                     <span>দ্রুত প্রিসেট নির্দেশ ব্রাউজার (এক ক্লিকে যোগ করুন):</span>
                   </label>
-                  <span className="text-[10px] bg-amber-500/20 text-amber-700 font-extrabold px-2.5 py-0.5 rounded-full border border-amber-400/30 shadow-xs">
+                  <span className="text-[10px] bg-amber-500/20 text-amber-300 font-extrabold px-2.5 py-0.5 rounded-full border border-amber-400/30 shadow-xs">
                     মোট ১০০টি প্রিসেট
                   </span>
                 </div>
@@ -15177,9 +15174,9 @@ export default function App({ cloudSyncEnabled = true } = {}) {
                 </div>
 
                 {/* স্ক্রোলেবল গ্রিড ব্রাউজার */}
-                <div className="flex-1 overflow-y-auto pr-1 rounded-2xl border border-slate-300 p-2 bg-slate-50 space-y-1.5 min-h-[200px]">
+                <div className="flex-1 overflow-y-auto pr-1 rounded-2xl border border-slate-800 p-2 bg-slate-950/60 space-y-1.5 min-h-[200px]">
                   {filteredPresetsList.length === 0 ? (
-                    <div className="text-center py-10 text-xs text-slate-700 space-y-1">
+                    <div className="text-center py-10 text-xs text-slate-400 space-y-1">
                       <p>কোনো প্রিসেট পাওয়া যায়নি</p>
                       <button
                         type="button"
@@ -15189,7 +15186,6 @@ export default function App({ cloudSyncEnabled = true } = {}) {
                         সবগুলো প্রিসেট দেখুন
                       </button>
                     </div>
-
                   ) : (
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                       {filteredPresetsList.map((p) => (
@@ -15214,7 +15210,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
                             </span>
                             <Plus className="w-3.5 h-3.5 text-amber-400 opacity-60 group-hover:opacity-100 shrink-0 transition" />
                           </div>
-                          <p className="text-[10px] text-slate-700 line-clamp-2 leading-relaxed font-normal">
+                          <p className="text-[10px] text-slate-400 line-clamp-2 leading-relaxed font-normal">
                             {p.prompt}
                           </p>
                         </button>
