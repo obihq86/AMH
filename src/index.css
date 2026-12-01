@@ -152,115 +152,10 @@ textarea {
   outline-offset: 2px;
 }
 
-/* নতুন সিরিয়াল কার্ড: cursor-following multicolor border reveal */
-.spotlight-card {
-  /* Glow radius, peak intensity and border thickness are adjusted here. */
-  --glow-radius: 220px;
-  --glow-intensity: 0.75;
-  --border-width: 2px;
-  --card-radius: 24px;
-  --mouse-x: 50%;
-  --mouse-y: 50%;
-  position: relative;
-  isolation: isolate;
-  padding: var(--border-width);
-  border-radius: var(--card-radius);
-  background: rgb(100 116 139 / 28%);
-  box-shadow: 0 12px 32px rgb(15 23 42 / 10%);
-}
-
-.spotlight-card::before {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  inset: 0;
-  border-radius: inherit;
-  background: #808080;
-  -webkit-mask-image: radial-gradient(
-    var(--glow-radius) circle at var(--mouse-x) var(--mouse-y),
-    rgb(0 0 0 / var(--glow-intensity)) 0%,
-    rgb(0 0 0 / 65%) 35%,
-    transparent 75%
-  );
-  mask-image: radial-gradient(
-    var(--glow-radius) circle at var(--mouse-x) var(--mouse-y),
-    rgb(0 0 0 / var(--glow-intensity)) 0%,
-    rgb(0 0 0 / 65%) 35%,
-    transparent 75%
-  );
-  opacity: 0;
-  transition: opacity 240ms ease-out;
-  pointer-events: none;
-}
-
-.spotlight-card.is-glowing::before,
-.spotlight-card:focus-within::before {
-  opacity: 1;
-}
-
-.spotlight-card__surface {
-  position: relative;
-  z-index: 1;
-  overflow: hidden;
-  border: 0 !important;
-  border-radius: calc(var(--card-radius) - var(--border-width));
-}
-
-/* কিউয়ের রোগীর কার্ড: radial spotlight, gentle lift এবং keyboard focus */
-.queue-spotlight-card {
-  --mouse-x: 50%;
-  --mouse-y: 50%;
-  position: relative;
-  isolation: isolate;
-  padding: 1.5px;
-  border-radius: 18px;
-  background: rgb(100 116 139 / 20%);
-  box-shadow: 0 8px 24px rgb(15 23 42 / 7%);
-  transition: box-shadow 300ms ease;
-}
-
-.queue-spotlight-card::before {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  inset: -1px;
-  border-radius: inherit;
-  background: radial-gradient(
-    110px circle at var(--mouse-x) var(--mouse-y),
-    #808080 0%,
-    rgb(128 128 128 / 0.5) 45%,
-    transparent 100%
-  );
-  opacity: 0;
-  transition: opacity 300ms ease;
-  pointer-events: none;
-}
-
-.queue-spotlight-card:hover {
-  box-shadow: 0 18px 38px rgb(15 23 42 / 14%);
-}
-
-.queue-spotlight-card:hover::before,
-.queue-spotlight-card:focus-within::before {
-  opacity: 1;
-}
-
-/* কিবোর্ডে নির্বাচিত রোগী-প্যানেল: পুরো কার্ড ডার্ক গ্রে */
-.queue-spotlight-card.is-selected {
+/* কিবোর্ডে নির্বাচিত রোগী-প্যানেল */
+.queue-card-selected {
   background: rgb(51 65 85 / 94%);
   box-shadow: 0 12px 30px rgb(15 23 42 / 24%);
-}
-
-.queue-spotlight-card.is-selected::before {
-  opacity: 0;
-}
-
-.queue-spotlight-card__surface {
-  position: relative;
-  z-index: 1;
-  height: 100%;
-  overflow: hidden;
-  border-radius: 16.5px;
 }
 
 /* মোবাইলে ট্যাপ বিলম্ব কমানো */
@@ -405,8 +300,6 @@ a,
   }
 }
 
-
-
 /* ===== Glider Slide Transition & Motion-39 ===== */
 .amh-bottomnav-inner {
   position: relative;
@@ -478,3 +371,141 @@ a,
 .toggle-input:checked + .toggle .toggle-icon.on { fill: #fff; }
 .toggle-icon.off { fill: rgba(255, 255, 255, 0.7); }
 .toggle-input:checked + .toggle .toggle-icon.off { fill: var(--active-color); }
+
+/* ===== 3D Iridescent Liquid Glass Panel (Ultra Glossy & Clean) ===== */
+.spotlight-card:has(.liquid-glass-3d-panel) {
+  background: transparent !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+.spotlight-card:has(.liquid-glass-3d-panel)::before {
+  display: none !important;
+}
+
+div.liquid-glass-3d-panel,
+.spotlight-card__surface.liquid-glass-3d-panel {
+  position: relative !important;
+  border-radius: 26px !important;
+  background-color: rgba(255, 255, 255, 0.35) !important;
+  background-image: 
+    radial-gradient(circle at 10% 15%, rgba(255, 138, 122, 0.92) 0%, transparent 48%),
+    radial-gradient(circle at 50% 45%, rgba(142, 108, 255, 0.85) 0%, transparent 60%),
+    radial-gradient(circle at 90% 88%, rgba(25, 225, 255, 0.95) 0%, transparent 52%) !important;
+  backdrop-filter: blur(28px) saturate(210%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(210%) !important;
+  border: none !important;
+  box-shadow:
+    /* ওপরের ও বাম পাশের উজ্জ্বল কাঁচের রিফ্লেকশন */
+    inset 0 2px 3px rgba(255, 255, 255, 0.98),
+    inset 6px 8px 16px rgba(255, 215, 205, 0.85),
+    /* নিচের ও ডান পাশের পুরু ৩ডি কাঁচের বিভেল ও রিফ্র্যাকশন */
+    inset -6px -8px 16px rgba(20, 220, 255, 0.95),
+    inset -2px -3px 6px rgba(130, 80, 255, 0.9),
+    inset 0 0 30px rgba(255, 255, 255, 0.45),
+    /* নিচে নরম রঙিন আভা (Soft Ambient Glow) */
+    0 16px 36px -10px rgba(125, 105, 225, 0.38),
+    0 4px 12px rgba(255, 255, 255, 0.6) !important;
+  overflow: hidden !important;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease !important;
+}
+
+div.liquid-glass-3d-panel:hover {
+  transform: translateY(-2px) !important;
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 1),
+    inset 7px 9px 18px rgba(255, 220, 210, 0.9),
+    inset -7px -9px 18px rgba(30, 230, 255, 1),
+    inset -2px -3px 7px rgba(135, 85, 255, 0.95),
+    inset 0 0 34px rgba(255, 255, 255, 0.5),
+    0 20px 42px -10px rgba(125, 105, 225, 0.45) !important;
+}
+
+/* চারপাশের চকচকে প্রিজম রিম বর্ডার */
+div.liquid-glass-3d-panel::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  border-radius: inherit !important;
+  padding: 2px !important;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 1) 0%,
+    rgba(255, 175, 205, 0.85) 32%,
+    rgba(155, 125, 255, 0.8) 65%,
+    rgba(75, 245, 255, 1) 100%
+  ) !important;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0) !important;
+  -webkit-mask-composite: xor !important;
+  mask-composite: exclude !important;
+  pointer-events: none !important;
+  z-index: 3 !important;
+}
+
+/* ওপরের বাম কোণার থ্রি-ডি স্পেকুলার গ্লসি হাইলাইট */
+div.liquid-glass-3d-panel::after {
+  content: "" !important;
+  position: absolute !important;
+  top: 7px !important;
+  left: 12px !important;
+  width: 48% !important;
+  height: 42% !important;
+  background: radial-gradient(ellipse at 25% 25%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.35) 45%, transparent 72%) !important;
+  border-radius: 50% !important;
+  filter: blur(3px) !important;
+  pointer-events: none !important;
+  z-index: 3 !important;
+}
+.spotlight-card:has(> .crystal-glass-panel) {
+  background: transparent !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  border: 0 !important;
+}
+
+.spotlight-card:has(> .crystal-glass-panel)::before {
+  display: none !important;
+}
+
+.crystal-glass-panel {
+  position: relative;
+  border-radius: 12px;
+  background: linear-gradient(
+    135deg,
+    rgba(139, 92, 246, 0.2) 0%,
+    rgba(15, 23, 42, 0.66) 55%,
+    rgba(34, 211, 238, 0.2) 100%
+  ) !important;
+  backdrop-filter: blur(18px) saturate(175%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(175%) !important;
+  border: 1px solid rgba(167, 139, 250, 0.52) !important;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.42),
+    0 6px 0 -2px rgba(15, 23, 42, 0.72),
+    0 10px 22px -6px rgba(56, 189, 248, 0.35) !important;
+  overflow: hidden;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.crystal-glass-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(255, 255, 255, 0.04) 48%,
+    transparent 52%
+  );
+  pointer-events: none;
+}
+
+.crystal-glass-panel:hover {
+  border-color: rgba(103, 232, 249, 0.78) !important;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.55),
+    0 6px 0 -2px rgba(15, 23, 42, 0.78),
+    0 12px 26px -6px rgba(34, 211, 238, 0.45) !important;
+}

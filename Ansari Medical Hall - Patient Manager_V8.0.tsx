@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useLayoutEffect, useRef, useMemo, useCallback } from 'react';
 import { createPortal } from 'react-dom';
-import { QueueSpotlightCard, SpotlightCard } from './src/components/SpotlightCard';
 import { GooeyToggle } from './src/components/GooeyToggle';
 import { usePatientVoiceCall } from './src/hooks/usePatientVoiceCall';
 import { THEMES, TRANSLATIONS } from './src/lib/theme';
@@ -373,23 +372,6 @@ html, body {
 .amh-t-plaingreen { --amh-card-edge:linear-gradient(135deg,rgba(22,163,74,.68),rgba(132,204,22,.52),rgba(13,148,136,.42)); }
 .amh-t-puffy { --amh-card-edge:linear-gradient(135deg,rgba(236,72,153,.64),rgba(167,139,250,.54),rgba(96,165,250,.42)); }
 .amh-t-sooti { --amh-card-edge:linear-gradient(135deg,rgba(180,83,9,.68),rgba(217,119,6,.54),rgba(190,24,93,.4)); }
-.amh-t-zomo { --amh-card-edge:linear-gradient(135deg,rgba(124,58,237,.68),rgba(99,102,241,.54),rgba(6,182,212,.42)); }
-.amh-theme-obsidian { --amh-card-edge:linear-gradient(135deg,rgba(139,124,246,.72),rgba(109,92,224,.55),rgba(196,181,253,.38)); }
-.amh-theme-neon { --amh-card-edge:linear-gradient(135deg,rgba(59,130,246,.72),rgba(99,102,241,.58),rgba(34,211,238,.4)); }
-:is(.amh-t-aurora,.amh-t-mesh,.amh-t-auroraglass,.amh-t-immersive,.amh-t-organic,.amh-t-dental,.amh-t-luxefrost,.amh-t-plaingreen,.amh-t-puffy,.amh-t-sooti,.amh-t-zomo,.amh-theme-obsidian,.amh-theme-neon) .spotlight-card {
-  background:var(--amh-card-edge) !important;
-  box-shadow:0 14px 34px rgba(15,23,42,.12),0 0 20px rgba(99,102,241,.06);
-  transition:box-shadow 240ms ease;
-}
-:is(.amh-t-aurora,.amh-t-mesh,.amh-t-auroraglass,.amh-t-immersive,.amh-t-organic,.amh-t-dental,.amh-t-luxefrost,.amh-t-plaingreen,.amh-t-puffy,.amh-t-sooti,.amh-t-zomo,.amh-theme-obsidian,.amh-theme-neon) .spotlight-card--sub {
-  box-shadow:0 8px 22px rgba(15,23,42,.08);
-}
-:is(.amh-t-aurora,.amh-t-mesh,.amh-t-auroraglass,.amh-t-immersive,.amh-t-organic,.amh-t-dental,.amh-t-luxefrost,.amh-t-plaingreen,.amh-t-puffy,.amh-t-sooti,.amh-t-zomo,.amh-theme-obsidian,.amh-theme-neon) .spotlight-card__surface {
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.34);
-}
-@media (hover:hover) and (pointer:fine) {
-  :is(.amh-t-aurora,.amh-t-mesh,.amh-t-auroraglass,.amh-t-immersive,.amh-t-organic,.amh-t-dental,.amh-t-luxefrost,.amh-t-plaingreen,.amh-t-puffy,.amh-t-sooti,.amh-t-zomo,.amh-theme-obsidian,.amh-theme-neon) .spotlight-card:hover {
-    box-shadow:0 18px 42px rgba(15,23,42,.16),0 0 24px rgba(99,102,241,.1);
   }
 }
 
@@ -653,123 +635,6 @@ textarea {
   outline-offset: 2px;
 }
 
-/* নতুন সিরিয়াল কার্ড: cursor-following multicolor border reveal */
-.spotlight-card {
-  /* Glow radius, peak intensity and border thickness are adjusted here. */
-  --glow-radius: 220px;
-  --glow-intensity: 0.75;
-  --border-width: 2px;
-  --card-radius: 24px;
-  --mouse-x: 50%;
-  --mouse-y: 50%;
-  position: relative;
-  isolation: isolate;
-  padding: var(--border-width);
-  border-radius: var(--card-radius);
-  background: rgb(100 116 139 / 28%);
-  box-shadow: 0 12px 32px rgb(15 23 42 / 10%);
-}
-
-.spotlight-card::before {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  inset: 0;
-  border-radius: inherit;
-  background: #808080;
-  -webkit-mask-image: radial-gradient(
-    var(--glow-radius) circle at var(--mouse-x) var(--mouse-y),
-    rgb(0 0 0 / var(--glow-intensity)) 0%,
-    rgb(0 0 0 / 65%) 35%,
-    transparent 75%
-  );
-  mask-image: radial-gradient(
-    var(--glow-radius) circle at var(--mouse-x) var(--mouse-y),
-    rgb(0 0 0 / var(--glow-intensity)) 0%,
-    rgb(0 0 0 / 65%) 35%,
-    transparent 75%
-  );
-  opacity: 0;
-  transition: opacity 240ms ease-out;
-  pointer-events: none;
-}
-
-.spotlight-card--sub {
-  --glow-radius: 200px;
-  --glow-intensity: 0.88;
-  --border-width: 1.5px;
-  --card-radius: 18px;
-  background: rgb(100 116 139 / 22%);
-  box-shadow: 0 6px 18px rgb(15 23 42 / 6%);
-  transition: box-shadow 280ms ease;
-}
-
-.spotlight-card--sub:hover,
-.spotlight-card--sub:focus-within {
-  box-shadow: 0 12px 28px rgb(15 23 42 / 11%);
-}
-
-/* মোবাইল ও টাচ স্ক্রিনে বড় প্যানেল ও সাব-প্যানেলের বর্ডার পর্যন্ত যেন গ্লো স্পষ্টভাবে পৌঁছায় */
-@media (max-width: 768px), (hover: none), (pointer: coarse) {
-  .spotlight-card {
-    --glow-radius: 520px;
-    --glow-intensity: 0.95;
-    --border-width: 2px;
-  }
-  .spotlight-card--sub {
-    --glow-radius: 340px;
-    --glow-intensity: 0.98;
-    --border-width: 1.8px;
-  }
-  .spotlight-card::before {
-    -webkit-mask-image: radial-gradient(
-      var(--glow-radius) circle at var(--mouse-x) var(--mouse-y),
-      rgb(0 0 0 / var(--glow-intensity)) 0%,
-      rgb(0 0 0 / 85%) 55%,
-      transparent 98%
-    );
-    mask-image: radial-gradient(
-      var(--glow-radius) circle at var(--mouse-x) var(--mouse-y),
-      rgb(0 0 0 / var(--glow-intensity)) 0%,
-      rgb(0 0 0 / 85%) 55%,
-      transparent 98%
-    );
-  }
-}
-
-.spotlight-card.is-glowing::before,
-.spotlight-card:hover::before,
-.spotlight-card:active::before,
-.spotlight-card:focus-within::before {
-  opacity: 1;
-}
-
-.spotlight-card__surface {
-  position: relative;
-  z-index: 1;
-  height: 100%;
-  overflow: hidden;
-  border: 0 !important;
-  border-radius: calc(var(--card-radius) - var(--border-width));
-  background: #ffffff;
-}
-
-.spotlight-card--sub > .spotlight-card__surface {
-  background: #f8fafc;
-}
-
-.spotlight-card--dark > .spotlight-card__surface {
-  background: #0f172a;
-}
-
-.spotlight-card--overflow > .spotlight-card__surface {
-  overflow: visible;
-}
-
-.spotlight-card__surface > * {
-  border-radius: inherit !important;
-  border-color: transparent !important;
-}
 
 /* হেডারের ডান প্যানেলের আইকনে কালো আউট-লাইন:
    drop-shadow আইকনের নিজের আকৃতির (alpha) গা ঘেঁষে বসে, তাই লাইনটি বাটনের বক্স/বর্ডারের বাইরে যায় না।
@@ -1240,7 +1105,7 @@ const QueuePatientRow = React.memo(function QueuePatientRow({
                         isSelected ? '' : 'focus-visible:shadow-[0_0_0_2px_#94a3b8]'
                       } ${isMarked ? 'ring-2 ring-amber-400 ring-offset-2 ring-offset-white shadow-lg' : ''}`}
                     >
-                    <QueueSpotlightCard
+                    <div 
                       className={isSelected ? 'is-selected' : ''}
                       surfaceClassName={`p-3 sm:py-1.5 sm:px-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-2 transition-all duration-300 border-l-4 ${getStatusCardClasses()}`}
                     >
@@ -1476,7 +1341,7 @@ const QueuePatientRow = React.memo(function QueuePatientRow({
                         </div>
                       </div>
                       )}
-                    </QueueSpotlightCard>
+                    </div>
                     </div>
                   );
 });
@@ -7893,14 +7758,14 @@ export default function App({ cloudSyncEnabled = true } = {}) {
     // normal (সাধারণ)
     if (activeQueuePatients.length === 0) {
       return (
-        <SpotlightCard>
+        <div >
           <div className={`${themeStyles.card} p-10 text-center space-y-2`}>
             <Users className="w-10 h-10 opacity-30 mx-auto" />
             <p className="text-sm font-bold opacity-70">
               {completedQueuePatients.length > 0 ? 'কিউতে কোনো সক্রিয় রোগী নেই — "সেবা সম্পন্ন" বোতামে চাপুন' : 'এই তারিখে কোনো রোগী তালিকাভুক্ত নেই'}
             </p>
           </div>
-        </SpotlightCard>
+        </div>
       );
     }
     return activeQueuePatients.map((patient) => (
@@ -9977,7 +9842,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
     return (
       <div className="min-h-screen bg-slate-900 flex items-center justify-center p-4">
         <style dangerouslySetInnerHTML={{ __html: GLOBAL_PREVIEW_CSS }} />
-        <SpotlightCard className="max-w-md w-full">
+        <div  className="max-w-md w-full">
         <div className="w-full bg-white rounded-3xl shadow-2xl p-6 sm:p-8 space-y-6 border border-slate-700">
           <div className="text-center space-y-2">
             <div className="w-14 h-14 bg-emerald-100 text-emerald-800 rounded-2xl flex items-center justify-center mx-auto shadow-inner">
@@ -10033,12 +9898,12 @@ export default function App({ cloudSyncEnabled = true } = {}) {
                 </div>
               </div>
             ) : (
-              <SpotlightCard variant="sub">
+              <div  variant="sub">
                 <div className="p-3 bg-emerald-50 border border-emerald-300 rounded-xl text-xs font-bold text-emerald-800 flex items-center gap-2">
                   <CheckCircle className="w-4 h-4 text-emerald-600 shrink-0" />
                   <span>পাসওয়ার্ড যাচাই বন্ধ রয়েছে — সরাসরি প্রবেশ করতে পারবেন</span>
                 </div>
-              </SpotlightCard>
+              </div>
             )}
 
             {loginError && (
@@ -10066,7 +9931,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
 
             <div className="grid grid-cols-1 gap-2">
               {/* ১. গেস্ট লগইন (পাসওয়ার্ড ছাড়া, সবার জন্য উন্মুক্ত) */}
-              <SpotlightCard variant="sub">
+              <div  variant="sub">
                 <button
                   type="button"
                   onClick={handleGuestLogin}
@@ -10084,10 +9949,10 @@ export default function App({ cloudSyncEnabled = true } = {}) {
                   </div>
                   <span className="text-teal-800 font-black text-xs shrink-0 ml-2">প্রবেশ →</span>
                 </button>
-              </SpotlightCard>
+              </div>
 
               {/* ২. TV MOOD */}
-              <SpotlightCard variant="sub" dark>
+              <div  variant="sub" dark>
                 <button
                   type="button"
                   onClick={handleTvModeLogin}
@@ -10105,11 +9970,11 @@ export default function App({ cloudSyncEnabled = true } = {}) {
                   </div>
                   <span className="text-amber-400 font-black text-[11px]">চালু →</span>
                 </button>
-              </SpotlightCard>
+              </div>
             </div>
           </div>
         </div>
-        </SpotlightCard>
+        </div>
       </div>
     );
   }
@@ -10547,7 +10412,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
                   className="fixed inset-0 z-[70] bg-slate-950/70 backdrop-blur-sm flex items-start justify-center p-3 sm:p-6 overflow-y-auto animate-fadeIn"
                   onClick={() => setHeaderAskMenuOpen(false)}
                 >
-                  <SpotlightCard dark className="w-full max-w-md mt-2 sm:mt-10">
+                  <div  dark className="w-full max-w-md mt-2 sm:mt-10">
                   <div
                     role="dialog"
                     aria-modal="true"
@@ -10565,7 +10430,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
 
                   <div className="space-y-1">
                     <div className="grid grid-cols-2 gap-1.5">
-                      <SpotlightCard variant="sub" dark>
+                      <div  variant="sub" dark>
                         <button
                           type="button"
                           onClick={() => {
@@ -10593,9 +10458,9 @@ export default function App({ cloudSyncEnabled = true } = {}) {
                             যেকোনো লেখা বদলান বা নতুন লাইন লিখুন
                           </div>
                         </button>
-                      </SpotlightCard>
+                      </div>
 
-                      <SpotlightCard variant="sub" dark>
+                      <div  variant="sub" dark>
                         <button
                           type="button"
                           onClick={() => {
@@ -10614,7 +10479,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
                             বক্স বা গোল মেরে ছবি তুলে দিন
                           </div>
                         </button>
-                      </SpotlightCard>
+                      </div>
                     </div>
 
                     <button
@@ -10704,7 +10569,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
                     </div>
                   )}
                 </div>
-                </SpotlightCard>
+                </div>
                 </div>,
                 getPortalRoot()
               )}
@@ -10909,7 +10774,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
               {/* বাম কলাম (হরাইজন্টালে ৭ কলাম, ভার্টিক্যালে পূর্ণ প্রস্থ): বর্তমানে দেখা হচ্ছে + পরবর্তী রোগী */}
               <div style={tvGroupFlex(1, ['called', 'inside', 'next'])} className={`lg:min-h-0 flex flex-col gap-2.5 sm:gap-3.5`}>
                 {/* প্যানেল ২: বর্তমানে দেখা হচ্ছে (চলমান) */}
-                <SpotlightCard dark data-tp="called" data-el="panel" style={tvPanelFlex(1, 'called')} className={`lg:flex-1 lg:min-h-0${tvPanelHidden(1, 'called')}`}>
+                <div  dark data-tp="called" data-el="panel" style={tvPanelFlex(1, 'called')} className={`lg:flex-1 lg:min-h-0${tvPanelHidden(1, 'called')}`}>
                   <div style={{ backgroundImage: "linear-gradient(140deg, rgba(2,22,14,0.62) 0%, rgba(2,22,14,0.82) 100%), url('/images/default-tv-bg.jpeg')", backgroundSize: 'cover', backgroundPosition: 'center' }} data-el="panel" className={`${themeStyles.tvCurrentCard || 'bg-gradient-to-br from-emerald-950 via-teal-950 to-slate-950 text-white border-2 border-emerald-400'} h-full pt-1 pb-1.5 px-2 sm:pt-1 sm:pb-2 sm:px-2.5 lg:pt-1 lg:pb-2.5 lg:px-3 rounded-3xl shadow-2xl relative overflow-hidden transition-all duration-300 flex flex-col justify-between`}>
                     <div className="relative flex items-center justify-center gap-2 border-b border-white/20 h-[32px] mb-1 shrink-0">
                       <div className="flex items-center min-w-0">
@@ -10975,12 +10840,12 @@ export default function App({ cloudSyncEnabled = true } = {}) {
                       </div>
                     )}
                   </div>
-                </SpotlightCard>
+                </div>
 
                 {tvInsidePanel(1, true, false, tvPanelFlex(1, 'inside'))}
 
                 {/* প্যানেল ৩: পরবর্তী রোগী (প্রস্তুত থাকুন) */}
-                <SpotlightCard dark data-tp="next" data-el="panel" style={tvPanelFlex(1, 'next')} className={`lg:flex-1 lg:min-h-0${tvPanelHidden(1, 'next')}`}>
+                <div  dark data-tp="next" data-el="panel" style={tvPanelFlex(1, 'next')} className={`lg:flex-1 lg:min-h-0${tvPanelHidden(1, 'next')}`}>
                   <div
                     style={{
                       backgroundColor: '#7A2E05',
@@ -11029,7 +10894,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
                       </div>
                     )}
                   </div>
-                </SpotlightCard>
+                </div>
 
               </div>
 
@@ -11072,7 +10937,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
                   </button>
                 </div>
 
-                <SpotlightCard dark data-tp="tenList" data-el="panel" className={`flex-1 lg:min-h-0${tvPanelHidden(1, 'tenList')}`}>
+                <div  dark data-tp="tenList" data-el="panel" className={`flex-1 lg:min-h-0${tvPanelHidden(1, 'tenList')}`}>
                   <div
                     style={{
                       backgroundColor: '#7A0A45',
@@ -11096,7 +10961,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
                     {tvUpcomingTenPatients.length > 0 ? (
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-1 flex-1 auto-rows-fr content-stretch overflow-y-auto pr-0.5 min-h-0 py-0">
                         {tvUpcomingTenPatients.map((patient, index) => (
-                          <SpotlightCard key={patient.id} data-el="sub" variant="sub" dark className="h-full" surfaceClassName="h-full !bg-transparent">
+                          <div  key={patient.id} data-el="sub" variant="sub" dark className="h-full" surfaceClassName="h-full !bg-transparent">
                             <div
                               className="h-full px-1.5 py-1 rounded-2xl bg-white/[0.01] ring-1 ring-white/30 backdrop-blur-[1px] flex flex-col justify-between gap-0.5 transition-all duration-200 shadow-xs"
                             >
@@ -11120,7 +10985,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
                                 সম্ভাব্য ডাক: {getTvProjectedCallClock(patient)}
                               </div>
                             </div>
-                          </SpotlightCard>
+                          </div>
                         ))}
                       </div>
                     ) : (
@@ -11129,11 +10994,11 @@ export default function App({ cloudSyncEnabled = true } = {}) {
                       </div>
                     )}
                   </div>
-                </SpotlightCard>
+                </div>
               </div>
 
                 {/* প্যানেল ৪: অনুপস্থিত রোগী */}
-                <SpotlightCard dark data-tp="absent" data-el="panel" style={tvPanelFlex(1, 'absent')} className={`lg:min-h-0${tvPanelHidden(1, 'absent')}`}>
+                <div  dark data-tp="absent" data-el="panel" style={tvPanelFlex(1, 'absent')} className={`lg:min-h-0${tvPanelHidden(1, 'absent')}`}>
                   <div
                     style={{
                       backgroundColor: '#3F3F46',
@@ -11170,7 +11035,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
                       </div>
                     )}
                   </div>
-                </SpotlightCard>
+                </div>
             </div>
             </>
           </div>
@@ -11487,7 +11352,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
 
         {/* গেস্ট সিরিয়াল আবেদন — এডমিন/স্টাফ অনুমোদন প্যানেল (অনুমোদন না করলে কিউ-তে সিরিয়াল বরাদ্দ হয় না) */}
         {activeTab === 'register' && !currentUser?.isGuest && visibleApplications.length > 0 && (
-          <SpotlightCard className="max-w-xl mx-auto mb-3">
+          <div  className="max-w-xl mx-auto mb-3">
           <div className={`${themeStyles.card} p-4 sm:p-5 space-y-3`}>
             <div className="border-b border-slate-200 pb-2 flex items-center justify-between gap-2">
               <div className="flex items-center gap-1.5 min-w-0">
@@ -11514,7 +11379,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
                   ? 'bg-rose-600 text-white'
                   : 'bg-amber-500 text-white';
                 return (
-                  <SpotlightCard variant="sub" key={app.id}>
+                  <div  variant="sub" key={app.id}>
                   <div className={`${themeStyles.subCard} p-3 rounded-2xl`}>
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0 space-y-0.5">
@@ -11599,17 +11464,17 @@ export default function App({ cloudSyncEnabled = true } = {}) {
                       </div>
                     </div>
                   </div>
-                  </SpotlightCard>
+                  </div>
                 );
               })}
             </div>
           </div>
-          </SpotlightCard>
+          </div>
         )}
 
         {/* গেস্টের নিজের আবেদনের অবস্থা (এই ডিভাইসের নম্বর অনুযায়ী) */}
         {activeTab === 'register' && currentUser?.isGuest && guestOwnApplications.length > 0 && (
-          <SpotlightCard className="max-w-xl mx-auto mb-3">
+          <div  className="max-w-xl mx-auto mb-3">
           <div className={`${themeStyles.card} p-4 sm:p-5 space-y-2.5`}>
             <div className="flex items-center gap-1.5 border-b border-slate-200 pb-2">
               <Clock className="w-4 h-4 text-emerald-600 shrink-0" />
@@ -11619,7 +11484,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
               </span>
             </div>
             {guestOwnApplications.map((app) => (
-              <SpotlightCard variant="sub" key={app.id}>
+              <div  variant="sub" key={app.id}>
               <div className={`${themeStyles.subCard} p-3 rounded-2xl flex items-start justify-between gap-2`}>
                 <div className="min-w-0 space-y-0.5">
                   <p className="text-sm font-black text-slate-900 truncate">{app.name}</p>
@@ -11642,14 +11507,14 @@ export default function App({ cloudSyncEnabled = true } = {}) {
                   {appStatusLabel(app.status)}
                 </span>
               </div>
-              </SpotlightCard>
+              </div>
             ))}
           </div>
-          </SpotlightCard>
+          </div>
         )}
         {/* Registration Panel */}
         {activeTab === 'register' && (
-          <SpotlightCard className="max-w-xl mx-auto">
+          <div  className="max-w-xl mx-auto">
           <div className={`${themeStyles.card} p-5 sm:p-6 space-y-4`}>
             <div className="border-b border-slate-200 pb-2.5 flex flex-wrap items-start justify-between gap-2">
               <div className="min-w-0">
@@ -11809,7 +11674,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
 
               {/* Age presets + ডান পাশে আইকন-অনলি সিরিয়াল নিশ্চিত বাটন */}
               <div className="pt-1 flex items-stretch gap-2">
-                <SpotlightCard variant="sub" className="flex-1 min-w-0">
+                <div  variant="sub" className="flex-1 min-w-0">
                 <div className={`${themeStyles.subCard} p-3 rounded-2xl transition flex flex-col justify-between h-full`}>
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-1.5 text-xs font-bold text-slate-800">
@@ -11850,7 +11715,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
                     </div>
                   )}
                 </div>
-                </SpotlightCard>
+                </div>
 
                 <button
                   type="submit"
@@ -11865,7 +11730,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
               </div>
 
               <div className="space-y-2.5 pt-1">
-                <SpotlightCard variant="sub">
+                <div  variant="sub">
                 <div className={`${themeStyles.subCard} p-3 rounded-2xl transition`}>
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-1.5 text-xs font-bold text-slate-800">
@@ -11923,9 +11788,9 @@ export default function App({ cloudSyncEnabled = true } = {}) {
                     </div>
                   )}
                 </div>
-                </SpotlightCard>
+                </div>
 
-                <SpotlightCard variant="sub">
+                <div  variant="sub">
                 <div className={`${themeStyles.subCard} p-3 rounded-2xl transition`}>
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-1.5 text-xs font-bold text-slate-800">
@@ -11970,7 +11835,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
                     </div>
                   )}
                 </div>
-                </SpotlightCard>
+                </div>
 
                 {/* গেস্ট আবেদন: আবেদনের মুহূর্তে বুক হওয়া টোকেনের প্রিভিউ */}
                 {currentUser?.isGuest && guestFormError && (
@@ -11979,7 +11844,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
                     <span>{guestFormError}</span>
                   </div>
                 )}
-                <SpotlightCard variant="sub">
+                <div  variant="sub">
                 <div className={`${themeStyles.subCard} p-3 rounded-2xl transition`}>
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-1.5 text-xs font-bold text-slate-800">
@@ -12034,12 +11899,12 @@ export default function App({ cloudSyncEnabled = true } = {}) {
                     </div>
                   )}
                 </div>
-                </SpotlightCard>
+                </div>
               </div>
 
             </form>
           </div>
-          </SpotlightCard>
+          </div>
         )}
 
         {/* Live Queue Panel */}
@@ -12048,7 +11913,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
             <div className="space-y-2.5 min-w-0">
             {/* চেম্বার বন্ধ থাকলে কিউ নোটিশ */}
             {closedDates.includes(queueSelectedDate) && (
-              <SpotlightCard variant="sub">
+              <div  variant="sub">
                 <div className="p-3.5 bg-rose-50 border-2 border-rose-300 rounded-2xl flex items-center justify-between text-rose-950 shadow-xs animate-fadeIn">
                   <div className="flex items-center gap-2.5">
                     <div className="w-8 h-8 rounded-xl bg-rose-600 text-white flex items-center justify-center shrink-0 shadow-xs">
@@ -12065,7 +11930,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
                     চেম্বার অফ
                   </span>
                 </div>
-              </SpotlightCard>
+              </div>
             )}
 
             {/* কিউ ভিউ-সুইচার: নিচের তালিকায় কোন লিস্ট দেখানো হবে (pop-up ছাড়া) */}
@@ -12387,7 +12252,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
             )}
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-              <SpotlightCard className="lg:col-span-6">
+              <div  className="lg:col-span-6">
               <div className={`${themeStyles.card} p-4 space-y-3 h-full lg:max-h-[calc(100dvh-9rem)] lg:overflow-y-auto`}>
                 <div className="border-b border-slate-200 pb-2 flex items-center justify-between flex-wrap gap-2">
                   <div className="flex items-center gap-2">
@@ -12481,7 +12346,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
                     />
                   </div>
 
-                  <SpotlightCard variant="sub">
+                  <div  variant="sub">
                     <div className={`${themeStyles.subCard} p-3 rounded-2xl space-y-2 border border-slate-200`}>
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
@@ -12510,9 +12375,9 @@ export default function App({ cloudSyncEnabled = true } = {}) {
                         </div>
                       </div>
                     </div>
-                  </SpotlightCard>
+                  </div>
 
-                  <SpotlightCard variant="sub">
+                  <div  variant="sub">
                     <div className={`${themeStyles.subCard} p-3 rounded-2xl border border-slate-200`}>
                       <div className="flex items-center justify-between gap-2">
                         <label className="block text-xs font-bold text-slate-800">রক্তের গ্রুপ</label>
@@ -12528,7 +12393,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
                         </select>
                       </div>
                     </div>
-                  </SpotlightCard>
+                  </div>
 
                   <div>
                     <label className="block text-xs font-bold mb-1">রোগীর সংক্ষিপ্ত নোট / ঠিকানা</label>
@@ -12550,9 +12415,9 @@ export default function App({ cloudSyncEnabled = true } = {}) {
                   </button>
                 </form>
               </div>
-              </SpotlightCard>
+              </div>
 
-              <SpotlightCard className="lg:col-span-6 lg:h-[calc(100dvh-9rem)]" allowOverflow>
+              <div  className="lg:col-span-6 lg:h-[calc(100dvh-9rem)]" allowOverflow>
               <div className={`${themeStyles.card} p-4 space-y-3 h-full flex flex-col min-h-0`}>
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-slate-200 pb-3">
                   <h3 className="text-sm sm:text-base font-black flex items-center gap-1.5 sm:gap-2 whitespace-nowrap text-slate-900">
@@ -12632,7 +12497,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
 
                 <div className="space-y-2.5 max-h-[55vh] lg:max-h-none lg:flex-1 lg:min-h-0 overflow-y-auto pr-1">
                   {allPatientIdRecords.map((rec) => (
-                    <SpotlightCard
+                    <div 
                       key={rec.patientCode + '-' + (rec.id || '')}
                       variant="sub"
                     >
@@ -12751,11 +12616,11 @@ export default function App({ cloudSyncEnabled = true } = {}) {
                         </div>
                       </div>
                     </div>
-                    </SpotlightCard>
+                    </div>
                   ))}
                 </div>
               </div>
-              </SpotlightCard>
+              </div>
             </div>
             {idCardDeleteTarget && typeof document !== 'undefined' && createPortal(
               <div
@@ -12821,7 +12686,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
               className="hidden"
             />
             {/* স্থানান্তরিত: মাল্টি-মোবাইল ক্লাউড সিঙ্ক চ্যানেল (সবার উপরে) */}
-            <SpotlightCard>
+            <div >
             <div className={`${themeStyles.card} p-5 space-y-3`}>
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
@@ -12848,7 +12713,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
                 </div>
               </div>
 
-              <SpotlightCard variant="sub">
+              <div  variant="sub">
                 <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold bg-emerald-50 border border-emerald-200 px-3 py-2 rounded-xl text-emerald-900">
                   <span className={`w-2.5 h-2.5 rounded-full ${syncStatus === 'connected' ? 'bg-emerald-600 animate-pulse' : 'bg-amber-500'}`}></span>
                   <span>রুম কোড: <strong className="font-mono text-emerald-800">{normalizeRoomKey(syncChannelId)}</strong></span>
@@ -12859,7 +12724,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
                     </>
                   )}
                 </div>
-              </SpotlightCard>
+              </div>
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 pt-1">
                 <input
@@ -12898,7 +12763,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
               {/* ============================================================== */}
               {currentUser?.isAdmin && (
               <div className="mt-3 pt-3 border-t border-slate-200/90">
-                <SpotlightCard variant="sub">
+                <div  variant="sub">
                 <div className="p-3 rounded-2xl bg-gradient-to-br from-blue-50/90 via-indigo-50/70 to-emerald-50/80 border border-blue-200/90 shadow-xs space-y-2.5">
                   <div className="flex items-center justify-between gap-2 flex-wrap">
                     <div className="flex items-center gap-2">
@@ -12995,7 +12860,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
 
                   {/* সংক্ষিপ্ত স্ট্যাটাস বার */}
                   <div className="grid grid-cols-3 gap-1.5 text-[11px]">
-                    <SpotlightCard variant="sub">
+                    <div  variant="sub">
                       <div className="bg-white/90 border border-blue-200/80 rounded-xl px-2.5 py-1.5 flex items-center justify-between h-full">
                         <span className="text-slate-600 font-bold">সর্বশেষ:</span>
                         <span className="font-mono font-black text-blue-900">
@@ -13004,9 +12869,9 @@ export default function App({ cloudSyncEnabled = true } = {}) {
                             : 'হয়নি'}
                         </span>
                       </div>
-                    </SpotlightCard>
+                    </div>
 
-                    <SpotlightCard variant="sub">
+                    <div  variant="sub">
                       <div className="bg-white/90 border border-blue-200/80 rounded-xl px-2.5 py-1.5 flex items-center justify-between h-full">
                         <span className="text-slate-600 font-bold">পরবর্তী:</span>
                         <span className="font-mono font-black text-emerald-700">
@@ -13019,16 +12884,16 @@ export default function App({ cloudSyncEnabled = true } = {}) {
                             : 'বন্ধ'}
                         </span>
                       </div>
-                    </SpotlightCard>
+                    </div>
 
-                    <SpotlightCard variant="sub">
+                    <div  variant="sub">
                       <div className="bg-white/90 border border-blue-200/80 rounded-xl px-2.5 py-1.5 flex items-center justify-between h-full">
                         <span className="text-slate-600 font-bold">ডাটা:</span>
                         <span className="font-bold text-slate-900">
                           {toBengaliDigits(totalRegisteredCount)}টি • {toBengaliDigits(allPatientIdRecords.length)} ID
                         </span>
                       </div>
-                    </SpotlightCard>
+                    </div>
                   </div>
 
                   {/* সংক্ষিপ্ত ম্যানুয়াল বাটনসমূহ */}
@@ -13067,7 +12932,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
 
                   {/* Google Drive অথেন্টিকেশন ও অটো-আপলোড সেটিংস প্যানেল */}
                   {gDriveConfigOpen && (
-                    <SpotlightCard variant="sub">
+                    <div  variant="sub">
                     <div className="p-3 rounded-xl bg-white border-2 border-blue-300 space-y-3 animate-fadeIn text-xs">
                       <div className="flex items-center justify-between border-b border-slate-200 pb-1.5">
                         <span className="font-black text-slate-900 flex items-center gap-1.5">
@@ -13084,7 +12949,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
                       </div>
 
                       {/* উপায় ১: সবচেয়ে সহজ ও স্থায়ী উপায় — Google Apps Script Webhook (কখনো লগআউট হয় না) */}
-                      <SpotlightCard variant="sub">
+                      <div  variant="sub">
                       <div className="p-2.5 rounded-xl bg-blue-50/70 border border-blue-200 space-y-2">
                         <div className="flex items-center justify-between gap-2 flex-wrap">
                           <span className="font-black text-[11px] text-blue-950">
@@ -13119,7 +12984,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
                           className={`w-full px-2.5 py-1.5 text-xs font-mono ${themeStyles.input}`}
                         />
                       </div>
-                      </SpotlightCard>
+                      </div>
 
                       {/* উপায় ২: সরাসরি Google Drive API OAuth Token / Client ID */}
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -13271,17 +13136,17 @@ export default function App({ cloudSyncEnabled = true } = {}) {
                         </div>
                       )}
                     </div>
-                    </SpotlightCard>
+                    </div>
                   )}
                 </div>
-                </SpotlightCard>
+                </div>
               </div>
               )}
             </div>
-            </SpotlightCard>
+            </div>
 
               {/* দৈনিক রিপোর্ট সারাংশ কার্ড */}
-            <SpotlightCard allowOverflow>
+            <div  allowOverflow>
             <div className={`${themeStyles.card} p-5 sm:p-6 space-y-4`}>
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
               <div className="flex items-center gap-3">
@@ -13451,36 +13316,36 @@ export default function App({ cloudSyncEnabled = true } = {}) {
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <SpotlightCard variant="sub">
+              <div  variant="sub">
                 <div className={`p-3 rounded-xl border border-slate-200 h-full ${themeStyles.subCard}`}>
                   <span className="text-xs font-bold opacity-70 block text-slate-700">মোট রোগী</span>
                   <span className="block text-2xl leading-none mt-1 tabular-nums font-black text-slate-900">{toBengaliDigits(reportDatePatients.length)}</span>
                 </div>
-              </SpotlightCard>
-              <SpotlightCard variant="sub">
+              </div>
+              <div  variant="sub">
                 <div className="p-3 bg-blue-100 rounded-xl border border-blue-200 h-full">
                   <span className="text-xs font-bold text-blue-800 block">শিশু (&lt; {toBengaliDigits(registrationRuleConfig?.ageLimitYears ?? 4)} বছর)</span>
                   <span className="block text-2xl leading-none mt-1 tabular-nums font-black text-blue-900">{toBengaliDigits(reportDatePatients.filter(p => p.isChildUnder4).length)}</span>
                 </div>
-              </SpotlightCard>
-              <SpotlightCard variant="sub">
+              </div>
+              <div  variant="sub">
                 <div className="p-3 bg-emerald-100 rounded-xl border border-emerald-200 h-full">
                   <span className="text-xs font-bold text-emerald-800 block">সাধারণ (≥ {toBengaliDigits(registrationRuleConfig?.ageLimitYears ?? 4)} বছর)</span>
                   <span className="block text-2xl leading-none mt-1 tabular-nums font-black text-emerald-900">{toBengaliDigits(reportDatePatients.filter(p => !p.isChildUnder4).length)}</span>
                 </div>
-              </SpotlightCard>
-              <SpotlightCard variant="sub">
+              </div>
+              <div  variant="sub">
                 <div className="p-3 bg-amber-100 rounded-xl border border-amber-200 h-full">
                   <span className="text-xs font-bold text-amber-800 block">সেবা সম্পন্ন</span>
                   <span className="block text-2xl leading-none mt-1 tabular-nums font-black text-amber-900">{toBengaliDigits(reportDatePatients.filter(p => p.status === 'COMPLETED').length)}</span>
                 </div>
-              </SpotlightCard>
+              </div>
             </div>
           </div>
-          </SpotlightCard>
+          </div>
 
               {/* বিস্তারিত রিপোর্ট তালিকা (সংক্ষিপ্ত) */}
-              <SpotlightCard variant="sub">
+              <div  variant="sub">
                 <div className={`${themeStyles.card} px-3 py-2.5 space-y-2`}>
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <h3 className="text-xs font-black text-slate-900 flex items-center gap-1.5">
@@ -13537,24 +13402,24 @@ export default function App({ cloudSyncEnabled = true } = {}) {
                     <p className="text-[10px] font-bold text-slate-500">এই তারিখে কোনো রোগী নেই</p>
                   )}
                 </div>
-              </SpotlightCard>
+              </div>
         </div>
         )}
 
         {/* Admin Panel (সরাসরি অ্যাডমিনের জন্য উন্মুক্ত, কোনো অতিরিক্ত পাসওয়ার্ড ছাড়া) */}
         {activeTab === 'team' && currentUser?.isAdmin && (
           <div className="max-w-4xl mx-auto space-y-4">
-            <SpotlightCard variant="sub">
+            <div  variant="sub">
               <div className="bg-emerald-50 border border-emerald-300 text-emerald-900 px-4 py-2.5 rounded-2xl text-xs font-bold flex items-center justify-between shadow-2xs">
                 <div className="flex items-center gap-2">
                   <ShieldCheck className="w-4 h-4 text-emerald-700" />
                   <span>এডমিন প্যানেল • অ্যাডমিন ড্যাশবোর্ড সরাসরি সক্রিয়</span>
                 </div>
               </div>
-            </SpotlightCard>
+            </div>
 
                 {/* লগইন পাসওয়ার্ড রিকোয়ার্ড অন/অফ বাটন */}
-                <SpotlightCard dark>
+                <div  dark>
                 <div className="p-4 rounded-2xl bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white border border-slate-700 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
                     <div className={`w-11 h-11 rounded-2xl flex items-center justify-center font-black transition-colors ${
@@ -13600,9 +13465,9 @@ export default function App({ cloudSyncEnabled = true } = {}) {
                     aria-label="পাসওয়ার্ড যাচাই চালু/বন্ধ"
                   />
                 </div>
-                </SpotlightCard>
+                </div>
 
-                <SpotlightCard>
+                <div >
                 <div className={`${themeStyles.card} p-5 space-y-4`}>
                   <h3 className="text-sm font-bold flex items-center gap-1.5 border-b border-slate-200 pb-2 text-slate-900">
                     <ShieldCheck className="w-4 h-4 text-emerald-700" />
@@ -13613,7 +13478,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
                 {teamMembers.map(member => {
                   const isActive = currentUser?.id === member.id;
                   return (
-                    <SpotlightCard key={member.id} variant="sub">
+                    <div  key={member.id} variant="sub">
                     <div
                       className={`p-3 rounded-xl border flex items-center justify-between transition h-full ${
                         isActive ? 'bg-emerald-50 border-emerald-500 ring-1 ring-emerald-500' : `${themeStyles.subCard} border-slate-200`
@@ -13657,15 +13522,15 @@ export default function App({ cloudSyncEnabled = true } = {}) {
                         )}
                       </div>
                     </div>
-                    </SpotlightCard>
+                    </div>
                   );
                 })}
               </div>
             </div>
-            </SpotlightCard>
+            </div>
 
             {/* নতুন নিবন্ধনের বয়স ও জোড়/বিজোড় সিরিয়াল রুলস সেটিংস কার্ড */}
-            <SpotlightCard>
+            <div >
             <div className={`${themeStyles.subCard} p-5 space-y-4 border-2 ${themeStyles.settingsBorder || 'border-emerald-400'}`}>
               <div className="flex items-center justify-between border-b border-slate-200 pb-2.5 flex-wrap gap-2">
                 <div className={`flex items-center gap-2 font-black text-xs ${themeStyles.settingsText || 'text-emerald-800'}`}>
@@ -13720,12 +13585,12 @@ export default function App({ cloudSyncEnabled = true } = {}) {
                 </div>
               </div>
 
-              <SpotlightCard variant="sub">
+              <div  variant="sub">
                 <div className="p-3 rounded-xl bg-white/95 border border-emerald-200 text-xs text-slate-800 space-y-1">
                   <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-700">বর্তমান রুলস:</div>
                   <div className="font-bold text-slate-900">{registrationRuleShortText}</div>
                 </div>
-              </SpotlightCard>
+              </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
                 {/* বয়স সীমা নির্ধারণ ঘর */}
@@ -13914,36 +13779,36 @@ export default function App({ cloudSyncEnabled = true } = {}) {
                 </button>
               </div>
             </div>
-            </SpotlightCard>
+            </div>
 
           </div>
         )}
 
         {/* Settings Panel */}
         {activeTab === 'settings' && (
-          <SpotlightCard className="max-w-2xl mx-auto">
+          <div  className="max-w-2xl mx-auto">
           <div className={`${themeStyles.card} p-6 space-y-5`}>
               {/* TV বোর্ড কনফিগারেশন — শুধুমাত্র এডমিনের জন্য (সেটিংস প্যানেলে) */}
 
 
               {/* মোবাইল অ্যাপ (PWA) ইনস্টল */}
               {!pwaInstalled && (
-                <SpotlightCard variant="sub">
-                  <div className={`${themeStyles.subCard} p-4 space-y-2`}>
-                    <div className="flex items-center gap-2">
-                      <span className="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
+                <div  variant="sub" className="!bg-transparent !p-0 !shadow-none">
+                  <div className="crystal-glass-panel p-4 space-y-2">
+                    <div className="flex items-center gap-2 relative z-10">
+                      <span className="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-sm">
                         <Download className="w-4 h-4" />
                       </span>
                       <div className="min-w-0">
                         <h4 className="text-xs sm:text-sm font-black text-slate-900">মোবাইল অ্যাপ হিসেবে ইনস্টল করুন</h4>
-                        <p className="text-[10px] font-bold text-slate-600">হোম স্ক্রিনে আইকন হবে, ফুল-স্ক্রিনে খুলবে, ইন্টারনেট ছাড়াও আগের ডেটা দেখাবে।</p>
+                        <p className="text-[10px] font-bold text-slate-700">হোম স্ক্রিনে আইকন হবে, ফুল-স্ক্রিনে খুলবে, ইন্টারনেট ছাড়াও আগের ডেটা দেখাবে।</p>
                       </div>
                     </div>
                     {installPromptEvent ? (
                       <button
                         type="button"
                         onClick={handleInstallPwa}
-                        className="amh-gold-marked w-full min-h-[42px] rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-black cursor-pointer transition"
+                        className="amh-gold-marked relative z-10 w-full min-h-[42px] rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-black cursor-pointer transition"
                       >
                         অ্যাপ ইনস্টল করুন
                       </button>
@@ -13953,9 +13818,9 @@ export default function App({ cloudSyncEnabled = true } = {}) {
                       </p>
                     )}
                   </div>
-                </SpotlightCard>
+                </div>
               )}
-            <SpotlightCard variant="sub">
+            <div  variant="sub">
             <div className={`${themeStyles.subCard} p-5`}>
               <div className="flex items-center gap-1.5 sm:gap-3">
                 <label className="block text-[10px] sm:text-xs font-bold uppercase tracking-normal sm:tracking-wider text-slate-700 shrink-0 whitespace-nowrap">থিম নির্বাচন করুন:</label>
@@ -13982,10 +13847,10 @@ export default function App({ cloudSyncEnabled = true } = {}) {
               <p className="text-[10px] font-bold text-slate-500 mt-1">শর্টকাট: <kbd className="px-1 py-0.5 rounded border border-slate-300 bg-white/80 font-mono">Ctrl+T</kbd> / <kbd className="px-1 py-0.5 rounded border border-slate-300 bg-white/80 font-mono">Ctrl+Alt+T</kbd> — চাপলেই পরের থিম</p>
               </div>
             </div>
-            </SpotlightCard>
+            </div>
 
             {/* চেম্বার ও সময় সেটিংস কার্ড */}
-            <SpotlightCard variant="sub">
+            <div  variant="sub">
             <div className={`${themeStyles.subCard} p-5 space-y-4 border ${themeStyles.settingsBorder || 'border-emerald-300'}`}>
               <div className="flex items-center justify-between border-b border-slate-200 pb-2.5">
                 <div className={`flex items-center gap-2 font-black text-xs ${themeStyles.settingsText || 'text-emerald-800'}`}>
@@ -14073,10 +13938,10 @@ export default function App({ cloudSyncEnabled = true } = {}) {
 
               </div>
             </div>
-            </SpotlightCard>
+            </div>
 
             {/* Clinic Info Settings */}
-            <SpotlightCard variant="sub">
+            <div  variant="sub">
             <div className={`${themeStyles.subCard} p-5 space-y-3 border border-slate-300`}>
               <div className="flex items-center justify-between border-b border-slate-200 pb-2.5">
                 <div className="flex items-center gap-2 font-black text-xs text-slate-900">
@@ -14143,10 +14008,10 @@ export default function App({ cloudSyncEnabled = true } = {}) {
                 </div>
               )}
             </div>
-            </SpotlightCard>
+            </div>
 
             {/* WhatsApp / SMS মেসেজ ড্রাফট সেটিংস কার্ড */}
-            <SpotlightCard variant="sub">
+            <div  variant="sub">
             <div className={`${themeStyles.subCard} p-5 space-y-3 border-2 border-emerald-500/40`}>
               <div className="flex items-center justify-between border-b border-slate-200 pb-2.5">
                 <div className="flex items-center gap-2 text-emerald-800 font-black text-xs">
@@ -14207,9 +14072,9 @@ export default function App({ cloudSyncEnabled = true } = {}) {
                 </div>
               )}
             </div>
-            </SpotlightCard>
+            </div>
           </div>
-          </SpotlightCard>
+          </div>
         )}
         {/* ===== টিভি সেটআপ প্যানেল — শুধুমাত্র এডমিন (নেভ-বারের নতুন বাটন থেকে) ===== */}
               {activeTab === 'tvconfig' && currentUser?.isAdmin && (() => {
@@ -14242,7 +14107,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
                       <div className="px-3 py-1.5 text-[9px] font-bold text-slate-500 border-t border-slate-200 bg-white/90">সেটিংসের প্রতিটি বদল এখানে হুবহু দেখা যাবে — রঙ, ফন্ট, লেআউট, ইফেক্ট, মার্কি, স্বাগত স্ক্রিন সব।</div>
                     </div>
                   <div className="@container min-w-0">
-                <SpotlightCard className="w-full">
+                <div  className="w-full">
                 <div className="p-4 sm:p-5 rounded-3xl bg-gradient-to-br from-indigo-50 via-white to-violet-50 border border-indigo-200 shadow-2xl text-slate-900">
                   <div className="flex items-center justify-between gap-2 mb-1">
                     <div className="flex items-center gap-2">
@@ -14644,7 +14509,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
                     </div>
                   </div>
                 </div>
-                </SpotlightCard>
+                </div>
                   </div>
                 </div>
               </div>
@@ -15048,7 +14913,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
           }}
           className="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center p-2 sm:p-4 animate-fadeIn cursor-pointer"
         >
-          <SpotlightCard dark className="w-[96vw] max-w-6xl xl:max-w-7xl h-[92vh] max-h-[94vh]">
+          <div  dark className="w-[96vw] max-w-6xl xl:max-w-7xl h-[92vh] max-h-[94vh]">
           <div
             onClick={(e) => e.stopPropagation()}
             className="cursor-default bg-slate-900 text-white w-full h-full p-4 sm:p-6 shadow-2xl flex flex-col border-2 border-amber-400 rounded-3xl overflow-hidden"
@@ -15408,7 +15273,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
               </div>
             </div>
           </div>
-          </SpotlightCard>
+          </div>
         </div>
       )}
 
@@ -15418,7 +15283,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
           onClick={() => setEditingPatientIdRecord(null)}
           className="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 flex items-center justify-center p-3 sm:p-4 animate-fadeIn cursor-pointer"
         >
-          <SpotlightCard className="max-w-md w-full">
+          <div  className="max-w-md w-full">
           <div
             onClick={(e) => e.stopPropagation()}
             className={`${themeStyles.card} cursor-default w-full p-5 sm:p-6 shadow-2xl space-y-4 border-2 border-amber-400 rounded-3xl max-h-[92vh] overflow-y-auto`}
@@ -15577,7 +15442,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
               </div>
             </form>
           </div>
-          </SpotlightCard>
+          </div>
         </div>
       )}
 
@@ -15587,7 +15452,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
           onClick={() => setSelectedIdCardPatient(null)}
           className="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 flex items-center justify-center p-4 animate-fadeIn cursor-pointer"
         >
-          <SpotlightCard className="max-w-md w-full">
+          <div  className="max-w-md w-full">
           <div
             onClick={(e) => e.stopPropagation()}
             className={`${themeStyles.card} cursor-default w-full p-6 shadow-2xl space-y-4 border-2 border-indigo-500 rounded-3xl`}
@@ -15606,7 +15471,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
               </button>
             </div>
 
-                    <SpotlightCard variant="sub" dark>
+                    <div  variant="sub" dark>
                     <div
                       className="@container relative w-full overflow-hidden rounded-[22px] border border-amber-300/50 shadow-xl"
                       style={{ aspectRatio: '1.7 / 1', background: 'linear-gradient(135deg,#C79A3B 0%,#EFD79B 28%,#BE8C2C 62%,#F2E2B0 100%)' }}
@@ -15680,7 +15545,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
                         </div>
                       </div>
                     </div>
-                    </SpotlightCard>
+                    </div>
 
             <div className="flex flex-wrap items-center justify-end gap-2 pt-1">
               {/* ১. ছবি (PNG) হিসেবে ডাউনলোড */}
@@ -15805,7 +15670,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
               </button>
             </div>
           </div>
-          </SpotlightCard>
+          </div>
         </div>
       )}
 
@@ -15815,7 +15680,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
           onClick={() => setEditingQueuePatient(null)}
           className="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 flex items-center justify-center p-3 sm:p-4 animate-fadeIn cursor-pointer"
         >
-          <SpotlightCard className="max-w-lg w-full">
+          <div  className="max-w-lg w-full">
           <div
             onClick={(e) => e.stopPropagation()}
             className={`${themeStyles.card} cursor-default w-full p-5 sm:p-6 shadow-2xl space-y-4 border-2 border-amber-500 rounded-3xl max-h-[92vh] overflow-y-auto`}
@@ -16068,7 +15933,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
               </div>
             </form>
           </div>
-          </SpotlightCard>
+          </div>
         </div>
       )}
 
@@ -16078,7 +15943,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
           onClick={() => setDateSelectPatient(null)}
           className="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 flex items-center justify-center p-3 sm:p-4 animate-fadeIn cursor-pointer"
         >
-          <SpotlightCard className="max-w-md w-full">
+          <div  className="max-w-md w-full">
           <div
             onClick={(e) => e.stopPropagation()}
             className={`${themeStyles.card} cursor-default w-full p-5 sm:p-6 shadow-2xl space-y-4 border-2 border-emerald-500 rounded-3xl max-h-[92vh] overflow-y-auto`}
@@ -16188,7 +16053,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
               </button>
             </div>
           </div>
-          </SpotlightCard>
+          </div>
         </div>
       )}
 
@@ -16197,7 +16062,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
           onClick={() => setAdminAuthModal((prev) => ({ ...prev, isOpen: false, passwordInput: '', error: '' }))}
           className="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 flex items-center justify-center p-4 cursor-pointer"
         >
-          <SpotlightCard className="max-w-xs w-full">
+          <div  className="max-w-xs w-full">
           <div
             onClick={(e) => e.stopPropagation()}
             className={`${themeStyles.card} cursor-default w-full p-5 shadow-2xl space-y-4`}
@@ -16243,7 +16108,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
               </div>
             </form>
           </div>
-          </SpotlightCard>
+          </div>
         </div>
       )}
 
@@ -16252,7 +16117,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
           onClick={() => setShowQrModal(false)}
           className="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 flex items-center justify-center p-4 cursor-pointer"
         >
-          <SpotlightCard className="max-w-sm w-full">
+          <div  className="max-w-sm w-full">
           <div
             onClick={(e) => e.stopPropagation()}
             className={`${themeStyles.card} cursor-default w-full p-6 text-center space-y-4`}
@@ -16267,7 +16132,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
               </button>
             </div>
 
-            <SpotlightCard variant="sub" className="mx-auto w-fit">
+            <div  variant="sub" className="mx-auto w-fit">
               <div className="bg-white p-3 rounded-2xl shadow-md border border-slate-200">
                 <img
                   src={`https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(
@@ -16277,13 +16142,13 @@ export default function App({ cloudSyncEnabled = true } = {}) {
                   className="w-44 h-44 rounded-lg"
                 />
               </div>
-            </SpotlightCard>
+            </div>
 
-            <SpotlightCard variant="sub">
+            <div  variant="sub">
               <div className="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold flex items-center justify-center gap-1.5">
                 <span>📱 মোবাইলে স্ক্যান করলে সরাসরি <strong>"লাদেন"</strong> হিসেবে কানেক্ট হবে</span>
               </div>
-            </SpotlightCard>
+            </div>
 
             <button
               onClick={handleCopyShareLink}
@@ -16293,7 +16158,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
               <span>{copiedLink ? 'কপি হয়েছে' : 'লিংক কপি'}</span>
             </button>
           </div>
-          </SpotlightCard>
+          </div>
         </div>
       )}
 
