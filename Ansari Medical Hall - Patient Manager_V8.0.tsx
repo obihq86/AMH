@@ -10071,7 +10071,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
 
     const panelStyle = {
       ...boxStyle,
-      backgroundImage: 'url(/images/tv-inside-bg.jpg)',
+      backgroundImage: 'url(\'/images/tv-inside-bg.jpg\')',
       backgroundSize: 'cover',
       backgroundPosition: 'center',
       backgroundRepeat: 'no-repeat',
