@@ -13,7 +13,7 @@ run(['build']);
 run(['build', '--config', 'vite.config.tv.ts']);
 execFileSync('node', ['tools/tv-compat.mjs'], { cwd: root, stdio: 'inherit' });
 
-// fs.cpSync(tvDist, path.join(mainDist, 'tv'), { recursive: true });
+fs.cpSync(tvDist, path.join(mainDist, 'tv'), { recursive: true });
 // // Do NOT emit dist/tv.html — Cloudflare Pretty URLs redirects /tv1 → /tv
 const html = fs.readFileSync(path.join(tvDist, 'index.html'), 'utf8');
 if (!html.includes('/tv/assets/') || !html.includes('index-legacy-')) {
