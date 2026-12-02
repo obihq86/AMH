@@ -33,6 +33,29 @@
   </head>
   <body>
     <div id="root"></div>
+    <svg
+      aria-hidden="true"
+      style="position: fixed; width: 0; height: 0; overflow: hidden; pointer-events: none;"
+    >
+      <defs>
+        <filter id="lg-filter" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.012 0.018"
+            numOctaves="2"
+            seed="8"
+            result="noise"
+          />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="noise"
+            scale="10"
+            xChannelSelector="R"
+            yChannelSelector="G"
+          />
+        </filter>
+      </defs>
+    </svg>
     <script type="module" src="/src/main.tsx"></script>
     <script>
       if ('serviceWorker' in navigator) {

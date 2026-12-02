@@ -1101,13 +1101,12 @@ const QueuePatientRow = React.memo(function QueuePatientRow({
                       }}
                       onContextMenu={(e) => { e.preventDefault(); actions.toggleMarkQueuePatient(patient.id); }}
                       onFocusCapture={() => actions.selectPatient(patient.id)}
-                      className={`rounded-[19px] outline-none transition-shadow duration-200 ${
+                      className={`rounded-[19px] overflow-hidden outline-none transition-shadow duration-200 ${
                         isSelected ? '' : 'focus-visible:shadow-[0_0_0_2px_#94a3b8]'
                       } ${isMarked ? 'ring-2 ring-amber-400 ring-offset-2 ring-offset-white shadow-lg' : ''}`}
                     >
-                    <div 
-                      className={isSelected ? 'is-selected' : ''}
-                      surfaceClassName={`p-3 sm:py-1.5 sm:px-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-2 transition-all duration-300 border-l-4 ${getStatusCardClasses()}`}
+                    <div
+                      className={`rounded-[19px] p-3 sm:py-2.5 sm:px-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 transition-all duration-300 border-l-4 ${getStatusCardClasses()}`}
                     >
                       <div className="flex items-start sm:items-center gap-2.5 sm:gap-2 min-w-0">
                         {currentSerial ? (
@@ -5313,6 +5312,59 @@ export default function App({ cloudSyncEnabled = true } = {}) {
         settingsBorder: 'border-[#3b82f6]/25',
         settingsText: 'text-[#9ec5ff]',
         // TV Mood — Neon Glass Dashboard
+        tvHeaderBanner: 'bg-gradient-to-br from-[#0a0c14]/96 via-[#0e1220]/94 to-[#120a1f]/96 backdrop-blur-2xl border border-[#6366f1]/40 shadow-[0_22px_60px_-18px_rgba(99,102,241,0.45),inset_0_1px_0_rgba(255,255,255,0.06)]',
+        tvClockCard: 'bg-[#0f1220]/85 backdrop-blur-2xl border border-[#3b82f6]/30 text-[#dbe6ff] shadow-[0_0_25px_rgba(59,130,246,0.25)]',
+        tvClockText: 'text-transparent bg-clip-text bg-gradient-to-r from-[#60a5fa] via-[#818cf8] to-[#a78bfa]',
+        tvClockDate: 'text-[#8f97b3]',
+        tvDocName: 'text-[#9ec5ff]',
+        tvCurrentCard: 'bg-gradient-to-br from-[#0e1220] via-[#12141d] to-[#1a1030] text-[#eef1fb] border-2 border-[#3b82f6] shadow-[0_14px_45px_rgba(59,130,246,0.4)]',
+        tvCurrentDot: 'bg-[#60a5fa]',
+        tvCurrentTitle: 'text-[#9ec5ff]',
+        tvCurrentAge: 'text-[#8f97b3]',
+        tvChamberBadge: 'bg-[#3b82f6] text-[#061018] font-black',
+        tvTokenCurrent: 'text-[#bfdbfe] drop-shadow-[0_4px_25px_rgba(59,130,246,0.7)]',
+        tvCurrentSubBadge: 'bg-[#0b0e17]/80 border border-[#3b82f6]/40',
+        tvNextCard: 'bg-gradient-to-br from-[#12141d] via-[#0a0c14] to-[#1a1030] text-[#eef1fb] border-2 border-[#8b5cf6] shadow-[0_14px_40px_rgba(139,92,246,0.4)]',
+        tvNextDot: 'bg-[#a78bfa]',
+        tvNextTitle: 'text-[#c4b5fd]',
+        tvNextBadge: 'bg-[#8b5cf6] text-[#0b0618] font-black',
+        tvTokenNext: 'text-[#c4b5fd] drop-shadow-[0_4px_20px_rgba(139,92,246,0.6)]',
+        tvNextAge: 'text-[#8f97b3]',
+        tvNextSubBox: 'bg-[#0b0e17]/80 border border-[#8b5cf6]/40',
+        tvListCard: 'bg-[#0b0e17]/95 backdrop-blur-2xl border border-[#3b82f6]/25 shadow-[0_14px_40px_rgba(0,0,0,0.85)]',
+        tvCountBadge: 'bg-[#0f1220] text-[#9ec5ff] border border-[#3b82f6]/40',
+        tvListItem: 'bg-[#12141d]/70 hover:bg-[#1a1f2e]/80 border border-[#3b82f6]/20',
+        tvTokenList: 'text-[#93c5fd]',
+        tvStatusBadge: 'bg-[#3b82f6]/20 text-[#bfdbfe] border border-[#3b82f6]/40'
+      };
+    }
+    if (activeTheme === 'neon-crystal-dark') {
+      return {
+        id: 'neon-crystal-dark',
+        wrapper: 'min-h-screen bg-gradient-to-br from-[#0a0c14] via-[#0b0e1a] to-[#090b12] text-[#eef1fb]',
+        header: 'bg-[#0c0f1a]/85 backdrop-blur-xl border-b border-[#3b82f6]/25 text-[#dbe6ff] shadow-[0_8px_30px_rgba(0,0,0,0.6)] relative sm:sticky sm:top-0 z-40',
+        brandBox: 'w-full sm:w-auto bg-[#0e1220]/80 text-[#dbe6ff] border border-[#3b82f6]/25 backdrop-blur-xl rounded-2xl sm:rounded-3xl px-4 sm:px-5 py-3 sm:py-2.5 shadow-[0_0_25px_rgba(59,130,246,0.15)] ring-1 ring-[#6366f1]/20 transition-all duration-300',
+        brandSubtext: 'text-[#8f97b3]',
+        brandDot: 'bg-[#22d3ee] shadow-[#22d3ee] shadow-md animate-pulse',
+        card: 'bg-[#12141d]/80 backdrop-blur-xl border border-[#3b82f6]/20 rounded-2xl sm:rounded-3xl text-[#eef1fb] shadow-[0_12px_40px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.05)]',
+        subCard: 'bg-[#0f1220]/85 border border-[#6366f1]/18 rounded-2xl text-[#eef1fb]',
+        input: 'bg-[#0b0e17] border border-[#3b82f6]/25 text-[#eef1fb] placeholder-[#5b6478] focus:ring-2 focus:ring-[#6366f1] focus:border-[#3b82f6] rounded-xl shadow-xs',
+        buttonPrimary: 'bg-gradient-to-r from-[#3b82f6] via-[#6366f1] to-[#8b5cf6] hover:from-[#2f6fe0] hover:to-[#7c4fe0] active:scale-[0.98] text-white font-bold rounded-xl transition shadow-[0_8px_22px_rgba(99,102,241,0.4)]',
+        navActive: 'bg-gradient-to-r from-[#3b82f6] to-[#8b5cf6] text-white shadow-md font-black ring-1 ring-[#a78bfa]/50',
+        navInactive: 'text-[#8f97b3] hover:bg-[#1a1f2e] hover:text-white',
+        badgeChild: 'bg-gradient-to-r from-[#22d3ee] to-[#3b82f6] text-[#061018] font-black shadow-xs',
+        badgeGen: 'bg-gradient-to-r from-[#6366f1] to-[#8b5cf6] text-white font-black shadow-xs',
+        borderGen: 'border-l-[#6366f1]',
+        borderChild: 'border-l-[#22d3ee]',
+        dateActive: 'bg-gradient-to-r from-[#3b82f6] to-[#8b5cf6] text-white border-[#6366f1] ring-1 ring-[#a78bfa]/50 shadow-xs font-bold',
+        submitButton: 'bg-gradient-to-r from-[#3b82f6] via-[#6366f1] to-[#8b5cf6] hover:from-[#2f6fe0] hover:to-[#7c4fe0] text-white font-bold active:scale-95 disabled:opacity-40 shadow-[0_8px_22px_rgba(99,102,241,0.4)] border border-[#a78bfa]/40',
+        bottomNav: 'bg-[#0a0c14]/[0.55] backdrop-blur-md text-[#dbe6ff]',
+        presetActive: 'bg-gradient-to-r from-[#3b82f6] to-[#8b5cf6] text-white border-[#6366f1] shadow-sm font-bold',
+        quickSymBtn: 'bg-[#0f1220] hover:bg-[#1a1f2e] text-[#9ec5ff] border-[#3b82f6]/25',
+        accentBadge: 'bg-[#3b82f6]/15 text-[#9ec5ff] border-[#6366f1]/30',
+        settingsBorder: 'border-[#3b82f6]/25',
+        settingsText: 'text-[#9ec5ff]',
+        // TV Mood — Neon Crystal Dark
         tvHeaderBanner: 'bg-gradient-to-br from-[#0a0c14]/96 via-[#0e1220]/94 to-[#120a1f]/96 backdrop-blur-2xl border border-[#6366f1]/40 shadow-[0_22px_60px_-18px_rgba(99,102,241,0.45),inset_0_1px_0_rgba(255,255,255,0.06)]',
         tvClockCard: 'bg-[#0f1220]/85 backdrop-blur-2xl border border-[#3b82f6]/30 text-[#dbe6ff] shadow-[0_0_25px_rgba(59,130,246,0.25)]',
         tvClockText: 'text-transparent bg-clip-text bg-gradient-to-r from-[#60a5fa] via-[#818cf8] to-[#a78bfa]',
@@ -10053,7 +10105,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
     <div
       onClickCapture={handlePageInspectClick}
       onMouseMoveCapture={handlePageInspectMove}
-      className={`${themeStyles.wrapper} ${activeTheme === 'dark-gold-luxe' ? 'amh-theme-dark-gold' : activeTheme === 'obsidian-neumorphic' ? 'amh-theme-obsidian' : activeTheme === 'neon-glass' ? 'amh-theme-neon' : activeTheme === 'aurora-ui' ? 'amh-t-aurora' : activeTheme === 'gradient-mesh-ui' ? 'amh-t-mesh' : activeTheme === 'aurora-glassmorphism-ui' ? 'amh-t-auroraglass' : activeTheme === 'immersive-ui' ? 'amh-t-immersive' : activeTheme === 'organic-ui' ? 'amh-t-organic' : activeTheme === 'dental-mint' ? 'amh-t-dental' : activeTheme === 'luxe-frosted-glass' ? 'amh-t-luxefrost' : activeTheme === 'plain-green' ? 'amh-t-plaingreen' : activeTheme === 'puffy-3d-clay' ? 'amh-t-puffy' : activeTheme === 'sooti-art-clay' ? 'amh-t-sooti' : activeTheme === 'zomo-neo-cloud' ? 'amh-t-zomo' : ''} flex flex-col font-sans ${(activeTab === 'tv' || currentUser?.isTvMode || currentUser?.role === 'tv') ? (isTvPortraitBoard ? 'pb-0 lg:h-full lg:overflow-hidden' : 'pb-0') : 'amh-bottomnav-pad pb-28 sm:pb-24'} transition-colors duration-300 $ ${(activeTab === 'tv' || currentUser?.isTvMode || currentUser?.role === 'tv') ? 'bg-black bg-none' : ''}{
+      className={`${themeStyles.wrapper} ${activeTheme === 'dark-gold-luxe' ? 'amh-theme-dark-gold' : activeTheme === 'obsidian-neumorphic' ? 'amh-theme-obsidian' : activeTheme === 'neon-glass' ? 'amh-theme-neon' : activeTheme === 'neon-crystal-dark' ? 'amh-t-neon-crystal-dark' : activeTheme === 'aurora-ui' ? 'amh-t-aurora' : activeTheme === 'gradient-mesh-ui' ? 'amh-t-mesh' : activeTheme === 'aurora-glassmorphism-ui' ? 'amh-t-auroraglass' : activeTheme === 'immersive-ui' ? 'amh-t-immersive' : activeTheme === 'organic-ui' ? 'amh-t-organic' : activeTheme === 'dental-mint' ? 'amh-t-dental' : activeTheme === 'luxe-frosted-glass' ? 'amh-t-luxefrost' : activeTheme === 'plain-green' ? 'amh-t-plaingreen' : activeTheme === 'puffy-3d-clay' ? 'amh-t-puffy' : activeTheme === 'sooti-art-clay' ? 'amh-t-sooti' : activeTheme === 'zomo-neo-cloud' ? 'amh-t-zomo' : ''} flex flex-col font-sans ${(activeTab === 'tv' || currentUser?.isTvMode || currentUser?.role === 'tv') ? (isTvPortraitBoard ? 'pb-0 lg:h-full lg:overflow-hidden' : 'pb-0') : 'amh-bottomnav-pad pb-28 sm:pb-24'} transition-colors duration-300 $ ${(activeTab === 'tv' || currentUser?.isTvMode || currentUser?.role === 'tv') ? 'bg-black bg-none' : ''}{
         selectAndAskMode
           ? 'cursor-crosshair ring-4 ring-amber-400 select-none'
           : inlineEditMode
@@ -13794,8 +13846,8 @@ export default function App({ cloudSyncEnabled = true } = {}) {
               {/* মোবাইল অ্যাপ (PWA) ইনস্টল */}
               {!pwaInstalled && (
                 <div  variant="sub" className="!bg-transparent !p-0 !shadow-none">
-                  <div className="crystal-glass-panel p-4 space-y-2">
-                    <div className="flex items-center gap-2 relative z-10">
+                  <div className={`${themeStyles.subCard} p-4 space-y-2`}>
+                    <div className="flex items-center gap-2">
                       <span className="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-sm">
                         <Download className="w-4 h-4" />
                       </span>

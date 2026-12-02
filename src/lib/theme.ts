@@ -39,5 +39,6 @@ export const THEMES = [
   { id: 'zomo-neo-cloud', name: 'Zomo Neo-Cloud (Light)' },
   { id: 'dark-gold-luxe', name: 'Dark Gold Luxe (Dark)' },
   { id: 'obsidian-neumorphic', name: 'Obsidian Neumorphic (Dark)' },
-  { id: 'neon-glass', name: 'Neon Glass Dashboard (Dark)' }
+  { id: 'neon-glass', name: 'Neon Glass Dashboard (Dark)' },
+  { id: 'neon-crystal-dark', name: 'Neon Crystal (Dark)' }
 ].sort((a, b) => a.name.localeCompare(b.name));
