@@ -10068,8 +10068,24 @@ export default function App({ cloudSyncEnabled = true } = {}) {
     const c = dark
       ? { box: `rounded-3xl border-2 border-indigo-300/50 bg-gradient-to-br from-indigo-950/85 to-slate-900/90 text-white p-2.5 sm:p-3 flex flex-col min-h-0 shadow-2xl ${grow ? 'lg:flex-1 lg:min-h-0' : ''}`, hr: 'amh-tv-inside-hr border-b border-white/20 pb-1 mb-2 flex items-center gap-2 shrink-0', head: 'text-lg sm:text-xl font-black uppercase tracking-wide text-indigo-200', chip: 'text-xs sm:text-sm bg-indigo-500/30 text-indigo-100 border border-indigo-300/40 px-2 py-0.5 rounded-full font-mono shrink-0', list: 'flex-1 min-h-0 grid grid-cols-1 sm:grid-cols-2 gap-1.5 overflow-y-auto', item: 'flex items-center gap-2 rounded-xl px-2.5 py-1.5 bg-white/10 border border-white/15 min-w-0', tok: 'font-mono font-black text-indigo-200 text-lg leading-none shrink-0', nm: 'font-black text-white truncate leading-tight text-lg flex-1 min-w-0', age: 'text-lg font-bold text-white/75 leading-tight shrink-0 whitespace-nowrap', empty: 'text-sm font-bold text-white/60 py-3 text-center' }
       : { box: `bg-white/90 border border-emerald-200 rounded-2xl shadow-sm p-3 flex flex-col min-h-0 ${grow ? 'lg:flex-1 lg:min-h-0' : ''}`, hr: 'amh-tv-inside-hr border-b border-emerald-100 pb-1.5 mb-2 flex items-center gap-2 shrink-0', head: 'text-lg sm:text-xl font-black uppercase tracking-wide text-emerald-800', chip: 'text-sm bg-emerald-100 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded-full font-mono shrink-0', list: 'flex-1 min-h-0 grid grid-cols-1 sm:grid-cols-2 gap-2 overflow-y-auto', item: 'flex items-center gap-2 rounded-xl px-2.5 py-1.5 border border-slate-200 bg-slate-50 min-w-0', tok: 'font-mono font-black text-emerald-700 text-lg leading-none shrink-0', nm: 'font-black text-slate-900 truncate leading-tight text-lg flex-1 min-w-0', age: 'text-lg font-bold text-slate-600 leading-tight shrink-0 whitespace-nowrap', empty: 'text-sm font-bold text-slate-500 py-3 text-center' };
+
+    const panelStyle = {
+      ...boxStyle,
+      backgroundImage: 'url(/images/tv-inside-bg.jpg)',
+      backgroundSize: 'cover',
+      backgroundPosition: 'center',
+      backgroundRepeat: 'no-repeat',
+      backgroundBlendMode: dark ? 'overlay' : 'lighten',
+      backgroundColor: dark ? 'rgba(30, 27, 75, 0.85)' : 'rgba(255, 255, 255, 0.9)'
+    };
+
     return (
-      <div data-tp="inside" data-el="panel" style={boxStyle || undefined} className={`${c.box}${tvPanelHidden(n, 'inside')}`}>
+      <div
+        data-tp="inside"
+        data-el="panel"
+        style={panelStyle}
+        className={`${c.box} !bg-none ${tvPanelHidden(n, 'inside')}`}
+      >
         <div className={c.hr}><span data-el="header" className={c.head}>চেম্বারের ভিতরে যান</span>{tvInsidePatients.length > 0 && <span className={c.chip}>{toBengaliDigits(Math.min(tvInsidePatients.length, 2))} জন</span>}</div>
         {tvInsidePatients.length > 0 ? (
           <div className={c.list}>
