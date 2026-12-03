@@ -13854,12 +13854,8 @@ export default function App({ cloudSyncEnabled = true } = {}) {
 
         {/* Settings Panel */}
         {activeTab === 'settings' && (
-          <div  className="max-w-2xl mx-auto">
-          <div className={`${themeStyles.card} p-6 space-y-5`}>
-              {/* TV বোর্ড কনফিগারেশন — শুধুমাত্র এডমিনের জন্য (সেটিংস প্যানেলে) */}
-
-
-              {/* মোবাইল অ্যাপ (PWA) ইনস্টল */}
+          <div className="max-w-2xl mx-auto space-y-5">
+            {/* মোবাইল অ্যাপ (PWA) ইনস্টল */}
               {!pwaInstalled && (
                 <div  variant="sub" className="!bg-transparent !p-0 !shadow-none">
                   <div className={`${themeStyles.subCard} p-4 space-y-2`}>
@@ -14140,8 +14136,6 @@ export default function App({ cloudSyncEnabled = true } = {}) {
                 </div>
               )}
             </div>
-            </div>
-          </div>
           </div>
         )}
         {/* ===== টিভি সেটআপ প্যানেল — শুধুমাত্র এডমিন (নেভ-বারের নতুন বাটন থেকে) ===== */}
@@ -14584,10 +14578,11 @@ export default function App({ cloudSyncEnabled = true } = {}) {
                 );
               })()}
               </div>
-      </main>
+            </main>
+          )}
 
-      {/* ===== Edit text inline — ইনলাইন এডিটর ===== */}
-      {inlineEditor && (() => {
+          {/* ===== Edit text inline — ইনলাইন এডিটর ===== */}
+          {inlineEditor && (() => {
         const viewportWidth = typeof window !== 'undefined' ? window.innerWidth : 390;
         const viewportHeight = typeof window !== 'undefined' ? window.innerHeight : 844;
         const isMobileEditor = viewportWidth < 640;
