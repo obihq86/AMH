@@ -1,62 +1,145 @@
-import {
-  callSupabase,
-  getRequestBody,
-  getServerConfig,
-  sendJson
-} from '../server/clinic-server.js';
-
 function validRoomId(value) {
   return typeof value === 'string' && /^[a-zA-Z0-9_-]{1,80}$/.test(value);
 }
 
-export default async function handler(req, res) {
-  if (!['GET', 'PUT'].includes(req.method)) {
-    res.setHeader('Allow', 'GET, PUT');
-    return sendJson(res, 405, { error: 'Method not allowed.' });
+function jsonResponse(status, data, extraHeaders = {}) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'no-store',
+      ...extraHeaders,
+    },
+  });
+}
+
+function getServerConfig(env) {
+  const baseUrl = String(env?.SUPABASE_URL || '').trim().replace(/\/+$/, '');
+  const serviceKey = String(env?.SUPABASE_SERVICE_ROLE_KEY || '').trim();
+
+  if (!baseUrl || !serviceKey) {
+    throw new Error('Missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY in environment variables.');
+  }
+  if (!/^https:\/\/[^/]+$/i.test(baseUrl)) {
+    throw new Error('SUPABASE_URL must be an HTTPS project URL.');
+  }
+
+  return { baseUrl, serviceKey };
+}
+
+async function callSupabase(config, path, init = {}) {
+  const response = await fetch(`${config.baseUrl}/rest/v1/${path}`, {
+    ...init,
+    headers: {
+      apikey: config.serviceKey,
+      Authorization: `Bearer ${config.serviceKey}`,
+      'Content-Type': 'application/json',
+      ...(init.headers || {}),
+    },
+  });
+
+  if (!response.ok) {
+    const detail = await response.text();
+    throw new Error(`Supabase error (${response.status}): ${detail}`);
+  }
+
+  return response;
+}
+
+export async function onRequest(context) {
+  const { request, env } = context;
+  const method = request.method.toUpperCase();
+
+  if (method === 'OPTIONS') {
+    return new Response(null, {
+      status: 204,
+      headers: {
+        Allow: 'GET, PUT, OPTIONS',
+        'Cache-Control': 'no-store',
+      },
+    });
+  }
+
+  if (!['GET', 'PUT'].includes(method)) {
+    return jsonResponse(405, { error: 'Method not allowed.' }, { Allow: 'GET, PUT, OPTIONS' });
   }
 
   try {
-    const config = getServerConfig();
-    if (Number(req.headers['content-length']) > 4_000_000) {
-      return sendJson(res, 413, { error: 'Clinic state is too large to save.' });
+    const config = getServerConfig(env);
+    const contentLength = Number(request.headers.get('content-length') || 0);
+    if (contentLength > 4_000_000) {
+      return jsonResponse(413, { error: 'Clinic state is too large to save.' });
     }
 
-    const body = req.method === 'PUT' ? getRequestBody(req) : null;
-    const roomId = req.method === 'GET' ? req.query?.roomId : body?.roomId;
-    if (!validRoomId(roomId)) return sendJson(res, 400, { error: 'Invalid room identifier.' });
+    const url = new URL(request.url);
 
-    if (req.method === 'GET') {
-      const isCheckOnly = req.query?.checkOnly === 'true';
+    if (method === 'GET') {
+      const roomId = url.searchParams.get('roomId');
+      if (!validRoomId(roomId)) {
+        return jsonResponse(400, { error: 'Invalid room identifier.' });
+      }
+
+      const isCheckOnly = url.searchParams.get('checkOnly') === 'true';
       const query = new URLSearchParams({
         select: isCheckOnly ? 'updated_at' : 'payload,updated_at',
         room_id: `eq.${roomId}`,
-        limit: '1'
+        limit: '1',
       });
-      const response = await callSupabase(config, `clinic_sync_state?${query}`);
+
+      const response = await callSupabase(config, `clinic_sync_state?${query.toString()}`);
       const rows = await response.json();
-      const row = rows[0];
-      return sendJson(res, 200, {
+      const row = Array.isArray(rows) ? rows[0] : null;
+
+      return jsonResponse(200, {
         payload: isCheckOnly ? null : (row?.payload ?? null),
-        updatedAt: Number(row?.updated_at) || 0
+        updatedAt: Number(row?.updated_at) || 0,
       });
     }
 
-    const payload = body.payload;
+    // PUT রিকোয়েস্ট হ্যান্ডলিং
+    let body;
+    try {
+      body = await request.json();
+    } catch {
+      return jsonResponse(400, { error: 'Invalid JSON body.' });
+    }
+
+    const roomId = body?.roomId;
+    if (!validRoomId(roomId)) {
+      return jsonResponse(400, { error: 'Invalid room identifier.' });
+    }
+
+    const payload = body?.payload;
     if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
-      return sendJson(res, 400, { error: 'Invalid clinic state payload.' });
+      return jsonResponse(400, { error: 'Invalid clinic state payload.' });
     }
-    if (Buffer.byteLength(JSON.stringify(payload), 'utf8') > 4_000_000) {
-      return sendJson(res, 413, { error: 'Clinic state is too large to save.' });
+
+    const serializedPayload = JSON.stringify(payload);
+    const byteSize = new TextEncoder().encode(serializedPayload).length;
+    if (byteSize > 4_000_000) {
+      return jsonResponse(413, { error: 'Clinic state is too large to save.' });
     }
+
     const updatedAt = Number(payload.updatedAt) || Date.now();
+
     await callSupabase(config, 'clinic_sync_state?on_conflict=room_id', {
       method: 'POST',
-      headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
-      body: JSON.stringify({ room_id: roomId, payload, updated_at: updatedAt })
+      headers: {
+        Prefer: 'resolution=merge-duplicates,return=minimal',
+      },
+      body: JSON.stringify({
+        room_id: roomId,
+        payload,
+        updated_at: updatedAt,
+      }),
     });
-    return sendJson(res, 200, { saved: true });
+
+    return jsonResponse(200, { saved: true, updatedAt });
   } catch (error) {
     console.error('Clinic state API failed:', error);
-    return sendJson(res, 503, { error: 'ক্লাউড ডেটাবেসে সংযোগ করা যায়নি।' });
+    return jsonResponse(503, {
+      error: 'ক্লাউড ডেটাবেসে সংযোগ করা যায়নি।',
+      detail: error?.message || 'Unknown error',
+    });
   }
 }
