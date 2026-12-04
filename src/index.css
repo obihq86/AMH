@@ -750,7 +750,7 @@ div.liquid-glass-3d-panel::before {
 
 
 
-/* ===== Neon Crystal (Dark) (.amh-t-neon-crystal-dark) — পেইজের ব্যাকগ্রাউন্ড অক্ষত, শুধু সাব-প্যানেলে ইফেক্ট ===== */
+/* ===== ৪. এমারেল্ড, সায়ান ও পার্পল গ্লো গ্লাস (.amh-t-neon-crystal-dark) ===== */
 .amh-t-neon-crystal-dark .spotlight-card:has(> .crystal-glass-panel) {
   background: transparent !important;
   padding: 0 !important;
@@ -763,7 +763,6 @@ div.liquid-glass-3d-panel::before {
   display: none !important;
 }
 
-/* মূল প্যানেল ও কার্ড বক্স */
 .amh-t-neon-crystal-dark :is(
   .crystal-glass-panel,
   [class*="from-[#FAF5FF]"],
@@ -777,22 +776,22 @@ div.liquid-glass-3d-panel::before {
   --cg-radius: 12px;                 /* কর্নার রেডিয়াস */
 
   /* ব্যাকগ্রাউন্ড কালার ও অপাসিটি */
-  --cg-bg-start: 10, 24, 58;         /* বাম-উপরের RGB রঙ */
-  --cg-bg-mid: 13, 19, 46;           /* মাঝের মূল RGB রঙ */
-  --cg-bg-end: 36, 16, 62;           /* ডান-নিচের RGB রঙ */
+  --cg-bg-start: 10, 34, 44;         /* বাম-উপরের RGB রঙ */
+  --cg-bg-mid: 12, 24, 42;           /* মাঝের মূল RGB রঙ */
+  --cg-bg-end: 28, 16, 54;           /* ডান-নিচের RGB রঙ */
   --cg-bg-alpha: 0.98;               /* ব্যাকগ্রাউন্ড অপাসিটি (0.0 - 1.0) */
 
   /* নিয়ন কালার ও ভেতরের আভা */
-  --cg-glow-cyan: 0, 229, 255;       /* নিয়ন সায়ান RGB */
+  --cg-glow-cyan: 52, 211, 153;      /* এমারেল্ড/মিন্ট গ্লো RGB */
   --cg-glow-purple: 168, 85, 247;    /* নিয়ন পার্পল RGB */
-  --cg-glow-gold: 251, 146, 60;      /* নিয়ন গোল্ড/অরেঞ্জ RGB */
+  --cg-glow-gold: 34, 211, 238;      /* নিয়ন সায়ান RGB */
   --cg-glow-alpha: 0.02;             /* ভেতরের গ্রেডিয়েন্ট আভার তীব্রতা */
 
   /* কালার ও উজ্জ্বলতা কন্ট্রোল (সহজে বাড়ানো/কমানোর জন্য) */
-  --cg-glow-boost: 0.75;              /* সব নিয়ন গ্লো ও ওয়েভের উজ্জ্বলতা গুণক (0.5 - 2.0) */
-  --cg-rim-glow-boost: 1.0;          /* রিম ও বর্ডার উজ্জ্বলতা গুণক (0.5 - 1.5) */
+  --cg-glow-boost: 0.75;             /* সব নিয়ন গ্লো ও ওয়েভের উজ্জ্বলতা গুণক (0.5 - 2.0) */
+  --cg-rim-glow-boost: 1.00;         /* রিম ও বর্ডার উজ্জ্বলতা গুণক (0.5 - 1.5) */
   --cg-shine-alpha: 0.10;            /* ওপরের গ্লাস শাইনের উজ্জ্বলতা (0.0 - 0.6) */
-  --cg-text-shadow-alpha: 0.60;      /* লেখার পেছনের ডার্ক শ্যাডোর ঘনত্ব (0.0 - 1.0) */
+  --cg-text-shadow-alpha: 1.00;      /* লেখার পেছনের ডার্ক শ্যাডোর ঘনত্ব (0.0 - 1.0) */
 
   /* বর্ডার সাইজ (পুরুত্ব) ও গ্লো কন্ট্রোল */
   --cg-border-width: 0.01px;          /* মূল বর্ডারের পুরুত্ব */
@@ -806,7 +805,7 @@ div.liquid-glass-3d-panel::before {
   /* ব্লার ও টেক্সট কন্ট্রোল */
   --cg-blur: 26px;                   /* ব্যাকড্রপ ব্লার */
   --cg-saturate: 190%;               /* কালার স্যাচুরেশন */
-  --cg-text-color: #f8fafc;          /* দুই মুডে স্পষ্ট লেখার রঙ */
+  --cg-text-color: #f8fafc;          /* স্পষ্ট লেখার রঙ */
 
   position: relative;
   isolation: isolate;
@@ -815,18 +814,18 @@ div.liquid-glass-3d-panel::before {
 
   background:
     radial-gradient(
-      65% 85% at 14% 85%,
+      65% 85% at 15% 88%,
       rgba(var(--cg-glow-cyan), calc(var(--cg-glow-alpha) * var(--cg-glow-boost))) 0%,
       transparent 65%
     ),
     radial-gradient(
-      55% 75% at 55% 92%,
+      58% 78% at 56% 92%,
       rgba(var(--cg-glow-purple), calc((var(--cg-glow-alpha) + 0.05) * var(--cg-glow-boost))) 0%,
       transparent 65%
     ),
     radial-gradient(
-      55% 80% at 92% 78%,
-      rgba(var(--cg-glow-gold), calc((var(--cg-glow-alpha) - 0.03) * var(--cg-glow-boost))) 0%,
+      55% 80% at 90% 80%,
+      rgba(var(--cg-glow-gold), calc(var(--cg-glow-alpha) * var(--cg-glow-boost))) 0%,
       transparent 62%
     ),
     linear-gradient(
@@ -839,22 +838,21 @@ div.liquid-glass-3d-panel::before {
   backdrop-filter: blur(var(--cg-blur)) saturate(var(--cg-saturate)) !important;
   -webkit-backdrop-filter: blur(var(--cg-blur)) saturate(var(--cg-saturate)) !important;
 
-  border: var(--cg-border-width) solid rgba(255, 255, 255, calc(0.72 * var(--cg-rim-glow-boost))) !important;
+  border: var(--cg-border-width) solid rgba(167, 243, 208, calc(0.68 * var(--cg-rim-glow-boost))) !important;
   box-shadow:
     -10px 4px var(--cg-outer-glow-spread) -4px rgba(var(--cg-glow-cyan), calc(var(--cg-outer-glow-alpha) * var(--cg-glow-boost))),
     0 12px calc(var(--cg-outer-glow-spread) + 8px) -6px rgba(var(--cg-glow-purple), calc(var(--cg-outer-glow-alpha) * var(--cg-glow-boost))),
     10px 4px var(--cg-outer-glow-spread) -4px rgba(var(--cg-glow-gold), calc((var(--cg-outer-glow-alpha) - 0.06) * var(--cg-glow-boost))),
-    0 22px 48px -10px rgba(0, 0, 0, 0.55),
-    inset 0 2px 2px rgba(255, 255, 255, calc(0.95 * var(--cg-rim-glow-boost))),
+    0 20px 46px -10px rgba(0, 0, 0, 0.55),
+    inset 0 2px 2px rgba(255, 255, 255, calc(0.92 * var(--cg-rim-glow-boost))),
     inset 3px 0 var(--cg-inner-bevel-size) rgba(var(--cg-glow-cyan), calc(var(--cg-inner-bevel-alpha) * var(--cg-glow-boost))),
-    inset -3px 0 var(--cg-inner-bevel-size) rgba(var(--cg-glow-gold), calc(var(--cg-inner-bevel-alpha) * var(--cg-glow-boost))),
-    inset 0 -3px calc(var(--cg-inner-bevel-size) + 2px) rgba(192, 132, 252, calc((var(--cg-inner-bevel-alpha) + 0.07) * var(--cg-glow-boost))),
-    inset 0 0 22px rgba(56, 189, 248, calc(0.22 * var(--cg-glow-boost))) !important;
+    inset -3px 0 var(--cg-inner-bevel-size) rgba(var(--cg-glow-purple), calc(var(--cg-inner-bevel-alpha) * var(--cg-glow-boost))),
+    inset 0 -3px calc(var(--cg-inner-bevel-size) + 2px) rgba(var(--cg-glow-gold), calc((var(--cg-inner-bevel-alpha) + 0.06) * var(--cg-glow-boost))),
+    inset 0 0 22px rgba(52, 211, 153, calc(0.20 * var(--cg-glow-boost))) !important;
 
   color: var(--cg-text-color) !important;
 }
 
-/* চারপাশের উজ্জ্বল ইরিডিসেন্ট নিয়ন রিম রিং */
 .amh-t-neon-crystal-dark :is(
   .crystal-glass-panel,
   [class*="from-[#FAF5FF]"],
@@ -873,12 +871,11 @@ div.liquid-glass-3d-panel::before {
   pointer-events: none;
   background: linear-gradient(
     115deg,
-    #67e8f9 0%,
-    #ffffff 16%,
-    #38bdf8 32%,
-    #a855f7 52%,
-    #f472b6 70%,
-    #fdba74 86%,
+    #6ee7b7 0%,
+    #ffffff 18%,
+    #34d399 36%,
+    #22d3ee 58%,
+    #a855f7 82%,
     #ffffff 100%
   );
   -webkit-mask:
@@ -889,7 +886,6 @@ div.liquid-glass-3d-panel::before {
   opacity: calc(var(--cg-rim-ring-opacity) * var(--cg-rim-glow-boost));
 }
 
-/* ওপরের তির্যক গ্লাস শাইন + নিচের উজ্জ্বল লিকুইড ওয়েভ */
 .amh-t-neon-crystal-dark :is(
   .crystal-glass-panel,
   [class*="from-[#FAF5FF]"],
@@ -906,20 +902,18 @@ div.liquid-glass-3d-panel::before {
   z-index: 1;
   pointer-events: none;
   background:
-    radial-gradient(60% 42% at 22% 102%, rgba(var(--cg-glow-cyan), calc(0.45 * var(--cg-glow-boost))) 0%, transparent 70%),
-    radial-gradient(65% 48% at 62% 105%, rgba(217, 70, 239, calc(0.45 * var(--cg-glow-boost))) 0%, transparent 68%),
-    radial-gradient(50% 42% at 92% 96%, rgba(var(--cg-glow-gold), calc(0.42 * var(--cg-glow-boost))) 0%, transparent 68%),
+    radial-gradient(62% 45% at 22% 102%, rgba(var(--cg-glow-cyan), calc(0.44 * var(--cg-glow-boost))) 0%, transparent 70%),
+    radial-gradient(65% 48% at 65% 105%, rgba(var(--cg-glow-purple), calc(0.42 * var(--cg-glow-boost))) 0%, transparent 68%),
     linear-gradient(
       128deg,
       rgba(255, 255, 255, var(--cg-shine-alpha)) 0%,
       rgba(255, 255, 255, calc(var(--cg-shine-alpha) * 0.25)) 38%,
       transparent 38.5%,
       transparent 72%,
-      rgba(255, 255, 255, calc(var(--cg-shine-alpha) * 0.5)) 100%
+      rgba(255, 255, 255, calc(var(--cg-shine-alpha) * 0.45)) 100%
     );
 }
 
-/* ভেতরের টেক্সট ও চাইল্ড এলিমেন্টের স্পষ্টতা */
 .amh-t-neon-crystal-dark :is(
   .crystal-glass-panel,
   [class*="from-[#FAF5FF]"],
@@ -946,13 +940,12 @@ div.liquid-glass-3d-panel::before {
   text-shadow: 0 1px 2px rgba(0, 0, 0, var(--cg-text-shadow-alpha));
 }
 
-/* ছোট সাব-বক্স (rounded-xl) গুলোর জন্য হালকা গ্লাস ও স্পষ্ট টেক্সট */
 .amh-t-neon-crystal-dark :is(
   .animate-panel-slide-left div.rounded-xl.border,
   main div.rounded-xl.border
 ):not([class*="amh-gold-marked"]) {
-  background: rgba(15, 23, 56, calc(var(--cg-bg-alpha) + 0.18)) !important;
-  border-color: rgba(168, 85, 247, calc(0.35 * var(--cg-rim-glow-boost))) !important;
+  background: rgba(12, 30, 42, calc(var(--cg-bg-alpha) + 0.16)) !important;
+  border-color: rgba(52, 211, 153, calc(0.36 * var(--cg-rim-glow-boost))) !important;
   border-radius: var(--cg-radius) !important;
   color: var(--cg-text-color) !important;
   backdrop-filter: blur(14px) !important;
