@@ -14579,6 +14579,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
               })()}
               </div>
             </main>
+          </>
           )}
 
           {/* ===== Edit text inline — ইনলাইন এডিটর ===== */}
