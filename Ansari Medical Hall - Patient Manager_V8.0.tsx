@@ -10784,6 +10784,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
         </div>
       )}
 
+      <>
       <main
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
@@ -10795,7 +10796,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
         <div
           aria-hidden="true"
           className={`pointer-events-none absolute inset-0 rounded-t-3xl ${mainPanelSurface} opacity-10 ${(activeTab === 'tv' || currentUser?.isTvMode || currentUser?.role === 'tv') ? 'hidden' : ''}`}
-        />
+        ></div>
         <style dangerouslySetInnerHTML={{ __html: `
           @keyframes panelSlideFromRight {
             from { transform: translateX(36px); opacity: 0.15; }
@@ -14136,6 +14137,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
                 </div>
               )}
             </div>
+            </div>
           </div>
         )}
         {/* ===== টিভি সেটআপ প্যানেল — শুধুমাত্র এডমিন (নেভ-বারের নতুন বাটন থেকে) ===== */}
@@ -14579,7 +14581,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
               })()}
               </div>
             </main>
-
+          </>
           {/* ===== Edit text inline — ইনলাইন এডিটর ===== */}
           {inlineEditor && (() => {
         const viewportWidth = typeof window !== 'undefined' ? window.innerWidth : 390;
