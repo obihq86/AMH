@@ -1124,69 +1124,46 @@ const QueuePatientRow = React.memo(function QueuePatientRow({
                           <span className="text-base sm:text-lg leading-none mt-0.5 sm:mt-0">{toLatinDigits(tokenLabel || `#${patient.serialNumber}`)}</span>
                         </div>
 
-                        <div className="sm:flex sm:items-center sm:gap-x-2 sm:gap-y-0.5 sm:flex-wrap min-w-0">
-                          <div className="flex items-center gap-1.5 flex-wrap">
-                            <h3 className={`text-sm sm:text-base font-black leading-tight ${isSelected ? 'text-white' : 'text-slate-900'}`}>{patient.name}</h3>
+                        <div className="min-w-0 flex flex-col gap-0.5">
+                          <div className="flex items-center gap-2">
+                            <h3 className={`text-sm sm:text-base font-black leading-tight truncate ${isSelected ? 'text-white' : 'text-slate-900'}`}>
+                              {patient.name}
+                            </h3>
+                            <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-md ${isSelected ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'}`}>
+                              {toBengaliDigits(patient.ageYears)}y {toBengaliDigits(patient.ageMonths)}m {toBengaliDigits(patient.ageDays || 0)}d
+                            </span>
                             {patient.status === 'COMPLETED' && (
-                              <span className="text-[11px] font-black bg-emerald-200 text-emerald-950 border border-emerald-500 px-1.5 py-0.2 rounded-md flex items-center gap-1">
+                              <span className="text-[10px] font-black bg-emerald-200 text-emerald-950 border border-emerald-500 px-1 rounded-md flex items-center gap-0.5">
                                 <CheckCircle className="w-3 h-3 text-emerald-700" />
                                 <span>সেবা সম্পন্ন</span>
                               </span>
                             )}
                             {patient.status === 'CALLED' && (
-                              <span className="text-[11px] font-black bg-blue-200 text-blue-950 border border-blue-500 px-1.5 py-0.2 rounded-md flex items-center gap-1 animate-pulse">
+                              <span className="text-[10px] font-black bg-blue-200 text-blue-950 border border-blue-500 px-1 rounded-md flex items-center gap-0.5 animate-pulse">
                                 <PhoneForwarded className="w-3 h-3 text-blue-700" />
-                                <span>বর্তমানে ডাকা হচ্ছে</span>
-                              </span>
-                            )}
-                            {patient.status === 'ABSENT' && (
-                              <span className="text-[11px] font-black bg-purple-200 text-purple-950 border border-purple-500 px-1.5 py-0.2 rounded-md flex items-center gap-1">
-                                <UserX className="w-3 h-3 text-purple-700" />
-                                <span>অনুপস্থিত</span>
-                              </span>
-                            )}
-                            {patient.status === 'CANCELLED' && (
-                              <span className="text-[11px] font-black bg-rose-200 text-rose-950 border border-rose-500 px-1.5 py-0.2 rounded-md flex items-center gap-1">
-                                <XCircle className="w-3 h-3 text-rose-700" />
-                                <span>স্থগিত / বাতিল</span>
-                              </span>
-                            )}
-                            {patient.patientCode && (
-                              <span className="text-[11px] font-mono font-black bg-emerald-100 text-emerald-900 border border-emerald-300 px-1.5 py-0.2 rounded-md">
-                                ID: {patient.patientCode}
-                              </span>
-                            )}
-                            <span className={`text-sm font-bold px-1.5 py-0.5 rounded-md ${isSelected ? 'bg-slate-600/80 text-slate-100 opacity-100' : 'bg-slate-100 text-slate-900'}`}>
-                              {toBengaliDigits(patient.ageYears)}y {toBengaliDigits(patient.ageMonths)}m {toBengaliDigits(patient.ageDays || 0)}d
-                            </span>
-                            {patient.phoneNumber && (
-                              <span className={`text-xs font-mono font-bold px-1.5 py-0.2 rounded-md flex items-center gap-1 ${isSelected ? 'bg-slate-600/80 text-slate-100' : 'text-slate-700 bg-slate-100'}`}>
-                                <Phone className={`w-3 h-3 opacity-70 ${isSelected ? 'text-emerald-300' : 'text-emerald-600'}`} />
-                                <span>{patient.phoneNumber}</span>
+                                <span>ডাকা হচ্ছে</span>
                               </span>
                             )}
                           </div>
-
-                          <div className={`flex items-center gap-1.5 text-xs font-medium mt-0.5 sm:mt-0 ${isSelected ? 'text-slate-300 opacity-100' : 'text-slate-600 opacity-75'}`}>
+                          <div className={`flex items-center gap-x-3 text-[10px] sm:text-xs font-medium ${isSelected ? 'text-slate-300' : 'text-slate-500'}`}>
                             <span className="flex items-center gap-1">
                               <Clock className="w-3 h-3 opacity-60" />
                               <span>{patient.registeredAt}</span>
                             </span>
-                            {patient.symptoms && (
-                              <>
-                                <span>•</span>
-                                <span className={`font-semibold ${isSelected ? 'text-slate-100' : 'text-slate-700'}`}>{patient.symptoms}</span>
-                              </>
+                            {(patient.registeredByName || patient.updatedByName) && (
+                              <span className="flex items-center gap-1">
+                                <User className="w-3 h-3 opacity-60" />
+                                <span>{patient.updatedByName || patient.registeredByName}</span>
+                              </span>
+                            )}
+                            {projectedCallTime && (
+                              <span className="flex items-center gap-1 text-emerald-600 font-bold">
+                                <Clock className="w-3 h-3 opacity-60" />
+                                <span>{projectedCallTime}</span>
+                              </span>
                             )}
                           </div>
                         </div>
-                      </div>
-
-                      <div className="text-xs font-bold p-1 sm:p-0 rounded-xl sm:shrink-0">
-                        <span className={`flex items-center gap-1 whitespace-nowrap ${isSelected ? 'text-emerald-200' : 'text-emerald-800'}`}>
-                          <Clock className="w-3.5 h-3.5 shrink-0" />
-                          <span>{projectedCallTime}</span>
-                        </span>
                       </div>
 
                       {!isGuest && (
@@ -6859,7 +6836,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
 
     const projectedDate = new Date(baseMs + waitMins * 60000);
     const clockStr = projectedDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-    return `সম্ভাব্য ডাক: ${clockStr} (~${toBengaliDigits(waitMins)} মিনিট)`;
+    return `সম্ভাব্য ডাক: ${clockStr}`;
   }, [avgServiceMinutes, chamberStartTime]);
 
   // TV তালিকার প্রতিটি রোগীর সম্ভাব্য ডাকের শুধু সময় (ঘড়ি) বের করা
@@ -7464,7 +7441,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
         const nextTs = Math.max(baseStamp, prevTs + 1);
         logicalClockRef.current = Math.max(logicalClockRef.current, nextTs);
         // নিয়ম: অন্য স্ট্যাটাস আইকনে ক্লিক করলে "প্রবেশ" চিহ্ন উঠে যায়
-        return { ...p, status: newStatus, inChamber: false, updatedTimestamp: nextTs };
+        return { ...p, status: newStatus, inChamber: false, updatedByName: currentUser?.name || 'স্টাফ', updatedTimestamp: nextTs };
       }
       return p;
     });
@@ -7489,7 +7466,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
           callPatientByName(p.name);
         }
 
-        return { ...p, inChamber: !p.inChamber, updatedTimestamp: nextTs };
+        return { ...p, inChamber: !p.inChamber, updatedByName: currentUser?.name || 'স্টাফ', updatedTimestamp: nextTs };
       }
       return p;
     });
@@ -7520,7 +7497,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
         const nextTs = Math.max(baseStamp, prevTs + (++bump));
         logicalClockRef.current = Math.max(logicalClockRef.current, nextTs);
         // নিয়ম: অন্য স্ট্যাটাস আইকনে ক্লিক করলে "প্রবেশ" চিহ্ন উঠে যায়
-        return { ...p, status: newStatus, inChamber: false, updatedTimestamp: nextTs };
+        return { ...p, status: newStatus, inChamber: false, updatedByName: currentUser?.name || 'স্টাফ', updatedTimestamp: nextTs };
       }
       return p;
     });
@@ -7690,7 +7667,12 @@ export default function App({ cloudSyncEnabled = true } = {}) {
             </div>
             <div className="min-w-0">
               <h4 className="text-sm font-black text-slate-900 truncate">{patient.name}</h4>
-              <div className="text-[11px] font-semibold text-slate-600 flex flex-wrap gap-x-2"><span>{toBengaliDigits(patient.ageYears)}y {toBengaliDigits(patient.ageMonths)}m {toBengaliDigits(patient.ageDays || 0)}d</span>{patient.phoneNumber ? <span className="font-mono">{patient.phoneNumber}</span> : null}</div>
+              <div className="text-[11px] font-semibold text-slate-600 flex flex-wrap gap-x-2">
+                <span>{toBengaliDigits(patient.ageYears)}y {toBengaliDigits(patient.ageMonths)}m {toBengaliDigits(patient.ageDays || 0)}d</span>
+                {patient.phoneNumber ? <span className="font-mono">{patient.phoneNumber}</span> : null}
+                {patient.registeredByName && <span className="text-slate-600">নিবন্ধন: {patient.registeredByName}</span>}
+                {patient.updatedByName && <span className="text-slate-900">সম্পাদিত: {patient.updatedByName}</span>}
+              </div>
             </div>
           </div>
           <button type="button" onClick={() => handleUpdateStatus(patient.id, 'WAITING')} className="h-8 px-2.5 flex items-center gap-1 bg-cyan-100 hover:bg-cyan-200 text-cyan-800 border border-cyan-300 rounded-lg transition cursor-pointer shadow-xs text-[11px] font-black shrink-0" title="অপেক্ষমান তালিকায় ফিরিয়ে আনুন" aria-label={`${patient.name} কে অপেক্ষমান তালিকায় ফিরিয়ে আনুন`}><RotateCcw className="w-4 h-4 text-cyan-700" /> ফেরত</button>
@@ -7709,7 +7691,12 @@ export default function App({ cloudSyncEnabled = true } = {}) {
             </div>
             <div className="min-w-0">
               <h4 className="text-sm font-black text-slate-900 truncate">{patient.name}</h4>
-              <div className="text-[11px] font-semibold text-slate-600 flex flex-wrap gap-x-2"><span>{toBengaliDigits(patient.ageYears)}y {toBengaliDigits(patient.ageMonths)}m {toBengaliDigits(patient.ageDays || 0)}d</span>{patient.phoneNumber ? <span className="font-mono">{patient.phoneNumber}</span> : null}</div>
+              <div className="text-[11px] font-semibold text-slate-600 flex flex-wrap gap-x-2">
+                <span>{toBengaliDigits(patient.ageYears)}y {toBengaliDigits(patient.ageMonths)}m {toBengaliDigits(patient.ageDays || 0)}d</span>
+                {patient.phoneNumber ? <span className="font-mono">{patient.phoneNumber}</span> : null}
+                {patient.registeredByName && <span className="text-slate-600">নিবন্ধন: {patient.registeredByName}</span>}
+                {patient.updatedByName && <span className="text-slate-900">সম্পাদিত: {patient.updatedByName}</span>}
+              </div>
             </div>
           </div>
           <button type="button" onClick={() => handleUpdateStatus(patient.id, 'WAITING')} className="h-8 px-2.5 flex items-center gap-1 bg-cyan-100 hover:bg-cyan-200 text-cyan-800 border border-cyan-300 rounded-lg transition cursor-pointer shadow-xs text-[11px] font-black shrink-0" title="অপেক্ষমান তালিকায় ফিরিয়ে আনুন" aria-label={`${patient.name} কে অপেক্ষমান তালিকায় ফিরিয়ে আনুন`}><RotateCcw className="w-4 h-4 text-cyan-700" /> ফেরত</button>
@@ -7728,7 +7715,11 @@ export default function App({ cloudSyncEnabled = true } = {}) {
             </div>
             <div className="min-w-0">
               <h4 className="text-sm font-black text-slate-900 truncate">{rec.name}</h4>
-              <div className="text-[11px] font-semibold text-slate-600">ডিলিট: {rec.deletedAt ? new Date(rec.deletedAt).toLocaleString('bn-BD', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—'}</div>
+              <div className="text-[11px] font-semibold text-slate-600 flex items-center gap-2 flex-wrap">
+                <span>ডিলিট: {rec.deletedAt ? new Date(rec.deletedAt).toLocaleString('bn-BD', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—'}</span>
+                {rec.patient?.registeredByName && <span className="text-slate-600">নিবন্ধন: {rec.patient.registeredByName}</span>}
+                {rec.deletedByName && <span className="text-slate-900">ডিলিটকারী: {rec.deletedByName}</span>}
+              </div>
             </div>
           </div>
           <button type="button" onClick={() => handleRestoreDeletedRecord(rec)} className="h-8 px-2.5 flex items-center gap-1 bg-cyan-100 hover:bg-cyan-200 text-cyan-800 border border-cyan-300 rounded-lg transition cursor-pointer shadow-xs text-[11px] font-black shrink-0" title="কিউতে ফেরত আনুন" aria-label={`${rec.name} কে কিউতে ফেরত আনুন`}><RotateCcw className="w-4 h-4 text-cyan-700" /> ফেরত</button>
@@ -7756,6 +7747,8 @@ export default function App({ cloudSyncEnabled = true } = {}) {
                 <span>{toBengaliDigits(patient.ageYears)}y {toBengaliDigits(patient.ageMonths)}m {toBengaliDigits(patient.ageDays || 0)}d</span>
                 {patient.phoneNumber && <span className="font-mono">{patient.phoneNumber}</span>}
                 <span>{patient.registeredAt}</span>
+                {patient.registeredByName && <span className="text-slate-600">নিবন্ধন: {patient.registeredByName}</span>}
+                {patient.updatedByName && <span className="text-slate-900">সম্পাদিত: {patient.updatedByName}</span>}
               </div>
             </div>
           </div>
@@ -7796,6 +7789,13 @@ export default function App({ cloudSyncEnabled = true } = {}) {
                     <div className="flex items-center gap-2 min-w-0">
                       <span className="font-mono text-[11px] font-black text-slate-700">{toLatinDigits(queueTokenInfo.tokenLabelById.get(p.id) || (p.serialNumber ? `#${p.serialNumber}` : '—'))}</span>
                       <span className="text-sm font-black text-slate-900 truncate">{p.name || '(রোগী)'}</span>
+                      {(p.updatedByName || p.registeredByName || p.deletedByName) && (
+                        <span className="text-[10px] font-bold text-slate-900/80 bg-white/40 px-1 rounded-sm">
+                          {p.registeredByName && <span className="font-normal">নিবন্ধন: {p.registeredByName} </span>}
+                          {p.updatedByName && <span>সম্পাদিত: {p.updatedByName} </span>}
+                          {p.deletedByName && <span>ডিলিটকারী: {p.deletedByName}</span>}
+                        </span>
+                      )}
                     </div>
                     <button type="button" onClick={() => sec.label === 'ডিলিট' ? handleRestoreDeletedRecord(p) : handleUpdateStatus(p.id, 'WAITING')} className="h-6 px-1.5 flex items-center gap-1 bg-white hover:bg-cyan-50 text-cyan-800 border border-cyan-200 rounded-md shadow-2xs text-[10px] font-bold shrink-0" title="অপেক্ষমান তালিকায় ফিরিয়ে আনুন"><RotateCcw className="w-3 h-3" /> ফেরত</button>
                   </div>
@@ -8210,7 +8210,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
     // "ডিলিট" প্যানেলের জন্য মুছে-যাওয়া রোগীর রেকর্ড সংরক্ষণ (ফেরত আনার সুবিধার্থে পূর্ণ রোগী-স্ন্যাপশটও রাখা হয়)
     const deletedNow = (patientsByDate[queueSelectedDate] || [])
       .filter((p) => idSet.has(p.id))
-      .map((p) => ({ id: p.id, name: p.name, serialNumber: p.serialNumber, deletedAt: deleteTs, patient: p }));
+      .map((p) => ({ id: p.id, name: p.name, serialNumber: p.serialNumber, deletedAt: deleteTs, deletedByName: currentUser?.name || 'স্টাফ', patient: p }));
     const prevRecords = Array.isArray(deletedRecords[queueSelectedDate]) ? deletedRecords[queueSelectedDate] : [];
     const recById = new Map(prevRecords.map((r) => [r.id, r]));
     deletedNow.forEach((r) => recById.set(r.id, r));
@@ -8260,7 +8260,8 @@ export default function App({ cloudSyncEnabled = true } = {}) {
       registeredAt: src.registeredAt || '',
       registeredTimestamp: Number(src.registeredTimestamp) || stamp,
       updatedTimestamp: stamp,
-      registeredByName: src.registeredByName || (currentUser?.name || 'স্টাফ')
+      updatedByName: currentUser?.name || 'স্টাফ',
+      registeredByName: src.registeredByName || (currentUser?.name || 'স্টAF')
     };
     const nextList = [...list, restored].sort((a, b) => (a.serialNumber || 0) - (b.serialNumber || 0));
     const updatedMap = { ...patientsByDate, [date]: nextList };
@@ -8474,6 +8475,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
       phoneNumber: editQueuePhone.trim(),
       symptoms: editQueueSymptoms.trim(),
       status: editQueueStatus,
+      updatedByName: currentUser?.name || 'স্টাফ',
       // এডিট ফর্মে স্ট্যাটাস বদলালে "প্রবেশ" চিহ্ন উঠে যায়
       inChamber: editQueueStatus !== editingQueuePatient.status ? false : editingQueuePatient.inChamber,
       updatedTimestamp: getNextLogicalTime()

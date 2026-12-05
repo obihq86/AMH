@@ -31,6 +31,14 @@ export const AmhQueueView = ({
         </div>
         <div className="min-w-0">
           <h4 className="text-base font-black text-slate-900 truncate">{patient.name}</h4>
+          {patient.registeredByName || patient.updatedByName ? (
+            <p className="text-[10px] text-slate-500 flex items-center gap-1 mt-0.5">
+              <span className="opacity-75">
+                {patient.updatedByName ? 'সম্পাদিত: ' : 'নিবন্ধন: '}
+              </span>
+              {patient.updatedByName || patient.registeredByName}
+            </p>
+          ) : null}
           <div className="text-xs font-semibold text-slate-600 flex flex-wrap gap-x-2">
             <span>{toBengaliDigits(patient.ageYears)}y {toBengaliDigits(patient.ageMonths)}m {toBengaliDigits(patient.ageDays || 0)}d</span>
             {patient.phoneNumber ? <span className="font-mono">{patient.phoneNumber}</span> : null}
