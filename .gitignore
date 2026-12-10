@@ -29,6 +29,7 @@ tmp-shot.mjs
 *.docx
 *.xlsx
 amh-*.png
+BACKUP_*
 
 .claude/
 

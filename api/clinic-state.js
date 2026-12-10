@@ -80,6 +80,28 @@ export async function onRequest(context) {
       }
 
       const isCheckOnly = url.searchParams.get('checkOnly') === 'true';
+      const clientUpdatedAt = Number(url.searchParams.get('clientUpdatedAt') || 0);
+
+      // clientUpdatedAt থাকলে আগে শুধু updated_at চেক করে পরিবর্তন না থাকলে payload আনবে না
+      if (!isCheckOnly && clientUpdatedAt > 0) {
+        const metaQuery = new URLSearchParams({
+          select: 'updated_at',
+          room_id: `eq.${roomId}`,
+          limit: '1',
+        });
+        const metaRes = await callSupabase(config, `clinic_sync_state?${metaQuery.toString()}`);
+        const metaRows = await metaRes.json();
+        const serverUpdatedAt = Number(Array.isArray(metaRows) ? metaRows[0]?.updated_at : 0) || 0;
+
+        if (serverUpdatedAt <= clientUpdatedAt) {
+          return jsonResponse(200, {
+            payload: null,
+            updatedAt: serverUpdatedAt,
+            unchanged: true,
+          });
+        }
+      }
+
       const query = new URLSearchParams({
         select: isCheckOnly ? 'updated_at' : 'payload,updated_at',
         room_id: `eq.${roomId}`,
@@ -89,10 +111,20 @@ export async function onRequest(context) {
       const response = await callSupabase(config, `clinic_sync_state?${query.toString()}`);
       const rows = await response.json();
       const row = Array.isArray(rows) ? rows[0] : null;
+      const serverUpdatedAt = Number(row?.updated_at) || 0;
+
+      if (isCheckOnly) {
+        return jsonResponse(200, {
+          payload: null,
+          updatedAt: serverUpdatedAt,
+          unchanged: false,
+        });
+      }
 
       return jsonResponse(200, {
-        payload: isCheckOnly ? null : (row?.payload ?? null),
-        updatedAt: Number(row?.updated_at) || 0,
+        payload: row?.payload ?? null,
+        updatedAt: serverUpdatedAt,
+        unchanged: false,
       });
     }
 
@@ -121,6 +153,25 @@ export async function onRequest(context) {
     }
 
     const updatedAt = Number(payload.updatedAt) || Date.now();
+
+    const existingRes = await callSupabase(
+      config,
+      `clinic_sync_state?${new URLSearchParams({
+        select: 'updated_at',
+        room_id: `eq.${roomId}`,
+        limit: '1',
+      }).toString()}`
+    );
+    const existingRows = await existingRes.json();
+    const currentDbUpdatedAt = Number(Array.isArray(existingRows) ? existingRows[0]?.updated_at : 0) || 0;
+
+    if (currentDbUpdatedAt > 0 && updatedAt <= currentDbUpdatedAt) {
+      return jsonResponse(200, {
+        saved: false,
+        skipped: true,
+        updatedAt: currentDbUpdatedAt,
+      });
+    }
 
     await callSupabase(config, 'clinic_sync_state?on_conflict=room_id', {
       method: 'POST',

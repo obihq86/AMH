@@ -5,3 +5,8 @@ compatibility_date = "2026-11-16"
 directory = "./dist"
 html_handling = "auto"
 not_found_handling = "single-page-application"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "amh-queue-db"
+database_id = "f1568686-5853-4a7f-bbd0-cb806ae87f24"

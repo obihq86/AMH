@@ -2,25 +2,38 @@ import { createHmac, scryptSync, timingSafeEqual } from 'node:crypto';
 
 const SESSION_COOKIE = 'amh_clinic_session';
 const SESSION_SECONDS = 12 * 60 * 60;
+const LOGIN_WINDOW_SECONDS = 15 * 60;
+const MAX_FAILED_ATTEMPTS = 5;
+const LOCKOUT_SECONDS = 15 * 60;
 
-function requiredEnv(name) {
-  const value = process.env[name]?.trim();
+function readEnv(name, envObj) {
+  const raw = envObj && Object.prototype.hasOwnProperty.call(envObj, name)
+    ? envObj[name]
+    : process.env?.[name];
+  return typeof raw === 'string' ? raw.trim() : '';
+}
+
+function requiredEnv(name, envObj) {
+  const value = readEnv(name, envObj);
   if (!value) throw new Error(`Missing server environment variable: ${name}`);
   return value;
 }
 
-export function getServerConfig() {
-  const baseUrl = requiredEnv('SUPABASE_URL').replace(/\/+$/, '');
-  const serviceKey = requiredEnv('SUPABASE_SERVICE_ROLE_KEY');
-  if (!/^https:\/\/[^/]+$/i.test(baseUrl)) throw new Error('SUPABASE_URL must be an HTTPS project URL.');
-  return { baseUrl, serviceKey };
+export function getServerConfig(envObj) {
+  const db = envObj?.DB;
+  if (!db) {
+    throw new Error("Missing D1 database binding 'DB'.");
+  }
+  return { db };
 }
 
-export function getAuthConfig() {
-  const config = getServerConfig();
-  const sessionSecret = requiredEnv('CLINIC_SESSION_SECRET');
-  const pinHash = requiredEnv('CLINIC_PIN_HASH');
-  if (Buffer.byteLength(sessionSecret) < 32) throw new Error('CLINIC_SESSION_SECRET must be at least 32 bytes.');
+export function getAuthConfig(envObj) {
+  const config = getServerConfig(envObj);
+  const sessionSecret = requiredEnv('CLINIC_SESSION_SECRET', envObj);
+  const pinHash = requiredEnv('CLINIC_PIN_HASH', envObj);
+  if (Buffer.byteLength(sessionSecret) < 32) {
+    throw new Error('CLINIC_SESSION_SECRET must be at least 32 bytes.');
+  }
   return { ...config, sessionSecret, pinHash };
 }
 
@@ -44,11 +57,16 @@ export function verifyPin(pin, encodedHash) {
 }
 
 function parseCookies(header = '') {
-  return Object.fromEntries(header.split(';').map((part) => {
-    const index = part.indexOf('=');
-    if (index < 0) return ['', ''];
-    return [part.slice(0, index).trim(), part.slice(index + 1).trim()];
-  }).filter(([key]) => key));
+  return Object.fromEntries(
+    header
+      .split(';')
+      .map((part) => {
+        const index = part.indexOf('=');
+        if (index < 0) return ['', ''];
+        return [part.slice(0, index).trim(), part.slice(index + 1).trim()];
+      })
+      .filter(([key]) => key)
+  );
 }
 
 export function createSession(secret) {
@@ -58,11 +76,29 @@ export function createSession(secret) {
   return `${payload}.${signature(payload, secret)}`;
 }
 
+function getCookieHeader(req) {
+  if (!req?.headers) return '';
+  if (typeof req.headers.get === 'function') {
+    return req.headers.get('cookie') || '';
+  }
+  return req.headers.cookie || '';
+}
+
+function getHeaderValue(req, name) {
+  if (!req?.headers) return '';
+  if (typeof req.headers.get === 'function') {
+    return req.headers.get(name) || '';
+  }
+  return req.headers[name.toLowerCase()] || req.headers[name] || '';
+}
+
 export function hasValidSession(req, secret) {
-  const token = parseCookies(req.headers.cookie)[SESSION_COOKIE];
+  const token = parseCookies(getCookieHeader(req))[SESSION_COOKIE];
   if (!token) return false;
   const [payload, suppliedSignature] = token.split('.');
-  if (!payload || !suppliedSignature || !safeEqual(signature(payload, secret), suppliedSignature)) return false;
+  if (!payload || !suppliedSignature || !safeEqual(signature(payload, secret), suppliedSignature)) {
+    return false;
+  }
   try {
     const value = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'));
     return Number.isInteger(value.exp) && value.exp > Math.floor(Date.now() / 1000);
@@ -76,50 +112,94 @@ export function sessionCookie(token, maxAge = SESSION_SECONDS) {
 }
 
 export function ipHash(req, secret) {
-  const realIp = req.headers['x-real-ip'];
-  const forwarded = req.headers['x-forwarded-for'];
-  const address = (typeof realIp === 'string' ? realIp : '')
-    .trim()
+  const realIp = getHeaderValue(req, 'x-real-ip');
+  const forwarded = getHeaderValue(req, 'x-forwarded-for');
+  const address = (typeof realIp === 'string' ? realIp : '').trim()
     || (typeof forwarded === 'string' ? forwarded.split(',')[0] : '').trim()
-    || req.socket?.remoteAddress
+    || req?.socket?.remoteAddress
     || '';
   if (!address) throw new Error('Could not determine request address for login rate limiting.');
   return createHmac('sha256', secret).update(address).digest('hex');
 }
 
-export async function callSupabase(config, path, init = {}) {
-  const response = await fetch(`${config.baseUrl}/rest/v1/${path}`, {
-    ...init,
-    headers: {
-      apikey: config.serviceKey,
-      Authorization: `Bearer ${config.serviceKey}`,
-      'Content-Type': 'application/json',
-      ...init.headers
-    }
-  });
-  if (!response.ok) {
-    const detail = await response.text();
-    console.error(`Supabase server request failed (${response.status}):`, detail);
-    throw new Error('Supabase server request failed.');
-  }
-  return response;
-}
-
 export async function checkLoginLimit(config, hashedIp) {
-  const response = await callSupabase(config, 'rpc/check_clinic_login_limit', {
-    method: 'POST',
-    body: JSON.stringify({ p_ip_hash: hashedIp })
-  });
-  const result = await response.json();
-  const row = Array.isArray(result) ? result[0] : result;
-  return row || { allowed: false, retry_after_seconds: 900 };
+  const now = Math.floor(Date.now() / 1000);
+  const row = await config.db
+    .prepare(
+      `SELECT failed_count, window_started_at, locked_until
+       FROM clinic_login_attempts
+       WHERE ip_hash = ?`
+    )
+    .bind(hashedIp)
+    .first();
+
+  if (!row) {
+    return { allowed: true, retry_after_seconds: 0 };
+  }
+
+  if (row.locked_until > now) {
+    return {
+      allowed: false,
+      retry_after_seconds: row.locked_until - now
+    };
+  }
+
+  if (now - row.window_started_at > LOGIN_WINDOW_SECONDS) {
+    return { allowed: true, retry_after_seconds: 0 };
+  }
+
+  return { allowed: true, retry_after_seconds: 0 };
 }
 
 export async function recordLoginAttempt(config, hashedIp, success) {
-  await callSupabase(config, 'rpc/record_clinic_login_attempt', {
-    method: 'POST',
-    body: JSON.stringify({ p_ip_hash: hashedIp, p_success: success })
-  });
+  const now = Math.floor(Date.now() / 1000);
+
+  if (success) {
+    await config.db
+      .prepare(
+        `INSERT INTO clinic_login_attempts (ip_hash, failed_count, window_started_at, locked_until, last_success_at)
+         VALUES (?, 0, ?, 0, ?)
+         ON CONFLICT(ip_hash) DO UPDATE SET
+           failed_count = 0,
+           window_started_at = excluded.window_started_at,
+           locked_until = 0,
+           last_success_at = excluded.last_success_at`
+      )
+      .bind(hashedIp, now, now)
+      .run();
+    return;
+  }
+
+  const existing = await config.db
+    .prepare(
+      `SELECT failed_count, window_started_at, locked_until
+       FROM clinic_login_attempts
+       WHERE ip_hash = ?`
+    )
+    .bind(hashedIp)
+    .first();
+
+  let failedCount = 1;
+  let windowStartedAt = now;
+
+  if (existing && now - existing.window_started_at <= LOGIN_WINDOW_SECONDS) {
+    failedCount = (existing.failed_count || 0) + 1;
+    windowStartedAt = existing.window_started_at;
+  }
+
+  const lockedUntil = failedCount >= MAX_FAILED_ATTEMPTS ? now + LOCKOUT_SECONDS : 0;
+
+  await config.db
+    .prepare(
+      `INSERT INTO clinic_login_attempts (ip_hash, failed_count, window_started_at, locked_until, last_success_at)
+       VALUES (?, ?, ?, ?, NULL)
+       ON CONFLICT(ip_hash) DO UPDATE SET
+         failed_count = excluded.failed_count,
+         window_started_at = excluded.window_started_at,
+         locked_until = excluded.locked_until`
+    )
+    .bind(hashedIp, failedCount, windowStartedAt, lockedUntil)
+    .run();
 }
 
 export function sendJson(res, status, value) {

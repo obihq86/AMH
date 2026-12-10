@@ -5212,7 +5212,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
     if (activeTheme === 'obsidian-neumorphic') {
       return {
         id: 'obsidian-neumorphic',
-        wrapper: 'min-h-screen bg-gradient-to-br from-[#1a1a23] via-[#15151d] to-[#1c1c26] text-[#f3f4fa]',
+        wrapper: 'min-h-screen amh-t-obsidian-neumorphic-dark bg-gradient-to-br from-[#1a1a23] via-[#15151d] to-[#1c1c26] text-[#f3f4fa]',
         header: 'bg-[#1b1b25] border-b border-[#2b2b3a] text-[#f3f4fa] shadow-[0_6px_20px_rgba(0,0,0,0.45)] relative sm:sticky sm:top-0 z-40',
         brandBox: 'w-full sm:w-auto bg-[#1e1e29] text-[#f3f4fa] border border-[#2e2e3d] rounded-2xl sm:rounded-3xl px-4 sm:px-5 py-3 sm:py-2.5 shadow-[6px_6px_16px_rgba(0,0,0,0.5),-4px_-4px_12px_rgba(70,70,95,0.12)] transition-all duration-300',
         brandSubtext: 'text-[#9a9cb0]',
@@ -10119,17 +10119,34 @@ export default function App({ cloudSyncEnabled = true } = {}) {
     queuePatients: activeQueuePatients
   };
 
+  const themeRootClass = useMemo(() => {
+    switch (activeTheme) {
+      case 'minimal-light': return 'amh-theme-minimal-light';
+      case 'minimal-dark': return 'amh-theme-minimal-dark';
+      case 'aurora-ui': return 'amh-t-aurora';
+      case 'gradient-mesh-ui': return 'amh-t-mesh';
+      case 'aurora-glassmorphism-ui': return 'amh-t-auroraglass';
+      case 'immersive-ui': return 'amh-t-immersive';
+      case 'organic-ui': return 'amh-t-organic';
+      case 'dental-mint': return 'amh-t-dental';
+      case 'luxe-frosted-glass': return 'amh-t-luxefrost';
+      case 'plain-green': return 'amh-t-plaingreen';
+      case 'puffy-3d-clay': return 'amh-t-puffy';
+      case 'sooti-art-clay': return 'amh-t-sooti';
+      case 'zomo-neo-cloud': return 'amh-t-zomo';
+      case 'dark-gold-luxe': return 'amh-theme-dark-gold';
+      case 'obsidian-neumorphic': return 'amh-t-obsidian-neumorphic-dark';
+      case 'neon-glass': return 'amh-t-neon-crystal-dark';
+      case 'neon-crystal-dark': return 'amh-t-neon-crystal-dark';
+      default: return '';
+    }
+  }, [activeTheme]);
+
   return (
     <div
       onClickCapture={handlePageInspectClick}
       onMouseMoveCapture={handlePageInspectMove}
-      className={`${themeStyles.wrapper} ${activeTheme === 'dark-gold-luxe' ? 'amh-theme-dark-gold' : activeTheme === 'obsidian-neumorphic' ? 'amh-theme-obsidian' : activeTheme === 'neon-glass' ? 'amh-theme-neon' : activeTheme === 'neon-crystal-dark' ? 'amh-t-neon-crystal-dark' : activeTheme === 'aurora-ui' ? 'amh-t-aurora' : activeTheme === 'gradient-mesh-ui' ? 'amh-t-mesh' : activeTheme === 'aurora-glassmorphism-ui' ? 'amh-t-auroraglass' : activeTheme === 'immersive-ui' ? 'amh-t-immersive' : activeTheme === 'organic-ui' ? 'amh-t-organic' : activeTheme === 'dental-mint' ? 'amh-t-dental' : activeTheme === 'luxe-frosted-glass' ? 'amh-t-luxefrost' : activeTheme === 'plain-green' ? 'amh-t-plaingreen' : activeTheme === 'puffy-3d-clay' ? 'amh-t-puffy' : activeTheme === 'sooti-art-clay' ? 'amh-t-sooti' : activeTheme === 'zomo-neo-cloud' ? 'amh-t-zomo' : ''} flex flex-col font-sans ${(activeTab === 'tv' || currentUser?.isTvMode || currentUser?.role === 'tv') ? (isTvPortraitBoard ? 'pb-0 lg:h-full lg:overflow-hidden' : 'pb-0') : 'amh-bottomnav-pad pb-28 sm:pb-24'} transition-colors duration-300 $ ${(activeTab === 'tv' || currentUser?.isTvMode || currentUser?.role === 'tv') ? 'bg-black bg-none' : ''}{
-        selectAndAskMode
-          ? 'cursor-crosshair ring-4 ring-amber-400 select-none'
-          : inlineEditMode
-          ? 'cursor-crosshair ring-4 ring-emerald-400 select-none'
-          : ''
-      }`}
+      className={`${themeStyles.wrapper} ${themeRootClass} flex flex-col font-sans ${(activeTab === 'tv' || currentUser?.isTvMode || currentUser?.role === 'tv') ? (isTvPortraitBoard ? 'pb-0 lg:h-full lg:overflow-hidden' : 'pb-0') : 'amh-bottomnav-pad pb-28 sm:pb-24'} transition-colors duration-300 ${(activeTab === 'tv' || currentUser?.isTvMode || currentUser?.role === 'tv') ? 'bg-black bg-none' : ''} ${selectAndAskMode ? 'cursor-crosshair ring-4 ring-amber-400 select-none' : inlineEditMode ? 'cursor-crosshair ring-4 ring-emerald-400 select-none' : ''}`}
     >
       <style dangerouslySetInnerHTML={{ __html: GLOBAL_PREVIEW_CSS }} />
 
@@ -13916,27 +13933,21 @@ export default function App({ cloudSyncEnabled = true } = {}) {
             </div>
             </div>
 
-            {/* চেম্বার ও সময় সেটিংস কার্ড */}
+            {/* চেম্বার সেটিংস কার্ড */}
             <div  variant="sub">
             <div className={`${themeStyles.subCard} p-5 space-y-4 border ${themeStyles.settingsBorder || 'border-emerald-300'}`}>
-              <div className="flex items-center justify-between border-b border-slate-200 pb-2.5">
-                <div className={`flex items-center gap-2 font-black text-xs ${themeStyles.settingsText || 'text-emerald-800'}`}>
-                  <Clock className="w-4 h-4" />
-                  <span>চেম্বার ও সময় সেটিংস (লাইভ কিউ ক্যালকুলেশন)</span>
-                </div>
-              </div>
 
-              {/* ৭ দিনের চেম্বার অন/অফ শিডিউল (ছুটি ও বন্ধের দিন নির্ধারণ) */}
+              {/* শিডিউল */}
               <div className="space-y-2">
                 <div className="flex items-center justify-between gap-x-3 flex-nowrap">
                   <label className="text-[11px] font-bold text-slate-800 flex items-center gap-1.5 shrink-0 whitespace-nowrap">
                     <Calendar className="w-3.5 h-3.5 text-emerald-600" />
-                    <span>৭ দিনের চেম্বার অন/অফ শিডিউল:</span>
+                    <span>শিডিউল:</span>
                   </label>
                   {/* চেয়ার শুরুর সময় ও রোগী প্রতি গড় সময় — শিরোনামের ডান পাশে এক লাইনে */}
                   <div className="flex items-center gap-2 ml-auto flex-nowrap">
-                    <div className="flex items-center gap-1.5 shrink-0">
-                      <label className="text-[10px] font-bold text-slate-700 whitespace-nowrap">চেয়ার শুরুর সময়:</label>
+                    <div className="flex items-center gap-1 shrink-0">
+                      <label className="text-[10px] font-bold text-slate-700 whitespace-nowrap">চেম্বার শুরু:</label>
                       <input
                         type="time"
                         value={chamberStartTime}
@@ -13945,10 +13956,10 @@ export default function App({ cloudSyncEnabled = true } = {}) {
                           setChamberStartTime(newTime);
                           broadcastFullState(patientsByDate, teamMembers, newTime, avgServiceMinutes, whatsappTemplate, patientIdDirectory, undefined, undefined, patientIdPrefix, undefined, closedDates);
                         }}
-                        className={`px-1.5 py-1 text-[11px] font-bold focus:outline-none ${themeStyles.input}`}
+                        className={`w-[70px] px-0.5 py-0.5 text-[10px] font-bold focus:outline-none ${themeStyles.input}`}
                       />
                     </div>
-                    <div className="flex items-center gap-1.5 shrink-0">
+                    <div className="flex items-center gap-1 shrink-0">
                       <label className="text-[10px] font-bold text-slate-700 whitespace-nowrap">রোগী প্রতি গড় সময়:</label>
                       <select
                         value={avgServiceMinutes}
@@ -13957,10 +13968,10 @@ export default function App({ cloudSyncEnabled = true } = {}) {
                           setAvgServiceMinutes(val);
                           broadcastFullState(patientsByDate, teamMembers, chamberStartTime, val, whatsappTemplate, patientIdDirectory, undefined, undefined, patientIdPrefix, undefined, closedDates);
                         }}
-                        className={`px-1.5 py-1 text-[11px] font-bold focus:outline-none cursor-pointer ${themeStyles.input}`}
+                        className={`px-1 py-1 text-[11px] font-bold focus:outline-none cursor-pointer ${themeStyles.input}`}
                       >
                         <option value="2">২ মি.</option>
-                        <option value="3">৩ মি. (ডিফল্ট)</option>
+                        <option value="3">৩ মি.</option>
                         <option value="5">৫ মি.</option>
                         <option value="7">৭ মি.</option>
                         <option value="10">১০ মি.</option>
