@@ -363,15 +363,6 @@ html, body {
 
 /* ===== নন-গোল্ড থিম: নেভিগেশন অপরিবর্তিত রেখে কেবল কনটেন্ট কার্ডে থিম-রঙের কাচের এজ ও গভীরতা ===== */
 .amh-t-aurora { --amh-card-edge:linear-gradient(135deg,rgba(13,148,136,.72),rgba(6,182,212,.58),rgba(59,130,246,.42)); }
-.amh-t-mesh { --amh-card-edge:linear-gradient(135deg,rgba(99,102,241,.7),rgba(217,70,239,.58),rgba(245,158,11,.42)); }
-.amh-t-auroraglass { --amh-card-edge:linear-gradient(135deg,rgba(16,185,129,.68),rgba(20,184,166,.56),rgba(99,102,241,.42)); }
-.amh-t-immersive { --amh-card-edge:linear-gradient(135deg,rgba(6,182,212,.72),rgba(59,130,246,.56),rgba(99,102,241,.42)); }
-.amh-t-organic { --amh-card-edge:linear-gradient(135deg,rgba(101,163,13,.68),rgba(34,197,94,.52),rgba(217,119,6,.42)); }
-.amh-t-dental { --amh-card-edge:linear-gradient(135deg,rgba(20,184,166,.68),rgba(45,212,191,.52),rgba(251,146,60,.42)); }
-.amh-t-luxefrost { --amh-card-edge:linear-gradient(135deg,rgba(13,148,136,.68),rgba(99,102,241,.52),rgba(56,189,248,.42)); }
-.amh-t-plaingreen { --amh-card-edge:linear-gradient(135deg,rgba(22,163,74,.68),rgba(132,204,22,.52),rgba(13,148,136,.42)); }
-.amh-t-puffy { --amh-card-edge:linear-gradient(135deg,rgba(236,72,153,.64),rgba(167,139,250,.54),rgba(96,165,250,.42)); }
-.amh-t-sooti { --amh-card-edge:linear-gradient(135deg,rgba(180,83,9,.68),rgba(217,119,6,.54),rgba(190,24,93,.4)); }
   }
 }
 
@@ -412,32 +403,23 @@ html, body {
 
 /* ===== লাইট থিম — Neon-এর দুই পরিবর্তন মানানসই রূপ: (C) সাদা প্যানেল সামান্য ফ্রস্টেড কাচ + (D) থিম-নিজস্ব অ্যাকসেন্ট-টিন্ট সিলেকশন (গাঢ় লেখা) ===== */
 .amh-t-aurora{--amh-sel:rgba(13,148,136,.20);--amh-sel-chip:rgba(13,148,136,.32);--amh-sel-text:#0f3d38;}
-.amh-t-mesh{--amh-sel:rgba(124,58,237,.16);--amh-sel-chip:rgba(124,58,237,.28);--amh-sel-text:#3b1a6b;}
-.amh-t-auroraglass{--amh-sel:rgba(16,185,129,.18);--amh-sel-chip:rgba(16,185,129,.30);--amh-sel-text:#0d3b2e;}
-.amh-t-immersive{--amh-sel:rgba(37,99,235,.16);--amh-sel-chip:rgba(37,99,235,.28);--amh-sel-text:#0b2a52;}
-.amh-t-organic{--amh-sel:rgba(74,107,83,.20);--amh-sel-chip:rgba(74,107,83,.32);--amh-sel-text:#263A2C;}
-.amh-t-dental{--amh-sel:rgba(20,184,166,.20);--amh-sel-chip:rgba(20,184,166,.32);--amh-sel-text:#0f4d46;}
-.amh-t-luxefrost{--amh-sel:rgba(245,158,11,.22);--amh-sel-chip:rgba(245,158,11,.34);--amh-sel-text:#5c3a06;}
-.amh-t-plaingreen{--amh-sel:rgba(5,150,105,.18);--amh-sel-chip:rgba(5,150,105,.30);--amh-sel-text:#06402f;}
-.amh-t-puffy{--amh-sel:rgba(139,92,246,.18);--amh-sel-chip:rgba(139,92,246,.30);--amh-sel-text:#3b1a6b;}
-.amh-t-sooti{--amh-sel:rgba(186,122,93,.22);--amh-sel-chip:rgba(186,122,93,.34);--amh-sel-text:#5a2e18;}
-.amh-t-zomo{--amh-sel:rgba(124,58,237,.16);--amh-sel-chip:rgba(124,58,237,.28);--amh-sel-text:#3b1a6b;}
+
 /* C: যেসব প্যানেলে backdrop-blur আছে (কার্ড/ব্র্যান্ডবক্স/নেভ) → সামান্য ফ্রস্টেড (hover:bg-white/10 ইত্যাদি স্পর্শ করে না) */
-:is(.amh-t-aurora,.amh-t-mesh,.amh-t-auroraglass,.amh-t-immersive,.amh-t-organic,.amh-t-dental,.amh-t-luxefrost,.amh-t-plaingreen,.amh-t-puffy,.amh-t-sooti,.amh-t-zomo) [class*="backdrop-blur"] { background-color: rgba(255,255,255,0.82) !important; }
+:is(.amh-t-aurora[class*="backdrop-blur"] { background-color: rgba(255,255,255,0.82) !important; }
 /* Restore the header's original tint: its backdrop layer sits outside the header element. */
-:is(.amh-t-aurora,.amh-t-mesh,.amh-t-auroraglass,.amh-t-immersive,.amh-t-organic,.amh-t-dental,.amh-t-luxefrost,.amh-t-plaingreen,.amh-t-puffy,.amh-t-sooti,.amh-t-zomo) [data-amh-header-bg="true"] [class*="backdrop-blur"] { background-color: rgba(255,255,255,.10) !important; }
+:is(.amh-t-aurora) [data-amh-header-bg="true"] [class*="backdrop-blur"] { background-color: rgba(255,255,255,.10) !important; }
 @media (max-width: 639px) {
-  :is(.amh-t-aurora,.amh-t-mesh,.amh-t-auroraglass,.amh-t-immersive,.amh-t-organic,.amh-t-dental,.amh-t-luxefrost,.amh-t-plaingreen,.amh-t-puffy,.amh-t-sooti,.amh-t-zomo) [data-amh-header-bg="true"] [class*="backdrop-blur"] { background-color: rgba(2,6,23,.30) !important; }
+  :is(.amh-t-aurora) [data-amh-header-bg="true"] [class*="backdrop-blur"] { background-color: rgba(2,6,23,.30) !important; }
 }
 /* D: কিউ সিলেকশন — থিম-নিজস্ব অ্যাকসেন্ট টিন্ট + গাঢ় লেখা */
-:is(.amh-t-aurora,.amh-t-mesh,.amh-t-auroraglass,.amh-t-immersive,.amh-t-organic,.amh-t-dental,.amh-t-luxefrost,.amh-t-plaingreen,.amh-t-puffy,.amh-t-sooti,.amh-t-zomo) [data-queue-selected="true"] .bg-slate-700 { background-color: var(--amh-sel) !important; }
-:is(.amh-t-aurora,.amh-t-mesh,.amh-t-auroraglass,.amh-t-immersive,.amh-t-organic,.amh-t-dental,.amh-t-luxefrost,.amh-t-plaingreen,.amh-t-puffy,.amh-t-sooti,.amh-t-zomo) [data-queue-selected="true"] [class*="bg-slate-600"] { background-color: var(--amh-sel-chip) !important; }
-:is(.amh-t-aurora,.amh-t-mesh,.amh-t-auroraglass,.amh-t-immersive,.amh-t-organic,.amh-t-dental,.amh-t-luxefrost,.amh-t-plaingreen,.amh-t-puffy,.amh-t-sooti,.amh-t-zomo) [data-queue-selected="true"] h3.text-white { color: var(--amh-sel-text) !important; }
-:is(.amh-t-aurora,.amh-t-mesh,.amh-t-auroraglass,.amh-t-immersive,.amh-t-organic,.amh-t-dental,.amh-t-luxefrost,.amh-t-plaingreen,.amh-t-puffy,.amh-t-sooti,.amh-t-zomo) [data-queue-selected="true"] [class*="text-slate-1"], :is(.amh-t-aurora,.amh-t-mesh,.amh-t-auroraglass,.amh-t-immersive,.amh-t-organic,.amh-t-dental,.amh-t-luxefrost,.amh-t-plaingreen,.amh-t-puffy,.amh-t-sooti,.amh-t-zomo) [data-queue-selected="true"] [class*="text-slate-2"], :is(.amh-t-aurora,.amh-t-mesh,.amh-t-auroraglass,.amh-t-immersive,.amh-t-organic,.amh-t-dental,.amh-t-luxefrost,.amh-t-plaingreen,.amh-t-puffy,.amh-t-sooti,.amh-t-zomo) [data-queue-selected="true"] [class*="text-slate-3"] { color: var(--amh-sel-text) !important; }
-:is(.amh-t-aurora,.amh-t-mesh,.amh-t-auroraglass,.amh-t-immersive,.amh-t-organic,.amh-t-dental,.amh-t-luxefrost,.amh-t-plaingreen,.amh-t-puffy,.amh-t-sooti,.amh-t-zomo) [data-queue-selected="true"] [class*="text-emerald-2"], :is(.amh-t-aurora,.amh-t-mesh,.amh-t-auroraglass,.amh-t-immersive,.amh-t-organic,.amh-t-dental,.amh-t-luxefrost,.amh-t-plaingreen,.amh-t-puffy,.amh-t-sooti,.amh-t-zomo) [data-queue-selected="true"] [class*="text-emerald-3"] { color: var(--amh-sel-text) !important; }
+:is(.amh-t-aurora) [data-queue-selected="true"] .bg-slate-700 { background-color: var(--amh-sel) !important; }
+:is(.amh-t-aurora) [data-queue-selected="true"] [class*="bg-slate-600"] { background-color: var(--amh-sel-chip) !important; }
+:is(.amh-t-aurora) [data-queue-selected="true"] h3.text-white { color: var(--amh-sel-text) !important; }
+:is(.amh-t-aurora) [data-queue-selected="true"] [class*="text-slate-1"], :is(.amh-t-aurora) [data-queue-selected="true"] [class*="text-slate-2"], :is(.amh-t-aurora) [data-queue-selected="true"] [class*="text-slate-3"] { color: var(--amh-sel-text) !important; }
+:is(.amh-t-aurora) [data-queue-selected="true"] [class*="text-emerald-2"], :is(.amh-t-aurora) [data-queue-selected="true"] [class*="text-emerald-3"] { color: var(--amh-sel-text) !important; }
 
-/* ③+④ ইফেক্ট — সব লাইট থিমের সব "বক্স" (কার্ড/সেটিংস-বক্স/ফিল্ড-বক্স) এ: স্বচ্ছ টিন্ট + গোলাকার উপরের ধার + নরম ছায়া। বাদ: মেইন প্যানেল (rounded-t-3xl), বোর্ডের প্যানেল/সাব-প্যানেল (data-el), বাটন/ইনপুট/সিলেক্ট। ডার্ক থিম (dark-gold/obsidian/neon/immersive) এই নিয়মে নেই → অক্ষত */
-:is(.amh-t-aurora,.amh-t-mesh,.amh-t-auroraglass,.amh-t-immersive,.amh-t-organic,.amh-t-dental,.amh-t-luxefrost,.amh-t-plaingreen,.amh-t-puffy,.amh-t-sooti,.amh-t-zomo) :is([class*="rounded-xl"],[class*="rounded-2xl"],[class*="rounded-3xl"])[class*="border"]:not([data-el="panel"]):not([data-el="sub"]):not(button):not(input):not(select):not(textarea) { background-color: rgba(255,255,255,0.55) !important; border-top-left-radius: 18px !important; border-top-right-radius: 18px !important; border-top: 1px solid rgba(255,255,255,0.65) !important; box-shadow: 0 -6px 18px rgba(2,6,23,0.14), 0 6px 16px rgba(2,6,23,0.08) !important; }
+/* ③+④ ইফেক্ট — সব লাইট থিমের সব "বক্স" (কার্ড/সেটিংস-বক্স/ফিল্ড-বক্স) এ: স্বচ্ছ টিন্ট + গোলাকার উপরের ধার + নরম ছায়া। বাদ: মেইন প্যানেল (rounded-t-3xl), বোর্ডের প্যানেল/সাব-প্যানেল (data-el), বাটন/ইনপুট/সিলেক্ট। ডার্ক থিম (dark-gold/obsidian/neon) এই নিয়মে নেই → অক্ষত */
+:is(.amh-t-aurora) :is([class*="rounded-xl"],[class*="rounded-2xl"],[class*="rounded-3xl"])[class*="border"]:not([data-el="panel"]):not([data-el="sub"]):not(button):not(input):not(select):not(textarea) { background-color: rgba(255,255,255,0.55) !important; border-top-left-radius: 18px !important; border-top-right-radius: 18px !important; border-top: 1px solid rgba(255,255,255,0.65) !important; box-shadow: 0 -6px 18px rgba(2,6,23,0.14), 0 6px 16px rgba(2,6,23,0.08) !important; }
 
 /* নেভ আইকন: active হলে হালকা pulse / gear-এর জন্য spin (static PNG/SVG-এর ওপর transform → মসৃণ, ফ্লিকার নেই) */
 @keyframes amhNavPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.14); } }
@@ -789,39 +771,29 @@ html.amh-screen-rotation-active #root > div {
 
 /* ===== Liquid glass + vibrant mesh — content surfaces only; Dark Gold and fixed navigation stay untouched ===== */
 .amh-t-aurora { --amh-glass-tint:#14b8a6; --amh-glass-surface:rgba(255,255,255,.68); --amh-glass-sub:rgba(240,253,250,.58); --amh-glass-line:rgba(20,184,166,.30); }
-.amh-t-mesh { --amh-glass-tint:#d946ef; --amh-glass-surface:rgba(255,255,255,.70); --amh-glass-sub:rgba(253,244,255,.60); --amh-glass-line:rgba(217,70,239,.30); }
-.amh-t-auroraglass { --amh-glass-tint:#10b981; --amh-glass-surface:rgba(255,255,255,.64); --amh-glass-sub:rgba(236,253,245,.56); --amh-glass-line:rgba(16,185,129,.30); }
-.amh-t-immersive { --amh-glass-tint:#06b6d4; --amh-glass-surface:rgba(255,255,255,.68); --amh-glass-sub:rgba(240,249,255,.58); --amh-glass-line:rgba(6,182,212,.30); }
-.amh-t-organic { --amh-glass-tint:#65a30d; --amh-glass-surface:rgba(255,255,255,.70); --amh-glass-sub:rgba(247,254,231,.60); --amh-glass-line:rgba(101,163,13,.30); }
-.amh-t-dental { --amh-glass-tint:#2dd4bf; --amh-glass-surface:rgba(255,255,255,.70); --amh-glass-sub:rgba(240,253,250,.60); --amh-glass-line:rgba(45,212,191,.32); }
-.amh-t-luxefrost { --amh-glass-tint:#6366f1; --amh-glass-surface:rgba(255,255,255,.64); --amh-glass-sub:rgba(248,250,252,.54); --amh-glass-line:rgba(99,102,241,.30); }
-.amh-t-plaingreen { --amh-glass-tint:#16a34a; --amh-glass-surface:rgba(255,255,255,.70); --amh-glass-sub:rgba(240,253,244,.60); --amh-glass-line:rgba(22,163,74,.30); }
-.amh-t-puffy { --amh-glass-tint:#a78bfa; --amh-glass-surface:rgba(255,255,255,.72); --amh-glass-sub:rgba(250,245,255,.62); --amh-glass-line:rgba(167,139,250,.32); }
-.amh-t-sooti { --amh-glass-tint:#b45309; --amh-glass-surface:rgba(255,255,255,.70); --amh-glass-sub:rgba(255,247,237,.60); --amh-glass-line:rgba(180,83,9,.30); }
-.amh-t-zomo { --amh-glass-tint:#7c3aed; --amh-glass-surface:rgba(255,255,255,.68); --amh-glass-sub:rgba(250,245,255,.58); --amh-glass-line:rgba(124,58,237,.30); }
 .amh-theme-obsidian { --amh-glass-tint:#8b7cf6; --amh-glass-surface:rgba(30,30,41,.70); --amh-glass-sub:rgba(26,26,34,.62); --amh-glass-line:rgba(139,124,246,.36); }
 .amh-theme-neon { --amh-glass-tint:#3b82f6; --amh-glass-surface:rgba(18,20,29,.68); --amh-glass-sub:rgba(13,15,22,.58); --amh-glass-line:rgba(96,165,250,.38); }
-:is(.amh-t-aurora,.amh-t-mesh,.amh-t-auroraglass,.amh-t-immersive,.amh-t-organic,.amh-t-dental,.amh-t-luxefrost,.amh-t-plaingreen,.amh-t-puffy,.amh-t-sooti,.amh-t-zomo,.amh-theme-obsidian,.amh-theme-neon) .spotlight-card {
+:is(.amh-t-aurora,.amh-theme-obsidian,.amh-theme-neon) .spotlight-card {
   background:linear-gradient(135deg,color-mix(in srgb,var(--amh-glass-tint) 72%,white),color-mix(in srgb,var(--amh-glass-tint) 28%,white),color-mix(in srgb,var(--amh-glass-tint) 58%,white)) !important;
   box-shadow:0 16px 38px rgba(15,23,42,.12),0 0 28px color-mix(in srgb,var(--amh-glass-tint) 14%,transparent);
 }
-:is(.amh-t-aurora,.amh-t-mesh,.amh-t-auroraglass,.amh-t-immersive,.amh-t-organic,.amh-t-dental,.amh-t-luxefrost,.amh-t-plaingreen,.amh-t-puffy,.amh-t-sooti,.amh-t-zomo,.amh-theme-obsidian,.amh-theme-neon) .spotlight-card__surface {
+:is(.amh-t-aurora,.amh-theme-obsidian,.amh-theme-neon) .spotlight-card__surface {
   background-color:var(--amh-glass-surface) !important;
   background-image:linear-gradient(135deg,rgba(255,255,255,.30),transparent 34%,rgba(255,255,255,.06)) !important;
   -webkit-backdrop-filter:blur(20px) saturate(170%);
   backdrop-filter:blur(20px) saturate(170%);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.36),inset 0 -1px 0 rgba(255,255,255,.12);
 }
-:is(.amh-t-aurora,.amh-t-mesh,.amh-t-auroraglass,.amh-t-immersive,.amh-t-organic,.amh-t-dental,.amh-t-luxefrost,.amh-t-plaingreen,.amh-t-puffy,.amh-t-sooti,.amh-t-zomo,.amh-theme-obsidian,.amh-theme-neon) .spotlight-card--sub > .spotlight-card__surface {
+:is(.amh-t-aurora,.amh-theme-obsidian,.amh-theme-neon) .spotlight-card--sub > .spotlight-card__surface {
   background-color:var(--amh-glass-sub) !important;
 }
-:is(.amh-t-aurora,.amh-t-mesh,.amh-t-auroraglass,.amh-t-immersive,.amh-t-organic,.amh-t-dental,.amh-t-luxefrost,.amh-t-plaingreen,.amh-t-puffy,.amh-t-sooti,.amh-t-zomo,.amh-theme-obsidian,.amh-theme-neon) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),textarea,select) {
+:is(.amh-t-aurora,.amh-theme-obsidian,.amh-theme-neon) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),textarea,select) {
   border-color:var(--amh-glass-line);
   box-shadow:inset 0 1px 2px rgba(15,23,42,.04),0 1px 0 rgba(255,255,255,.32);
   -webkit-backdrop-filter:blur(12px) saturate(150%);
   backdrop-filter:blur(12px) saturate(150%);
 }
-:is(.amh-t-aurora,.amh-t-mesh,.amh-t-auroraglass,.amh-t-immersive,.amh-t-organic,.amh-t-dental,.amh-t-luxefrost,.amh-t-plaingreen,.amh-t-puffy,.amh-t-sooti,.amh-t-zomo,.amh-theme-obsidian,.amh-theme-neon) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),textarea,select):focus {
+:is(.amh-t-aurora,.amh-theme-obsidian,.amh-theme-neon) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),textarea,select):focus {
   box-shadow:0 0 0 3px color-mix(in srgb,var(--amh-glass-tint) 18%,transparent),inset 0 1px 2px rgba(15,23,42,.04);
 }
 `; 
@@ -2167,7 +2139,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
         }
       }
     } catch {}
-    return 'dental-mint';
+    return 'plain-green';
   });
 
   useEffect(() => {
@@ -4652,508 +4624,6 @@ export default function App({ cloudSyncEnabled = true } = {}) {
         accentBadge: 'bg-teal-50 text-teal-900 border-teal-200',
         settingsBorder: 'border-teal-300',
         settingsText: 'text-teal-800',
-        // TV Mood — Aurora UI
-        tvHeaderBanner: 'bg-gradient-to-br from-[#005C53]/95 via-[#042940]/92 to-[#0D3B66]/95 backdrop-blur-2xl border border-cyan-300/45 ring-1 ring-white/10 shadow-[0_22px_60px_-18px_rgba(0,255,213,0.35),0_8px_20px_-10px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.22)]',
-        tvClockCard: 'bg-white/10 backdrop-blur-2xl border border-cyan-400/40 text-cyan-50 shadow-[0_0_25px_rgba(6,182,212,0.3)]',
-        tvClockText: 'text-transparent bg-clip-text bg-gradient-to-r from-teal-200 via-cyan-200 to-blue-200',
-        tvClockDate: 'text-cyan-200/90',
-        tvDocName: 'text-cyan-300',
-        tvCurrentCard: 'bg-gradient-to-br from-[#021B23] via-[#042940] to-[#005C53] text-cyan-50 border-2 border-cyan-400 shadow-[0_14px_45px_rgba(0,92,83,0.45),inset_0_1px_3px_rgba(255,255,255,0.25)]',
-        tvCurrentDot: 'bg-cyan-400',
-        tvCurrentTitle: 'text-cyan-300',
-        tvCurrentAge: 'text-cyan-200',
-        tvChamberBadge: 'bg-cyan-400 text-slate-950 font-black',
-        tvTokenCurrent: 'text-cyan-100 drop-shadow-[0_4px_25px_rgba(6,182,212,0.7)]',
-        tvCurrentSubBadge: 'bg-cyan-950/70 border border-cyan-400/40',
-        tvNextCard: 'bg-gradient-to-br from-[#042940] via-[#0D3B66] to-[#021B23] text-emerald-50 border-2 border-emerald-400 shadow-[0_14px_40px_rgba(16,185,129,0.35)]',
-        tvNextDot: 'bg-emerald-400',
-        tvNextTitle: 'text-emerald-300',
-        tvNextBadge: 'bg-emerald-400 text-slate-950 font-black',
-        tvTokenNext: 'text-emerald-300 drop-shadow-[0_4px_20px_rgba(52,211,153,0.6)]',
-        tvNextAge: 'text-emerald-200',
-        tvNextSubBox: 'bg-emerald-950/70 border border-emerald-400/40',
-        tvListCard: 'bg-gradient-to-br from-[#021B23]/95 via-slate-950/90 to-[#042940]/90 backdrop-blur-2xl border border-cyan-400/35 shadow-[0_14px_40px_rgba(0,0,0,0.6)]',
-        tvCountBadge: 'bg-[#042940] text-cyan-300 border border-cyan-500/40',
-        tvListItem: 'bg-cyan-950/40 hover:bg-cyan-950/60 border border-cyan-400/25',
-        tvTokenList: 'text-cyan-300',
-        tvStatusBadge: 'bg-cyan-500/25 text-cyan-200 border border-cyan-500/40'
-      };
-    }
-    if (activeTheme === 'gradient-mesh-ui') {
-      return {
-        id: 'gradient-mesh-ui',
-        wrapper: 'min-h-screen bg-gradient-to-br from-[#F5F3FF] via-[#FDF2F8] to-[#FFF7ED] text-slate-800',
-        header: 'bg-gradient-to-r from-[#6366F1] via-[#D946EF] to-[#F59E0B] border-b border-white/25 text-white shadow-xl shadow-fuchsia-900/20 relative sm:sticky sm:top-0 z-40',
-        brandBox: 'w-full sm:w-auto bg-slate-950/45 text-white border-white/30 backdrop-blur-xl border rounded-2xl sm:rounded-3xl px-4 sm:px-5 py-3 sm:py-2.5 shadow-xl ring-1 ring-white/20 transition-all duration-300',
-        brandSubtext: 'text-pink-100',
-        brandDot: 'bg-amber-300 shadow-amber-300 shadow-md animate-pulse',
-        card: 'bg-white/95 backdrop-blur-md border border-fuchsia-100/90 rounded-2xl sm:rounded-3xl text-slate-800 shadow-[0_12px_32px_rgba(217,70,239,0.09),0_4px_14px_rgba(99,102,241,0.05)]',
-        subCard: 'bg-gradient-to-br from-[#FAF5FF] to-[#FFF1F2] border border-purple-100 rounded-2xl text-slate-800',
-        input: 'bg-white border border-pink-200 text-slate-800 placeholder-slate-400 focus:ring-2 focus:ring-fuchsia-400 focus:border-purple-400 rounded-xl shadow-xs',
-        buttonPrimary: 'bg-gradient-to-r from-indigo-500 via-fuchsia-500 to-amber-500 hover:from-indigo-600 hover:to-amber-600 active:scale-[0.98] text-white font-bold rounded-xl transition shadow-lg shadow-fuchsia-500/25',
-        navActive: 'bg-white text-fuchsia-950 shadow-sm font-black ring-1 ring-fuchsia-400',
-        navInactive: 'text-pink-100 hover:bg-white/10',
-        badgeChild: 'bg-gradient-to-r from-pink-500 to-rose-500 text-white font-black shadow-xs',
-        badgeGen: 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-black shadow-xs',
-        borderGen: 'border-l-indigo-500',
-        borderChild: 'border-l-pink-500',
-        dateActive: 'bg-gradient-to-r from-indigo-600 via-fuchsia-600 to-pink-600 text-white border-pink-700 ring-1 ring-pink-400 shadow-xs font-bold',
-        submitButton: 'bg-gradient-to-r from-indigo-500 via-fuchsia-500 to-amber-500 hover:from-indigo-600 hover:to-amber-600 text-white font-bold active:scale-95 disabled:opacity-40 shadow-lg shadow-fuchsia-500/30 border border-pink-300',
-        bottomNav: 'bg-gradient-to-r from-[#4F46E5]/[0.03] via-[#C026D3]/[0.03] to-[#D97706]/[0.03] backdrop-blur-md text-white',
-        presetActive: 'bg-gradient-to-r from-indigo-600 to-fuchsia-600 text-white border-purple-700 shadow-sm font-bold',
-        quickSymBtn: 'bg-pink-50/80 hover:bg-pink-100 text-slate-900 border-pink-200',
-        accentBadge: 'bg-purple-50 text-purple-900 border-purple-200',
-        settingsBorder: 'border-pink-300',
-        settingsText: 'text-fuchsia-800',
-        // TV Mood — Gradient Mesh UI
-        tvHeaderBanner: 'bg-gradient-to-br from-indigo-950/95 via-fuchsia-950/92 to-amber-950/95 backdrop-blur-2xl border border-fuchsia-300/45 ring-1 ring-white/10 shadow-[0_22px_60px_-18px_rgba(217,70,239,0.5),0_8px_20px_-10px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.22)]',
-        tvClockCard: 'bg-white/10 backdrop-blur-2xl border border-fuchsia-400/40 text-pink-50 shadow-[0_0_25px_rgba(217,70,239,0.3)]',
-        tvClockText: 'text-transparent bg-clip-text bg-gradient-to-r from-indigo-200 via-fuchsia-200 to-amber-200',
-        tvClockDate: 'text-pink-200/90',
-        tvDocName: 'text-amber-300',
-        tvCurrentCard: 'bg-gradient-to-br from-[#1E1B4B] via-[#4A044E] to-[#451A03] text-pink-50 border-2 border-fuchsia-400 shadow-[0_14px_45px_rgba(217,70,239,0.4),inset_0_1px_3px_rgba(255,255,255,0.25)]',
-        tvCurrentDot: 'bg-fuchsia-400',
-        tvCurrentTitle: 'text-fuchsia-300',
-        tvCurrentAge: 'text-pink-200',
-        tvChamberBadge: 'bg-fuchsia-400 text-slate-950 font-black',
-        tvTokenCurrent: 'text-fuchsia-100 drop-shadow-[0_4px_25px_rgba(217,70,239,0.7)]',
-        tvCurrentSubBadge: 'bg-fuchsia-950/70 border border-fuchsia-400/40',
-        tvNextCard: 'bg-gradient-to-br from-[#451A03] via-[#31102A] to-[#1E1B4B] text-amber-50 border-2 border-amber-400 shadow-[0_14px_40px_rgba(245,158,11,0.35)]',
-        tvNextDot: 'bg-amber-400',
-        tvNextTitle: 'text-amber-300',
-        tvNextBadge: 'bg-amber-400 text-slate-950 font-black',
-        tvTokenNext: 'text-amber-300 drop-shadow-[0_4px_20px_rgba(245,158,11,0.6)]',
-        tvNextAge: 'text-amber-200',
-        tvNextSubBox: 'bg-amber-950/70 border border-amber-400/40',
-        tvListCard: 'bg-gradient-to-br from-[#1E1B4B]/95 via-slate-950/90 to-[#4A044E]/90 backdrop-blur-2xl border border-fuchsia-400/35 shadow-[0_14px_40px_rgba(0,0,0,0.6)]',
-        tvCountBadge: 'bg-[#1E1B4B] text-fuchsia-300 border border-fuchsia-500/40',
-        tvListItem: 'bg-fuchsia-950/40 hover:bg-fuchsia-950/60 border border-fuchsia-400/25',
-        tvTokenList: 'text-amber-400',
-        tvStatusBadge: 'bg-fuchsia-500/25 text-fuchsia-200 border border-fuchsia-500/40'
-      };
-    }
-    if (activeTheme === 'aurora-glassmorphism-ui') {
-      return {
-        id: 'aurora-glassmorphism-ui',
-        wrapper: 'min-h-screen bg-gradient-to-br from-[#DCFCE7] via-[#E0F2FE] to-[#F3E8FF] text-slate-800',
-        header: 'bg-gradient-to-r from-emerald-600/85 via-teal-600/85 to-indigo-600/85 backdrop-blur-2xl backdrop-saturate-150 border-b border-white/40 text-white shadow-xl shadow-teal-900/15 relative sm:sticky sm:top-0 z-40',
-        brandBox: 'w-full sm:w-auto bg-white/20 text-white border-white/40 backdrop-blur-2xl border rounded-2xl sm:rounded-3xl px-4 sm:px-5 py-3 sm:py-2.5 shadow-[0_8px_32px_rgba(0,0,0,0.15),inset_0_1px_2px_rgba(255,255,255,0.5)] ring-1 ring-white/30 transition-all duration-300',
-        brandSubtext: 'text-cyan-100',
-        brandDot: 'bg-cyan-300 shadow-cyan-300 shadow-lg animate-pulse',
-        card: 'bg-white/85 backdrop-blur-xl border border-white/90 rounded-2xl sm:rounded-3xl text-slate-800 shadow-[0_12px_40px_rgba(13,148,136,0.09),0_4px_16px_rgba(99,102,241,0.05),inset_0_1px_1px_rgba(255,255,255,0.9)]',
-        subCard: 'bg-white/65 backdrop-blur-lg border border-white/80 rounded-2xl text-slate-800 shadow-[inset_0_1px_2px_rgba(255,255,255,0.95)]',
-        input: 'bg-white/90 backdrop-blur-md border border-teal-200 text-slate-800 placeholder-slate-400 focus:ring-2 focus:ring-teal-400 focus:border-cyan-400 rounded-xl shadow-xs',
-        buttonPrimary: 'bg-gradient-to-r from-emerald-500 via-teal-500 to-indigo-500 hover:from-emerald-600 hover:to-indigo-600 active:scale-[0.98] text-white font-bold rounded-xl transition shadow-[0_8px_20px_rgba(20,184,166,0.3),inset_0_1px_1px_rgba(255,255,255,0.4)]',
-        navActive: 'bg-white/90 backdrop-blur-md text-teal-950 shadow-md font-black ring-1 ring-cyan-400',
-        navInactive: 'text-cyan-100 hover:bg-white/15',
-        badgeChild: 'bg-gradient-to-r from-purple-500 to-pink-500 text-white font-black shadow-xs',
-        badgeGen: 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-black shadow-xs',
-        borderGen: 'border-l-teal-500',
-        borderChild: 'border-l-purple-500',
-        dateActive: 'bg-gradient-to-r from-teal-600 to-indigo-600 text-white border-teal-700 ring-1 ring-cyan-300 shadow-sm font-bold',
-        submitButton: 'bg-gradient-to-r from-emerald-500 via-teal-500 to-indigo-500 hover:from-emerald-600 hover:to-indigo-600 text-white font-bold active:scale-95 disabled:opacity-40 shadow-lg shadow-teal-500/30 border border-white/50',
-        bottomNav: 'bg-gradient-to-r from-emerald-700/[0.03] via-teal-700/[0.03] to-indigo-800/[0.03] backdrop-blur-md text-white',
-        presetActive: 'bg-gradient-to-r from-teal-600 to-indigo-600 text-white border-teal-700 shadow-sm font-bold',
-        quickSymBtn: 'bg-white/80 hover:bg-white text-teal-950 border-teal-200/80 shadow-2xs',
-        accentBadge: 'bg-white/85 text-teal-900 border-teal-200/80',
-        settingsBorder: 'border-teal-300/80',
-        settingsText: 'text-teal-800',
-        // TV Mood — Aurora Glassmorphism
-        tvHeaderBanner: 'bg-gradient-to-br from-emerald-950/92 via-teal-950/88 to-indigo-950/94 backdrop-blur-2xl border border-white/25 ring-1 ring-white/10 shadow-[0_22px_60px_-18px_rgba(16,185,129,0.45),0_8px_20px_-10px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.30)]',
-        tvClockCard: 'bg-white/10 backdrop-blur-2xl border border-white/40 text-cyan-50 shadow-[0_0_25px_rgba(6,182,212,0.35)]',
-        tvClockText: 'text-transparent bg-clip-text bg-gradient-to-r from-emerald-200 via-teal-200 to-cyan-200',
-        tvClockDate: 'text-cyan-200/90',
-        tvDocName: 'text-cyan-300',
-        tvCurrentCard: 'bg-gradient-to-br from-emerald-950/90 via-teal-950/90 to-indigo-950/90 backdrop-blur-2xl text-cyan-50 border-2 border-cyan-300 shadow-[0_14px_45px_rgba(6,182,212,0.45),inset_0_1px_3px_rgba(255,255,255,0.35)]',
-        tvCurrentDot: 'bg-cyan-300',
-        tvCurrentTitle: 'text-cyan-200',
-        tvCurrentAge: 'text-cyan-100',
-        tvChamberBadge: 'bg-cyan-300 text-slate-950 font-black',
-        tvTokenCurrent: 'text-cyan-100 drop-shadow-[0_4px_25px_rgba(6,182,212,0.7)]',
-        tvCurrentSubBadge: 'bg-white/10 backdrop-blur-md border border-white/30',
-        tvNextCard: 'bg-gradient-to-br from-indigo-950/90 via-slate-900/90 to-teal-950/90 backdrop-blur-2xl text-purple-100 border-2 border-purple-300 shadow-[0_14px_40px_rgba(168,85,247,0.35),inset_0_1px_3px_rgba(255,255,255,0.25)]',
-        tvNextDot: 'bg-purple-300',
-        tvNextTitle: 'text-purple-200',
-        tvNextBadge: 'bg-purple-300 text-slate-950 font-black',
-        tvTokenNext: 'text-purple-200 drop-shadow-[0_4px_20px_rgba(168,85,247,0.6)]',
-        tvNextAge: 'text-purple-100',
-        tvNextSubBox: 'bg-white/10 backdrop-blur-md border border-white/30',
-        tvListCard: 'bg-gradient-to-br from-slate-950/90 via-teal-950/85 to-indigo-950/85 backdrop-blur-2xl border border-white/25 shadow-[0_14px_40px_rgba(0,0,0,0.6)]',
-        tvCountBadge: 'bg-indigo-950/80 text-cyan-300 border border-white/25',
-        tvListItem: 'bg-white/10 hover:bg-white/15 border border-white/20',
-        tvTokenList: 'text-cyan-300',
-        tvStatusBadge: 'bg-cyan-500/25 text-cyan-100 border border-cyan-400/40'
-      };
-    }
-    if (activeTheme === 'immersive-ui') {
-      return {
-        id: 'immersive-ui',
-        wrapper: 'min-h-screen bg-gradient-to-br from-[#0B0F17] via-[#0D1524] to-[#0A101D] text-slate-800',
-        header: 'bg-gradient-to-r from-[#030712] via-[#0F172A] to-[#1E293B] border-b border-cyan-500/40 text-cyan-50 shadow-2xl shadow-black/60 relative sm:sticky sm:top-0 z-40',
-        brandBox: 'w-full sm:w-auto bg-[#030712]/90 text-cyan-400 border-cyan-500/50 backdrop-blur-xl border rounded-2xl sm:rounded-3xl px-4 sm:px-5 py-3 sm:py-2.5 shadow-2xl ring-1 ring-cyan-400/25 transition-all duration-300',
-        brandSubtext: 'text-cyan-300/90',
-        brandDot: 'bg-cyan-400 shadow-cyan-400 shadow-md animate-pulse',
-        card: 'bg-white/95 backdrop-blur-xl border border-cyan-200/80 rounded-2xl sm:rounded-3xl text-slate-800 shadow-[0_14px_35px_rgba(2,6,23,0.15),0_0_20px_rgba(6,182,212,0.08)]',
-        subCard: 'bg-[#F0F9FF] border border-cyan-200/70 rounded-2xl text-slate-800',
-        input: 'bg-white border border-cyan-300 text-slate-800 placeholder-slate-400 focus:ring-2 focus:ring-cyan-500 focus:border-blue-500 rounded-xl shadow-xs',
-        buttonPrimary: 'bg-gradient-to-r from-cyan-600 via-blue-600 to-indigo-600 hover:from-cyan-700 hover:to-indigo-700 active:scale-[0.98] text-white font-bold rounded-xl transition shadow-lg shadow-cyan-600/30',
-        navActive: 'bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-md font-black ring-1 ring-cyan-300',
-        navInactive: 'text-cyan-200/80 hover:bg-white/10 hover:text-white',
-        badgeChild: 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-black shadow-xs',
-        badgeGen: 'bg-gradient-to-r from-cyan-600 to-teal-600 text-white font-black shadow-xs',
-        borderGen: 'border-l-cyan-600',
-        borderChild: 'border-l-blue-600',
-        dateActive: 'bg-gradient-to-r from-cyan-600 to-blue-600 text-white border-blue-700 ring-1 ring-cyan-400 shadow-xs font-bold',
-        submitButton: 'bg-gradient-to-r from-cyan-600 via-blue-600 to-indigo-600 hover:from-cyan-700 hover:to-indigo-700 text-white font-bold active:scale-95 disabled:opacity-40 shadow-lg shadow-cyan-600/30 border border-cyan-400',
-        bottomNav: 'bg-[#030712]/[0.03] backdrop-blur-md text-cyan-100',
-        presetActive: 'bg-gradient-to-r from-cyan-600 to-blue-600 text-white border-blue-700 shadow-sm font-bold',
-        quickSymBtn: 'bg-cyan-50/80 hover:bg-cyan-100 text-slate-900 border-cyan-200',
-        accentBadge: 'bg-cyan-50 text-cyan-900 border-cyan-200',
-        settingsBorder: 'border-cyan-300',
-        settingsText: 'text-cyan-800',
-        // TV Mood — Immersive UI
-        tvHeaderBanner: 'bg-gradient-to-br from-[#030712]/96 via-[#071A1F]/92 to-[#0B1220]/96 backdrop-blur-2xl border border-cyan-400/45 ring-1 ring-cyan-400/10 shadow-[0_22px_60px_-18px_rgba(6,182,212,0.42),0_0_26px_rgba(6,182,212,0.16),inset_0_1px_0_rgba(255,255,255,0.14)]',
-        tvClockCard: 'bg-cyan-950/10 backdrop-blur-2xl border border-cyan-500/40 text-cyan-50 shadow-[0_0_25px_rgba(6,182,212,0.3)]',
-        tvClockText: 'text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-blue-200 to-indigo-200',
-        tvClockDate: 'text-cyan-300/90',
-        tvDocName: 'text-cyan-400',
-        tvCurrentCard: 'bg-gradient-to-br from-[#030712] via-[#0F172A] to-[#1E293B] text-cyan-50 border-2 border-cyan-400 shadow-[0_14px_45px_rgba(6,182,212,0.45),inset_0_1px_3px_rgba(6,182,212,0.3)]',
-        tvCurrentDot: 'bg-cyan-400',
-        tvCurrentTitle: 'text-cyan-300',
-        tvCurrentAge: 'text-cyan-200',
-        tvChamberBadge: 'bg-cyan-400 text-slate-950 font-black',
-        tvTokenCurrent: 'text-cyan-100 drop-shadow-[0_4px_25px_rgba(6,182,212,0.7)]',
-        tvCurrentSubBadge: 'bg-[#030712]/80 border border-cyan-500/40',
-        tvNextCard: 'bg-gradient-to-br from-[#1E293B] via-[#0F172A] to-[#030712] text-blue-50 border-2 border-blue-400 shadow-[0_14px_40px_rgba(59,130,246,0.35)]',
-        tvNextDot: 'bg-blue-400',
-        tvNextTitle: 'text-blue-300',
-        tvNextBadge: 'bg-blue-400 text-slate-950 font-black',
-        tvTokenNext: 'text-blue-300 drop-shadow-[0_4px_20px_rgba(59,130,246,0.6)]',
-        tvNextAge: 'text-blue-200',
-        tvNextSubBox: 'bg-[#030712]/80 border border-blue-500/40',
-        tvListCard: 'bg-[#030712]/95 backdrop-blur-2xl border border-cyan-500/35 shadow-[0_14px_40px_rgba(0,0,0,0.9)]',
-        tvCountBadge: 'bg-[#0F172A] text-cyan-300 border border-cyan-500/40',
-        tvListItem: 'bg-[#0F172A]/70 hover:bg-[#1E293B]/80 border border-cyan-500/25',
-        tvTokenList: 'text-cyan-400',
-        tvStatusBadge: 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40'
-      };
-    }
-    if (activeTheme === 'organic-ui') {
-      return {
-        id: 'organic-ui',
-        wrapper: 'min-h-screen bg-gradient-to-br from-[#F2F7F4] via-[#F6F9F5] to-[#EEF4EE] text-[#2D3A30]',
-        header: 'bg-gradient-to-r from-[#3D5A45] via-[#4A6B53] to-[#587B62] border-b border-[#2F4736] text-[#F3F8F4] shadow-md shadow-[#2F4736]/20 relative sm:sticky sm:top-0 z-40',
-        brandBox: 'w-full sm:w-auto bg-[#263A2C]/60 text-[#F3F8F4] border-white/20 backdrop-blur-xl border rounded-2xl sm:rounded-3xl px-4 sm:px-5 py-3 sm:py-2.5 shadow-xl ring-1 ring-white/15 transition-all duration-300',
-        brandSubtext: 'text-[#CDE3D2]',
-        brandDot: 'bg-[#94D1A3] shadow-[#94D1A3]',
-        card: 'bg-[#FCFDFB] border border-[#D5E3D8] rounded-2xl sm:rounded-3xl text-[#2D3A30] shadow-[0_10px_25px_-5px_rgba(61,90,69,0.08),0_4px_10px_-2px_rgba(45,58,48,0.03)]',
-        subCard: 'bg-[#F1F6F2] border border-[#D9E6DC] rounded-2xl text-[#2D3A30]',
-        input: 'bg-[#FCFDFB] border border-[#BDD1C2] text-[#2D3A30] placeholder-[#7E9684] focus:ring-2 focus:ring-[#4A6B53] focus:border-[#4A6B53] rounded-xl shadow-xs',
-        buttonPrimary: 'bg-[#4A6B53] hover:bg-[#3D5A45] active:scale-[0.98] text-white font-bold rounded-xl transition shadow-md shadow-[#4A6B53]/25',
-        navActive: 'bg-[#FCFDFB] text-[#263A2C] shadow-sm font-black ring-1 ring-[#4A6B53]',
-        navInactive: 'text-[#CDE3D2] hover:bg-[#3D5A45]/60',
-        badgeChild: 'bg-gradient-to-br from-[#E07A5F] to-[#C9684D] text-white font-black shadow-xs',
-        badgeGen: 'bg-gradient-to-br from-[#4A6B53] to-[#3D5A45] text-white font-black shadow-xs',
-        borderGen: 'border-l-[#4A6B53]',
-        borderChild: 'border-l-[#E07A5F]',
-        dateActive: 'bg-[#4A6B53] text-white border-[#3D5A45] ring-1 ring-[#94D1A3] shadow-xs font-bold',
-        submitButton: 'bg-[#4A6B53] hover:bg-[#3D5A45] active:scale-95 disabled:opacity-40 disabled:hover:bg-[#4A6B53] shadow-md shadow-[#4A6B53]/25 border border-[#81A88B]',
-        bottomNav: 'bg-gradient-to-r from-[#3D5A45]/[0.03] via-[#4A6B53]/[0.03] to-[#587B62]/[0.03] backdrop-blur-md text-[#F3F8F4]',
-        presetActive: 'bg-[#4A6B53] text-white border-[#3D5A45] shadow-sm font-bold',
-        quickSymBtn: 'bg-[#F4F8F5] hover:bg-[#E8F0EA] text-[#2D3A30] border-[#BDD1C2]',
-        accentBadge: 'bg-[#E8F0EA] text-[#263A2C] border-[#BDD1C2]',
-        settingsBorder: 'border-[#BDD1C2]',
-        settingsText: 'text-[#3D5A45]',
-        // TV Mood — Organic UI
-        tvHeaderBanner: 'bg-gradient-to-br from-[#263A2C]/95 via-[#334D3B]/92 to-[#3D5A45]/95 backdrop-blur-2xl border border-[#94D1A3]/45 ring-1 ring-white/10 shadow-[0_22px_60px_-18px_rgba(148,209,163,0.35),0_8px_20px_-10px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.20)]',
-        tvClockCard: 'bg-white/10 backdrop-blur-2xl border border-[#81A88B]/40 text-[#F3F8F4] shadow-[0_0_25px_rgba(148,209,163,0.25)]',
-        tvClockText: 'text-transparent bg-clip-text bg-gradient-to-r from-[#CDE3D2] via-[#94D1A3] to-[#81A88B]',
-        tvClockDate: 'text-[#CDE3D2]',
-        tvDocName: 'text-[#94D1A3]',
-        tvCurrentCard: 'bg-gradient-to-br from-[#1C2C21] via-[#263A2C] to-[#18251C] text-[#F3F8F4] border-2 border-[#81A88B] shadow-[0_14px_45px_rgba(61,90,69,0.45),inset_0_1px_3px_rgba(255,255,255,0.2)]',
-        tvCurrentDot: 'bg-[#94D1A3]',
-        tvCurrentTitle: 'text-[#94D1A3]',
-        tvCurrentAge: 'text-[#CDE3D2]',
-        tvChamberBadge: 'bg-[#81A88B] text-slate-950 font-black',
-        tvTokenCurrent: 'text-[#F3F8F4] drop-shadow-[0_4px_25px_rgba(129,168,139,0.6)]',
-        tvCurrentSubBadge: 'bg-[#18251C]/75 border border-[#81A88B]/40',
-        tvNextCard: 'bg-gradient-to-br from-[#3D251C] via-[#263A2C] to-[#1C2C21] text-[#F3F8F4] border-2 border-[#E07A5F] shadow-[0_14px_40px_rgba(224,122,95,0.35)]',
-        tvNextDot: 'bg-[#E07A5F]',
-        tvNextTitle: 'text-[#E07A5F]',
-        tvNextBadge: 'bg-[#E07A5F] text-white font-black',
-        tvTokenNext: 'text-[#E07A5F] drop-shadow-[0_4px_20px_rgba(224,122,95,0.6)]',
-        tvNextAge: 'text-[#FBE8DE]',
-        tvNextSubBox: 'bg-[#18251C]/75 border border-[#E07A5F]/40',
-        tvListCard: 'bg-gradient-to-br from-[#18251C]/95 via-slate-900/90 to-[#263A2C]/90 backdrop-blur-2xl border border-[#81A88B]/35 shadow-[0_14px_40px_rgba(28,44,33,0.5)]',
-        tvCountBadge: 'bg-[#1C2C21] text-[#94D1A3] border border-[#81A88B]/35',
-        tvListItem: 'bg-[#263A2C]/50 hover:bg-[#334D3B]/60 border border-[#81A88B]/25',
-        tvTokenList: 'text-[#94D1A3]',
-        tvStatusBadge: 'bg-[#81A88B]/25 text-[#CDE3D2] border border-[#81A88B]/40'
-      };
-    }
-    if (activeTheme === 'dental-mint') {
-      return {
-        id: 'dental-mint',
-        wrapper: 'min-h-screen bg-gradient-to-br from-[#E6F7F5] via-[#F4FAF8] to-[#FFF5F0] text-slate-800',
-        header: 'bg-gradient-to-r from-teal-700 via-teal-600 to-emerald-600 border-b border-teal-800/40 text-white shadow-md shadow-teal-900/10 relative sm:sticky sm:top-0 z-40',
-        brandBox: 'w-full sm:w-auto bg-teal-900/40 text-white border-white/20 backdrop-blur-xl border rounded-2xl sm:rounded-3xl px-4 sm:px-5 py-3 sm:py-2.5 shadow-xl ring-1 ring-white/15 transition-all duration-300',
-        brandSubtext: 'text-teal-200',
-        brandDot: 'bg-teal-300 shadow-teal-300',
-        card: 'bg-white/95 backdrop-blur-md border border-teal-100/90 rounded-2xl sm:rounded-3xl text-slate-800 shadow-[0_10px_25px_-5px_rgba(20,184,166,0.08),0_4px_12px_-2px_rgba(0,0,0,0.03)]',
-        subCard: 'bg-[#F0FAF8] border border-teal-100/80 rounded-2xl text-slate-800',
-        input: 'bg-white border border-teal-200 text-slate-800 placeholder-slate-400 focus:ring-2 focus:ring-teal-400 focus:border-teal-400 rounded-xl shadow-xs',
-        buttonPrimary: 'bg-teal-500 hover:bg-teal-600 active:scale-[0.98] text-white font-bold rounded-xl transition shadow-md shadow-teal-500/25',
-        navActive: 'bg-white text-teal-950 shadow-sm font-black ring-1 ring-teal-400',
-        navInactive: 'text-teal-100 hover:bg-teal-700/60',
-        badgeChild: 'bg-gradient-to-br from-[#FF7A59] to-[#F97316] text-white font-black shadow-xs',
-        badgeGen: 'bg-gradient-to-br from-teal-600 to-teal-700 text-white font-black shadow-xs',
-        borderGen: 'border-l-teal-500',
-        borderChild: 'border-l-[#FF7A59]',
-        dateActive: 'bg-teal-600 text-white border-teal-700 ring-1 ring-teal-400 shadow-xs',
-        submitButton: 'bg-teal-500 hover:bg-teal-600 active:scale-95 disabled:opacity-40 disabled:hover:bg-teal-500 shadow-md shadow-teal-600/25 border border-teal-300',
-        bottomNav: 'bg-gradient-to-r from-teal-700/[0.03] via-teal-600/[0.03] to-emerald-600/[0.03] backdrop-blur-md text-white',
-        presetActive: 'bg-teal-600 text-white border-teal-700 shadow-sm',
-        quickSymBtn: 'bg-teal-50 hover:bg-teal-100 text-teal-950 border-teal-200',
-        accentBadge: 'bg-teal-50 text-teal-800 border-teal-200',
-        settingsBorder: 'border-teal-300',
-        settingsText: 'text-teal-800',
-        // TV Mood — Dental Mint & Peach
-        tvHeaderBanner: 'bg-gradient-to-br from-teal-800/95 via-teal-700/92 to-emerald-700/95 backdrop-blur-2xl border border-teal-200/50 ring-1 ring-white/10 shadow-[0_22px_60px_-18px_rgba(45,212,191,0.45),0_8px_20px_-10px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.22)]',
-        tvClockCard: 'bg-white/10 backdrop-blur-2xl border border-teal-300/40 text-teal-50 shadow-[0_0_25px_rgba(20,184,166,0.3)]',
-        tvClockText: 'text-transparent bg-clip-text bg-gradient-to-r from-teal-200 via-emerald-200 to-cyan-200',
-        tvClockDate: 'text-teal-200',
-        tvDocName: 'text-teal-200',
-        tvCurrentCard: 'bg-gradient-to-br from-teal-950 via-teal-900 to-emerald-950 text-white border-2 border-teal-400 shadow-[0_14px_45px_rgba(20,184,166,0.4),inset_0_1px_3px_rgba(255,255,255,0.25)]',
-        tvCurrentDot: 'bg-teal-300',
-        tvCurrentTitle: 'text-teal-300',
-        tvCurrentAge: 'text-teal-200',
-        tvChamberBadge: 'bg-teal-400 text-slate-950 font-black',
-        tvTokenCurrent: 'text-white drop-shadow-[0_4px_25px_rgba(20,184,166,0.6)]',
-        tvCurrentSubBadge: 'bg-teal-900/60 border border-teal-400/30',
-        tvNextCard: 'bg-gradient-to-br from-[#2D1B18] via-slate-900 to-[#1F1715] text-white border-2 border-[#FF7A59] shadow-[0_14px_40px_rgba(255,122,89,0.35)]',
-        tvNextDot: 'bg-[#FF7A59]',
-        tvNextTitle: 'text-[#FF7A59]',
-        tvNextBadge: 'bg-[#FF7A59] text-white font-black',
-        tvTokenNext: 'text-[#FF7A59] drop-shadow-[0_4px_20px_rgba(255,122,89,0.6)]',
-        tvNextAge: 'text-orange-200',
-        tvNextSubBox: 'bg-[#2D1B18]/70 border border-[#FF7A59]/40',
-        tvListCard: 'bg-gradient-to-br from-teal-950/95 via-slate-900/90 to-emerald-950/90 backdrop-blur-2xl border border-teal-400/35 shadow-[0_14px_40px_rgba(13,148,136,0.3)]',
-        tvCountBadge: 'bg-teal-900 text-teal-200 border border-teal-400/40',
-        tvListItem: 'bg-teal-900/40 hover:bg-teal-900/60 border border-teal-400/25',
-        tvTokenList: 'text-[#FF7A59]',
-        tvStatusBadge: 'bg-teal-500/25 text-teal-200 border border-teal-400/35'
-      };
-    }
-    if (activeTheme === 'luxe-frosted-glass') {
-      return {
-        id: 'luxe-frosted-glass',
-        wrapper: 'min-h-screen bg-gradient-to-br from-[#EAE7DF] via-[#F4F1EA] to-[#DFE6E2] text-slate-800',
-        header: 'bg-[#181F26] border-b border-amber-400/30 text-amber-100 shadow-xl shadow-black/30 relative sm:sticky sm:top-0 z-40',
-        brandBox: 'w-full sm:w-auto bg-[#10151B]/80 text-amber-100 border-amber-400/30 backdrop-blur-2xl border rounded-2xl sm:rounded-3xl px-4 sm:px-5 py-3 sm:py-2.5 shadow-2xl ring-1 ring-amber-400/20 transition-all duration-300',
-        brandSubtext: 'text-amber-300/90',
-        brandDot: 'bg-amber-400 shadow-amber-400 shadow-md',
-        card: 'bg-white/90 backdrop-blur-xl border border-amber-200/80 rounded-2xl sm:rounded-3xl text-slate-800 shadow-[0_12px_32px_rgba(24,31,38,0.08),0_0_15px_rgba(245,158,11,0.06)]',
-        subCard: 'bg-[#F9F6F0] border border-amber-200/70 rounded-2xl text-slate-800',
-        input: 'bg-white border border-amber-200 text-slate-800 placeholder-slate-400 focus:ring-2 focus:ring-amber-400 focus:border-amber-400 rounded-xl shadow-xs',
-        buttonPrimary: 'bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-500 hover:from-amber-600 hover:to-yellow-600 active:scale-[0.98] text-slate-950 font-black rounded-xl transition shadow-lg shadow-amber-500/20',
-        navActive: 'bg-gradient-to-r from-amber-400 to-yellow-400 text-slate-950 shadow-md font-black ring-1 ring-amber-300',
-        navInactive: 'text-amber-100/70 hover:bg-white/10 hover:text-white',
-        badgeChild: 'bg-gradient-to-r from-orange-500 to-amber-500 text-white font-black shadow-xs',
-        badgeGen: 'bg-gradient-to-r from-teal-600 to-emerald-600 text-white font-black shadow-xs',
-        borderGen: 'border-l-teal-600',
-        borderChild: 'border-l-amber-500',
-        dateActive: 'bg-gradient-to-r from-amber-500 to-yellow-500 text-slate-950 border-amber-500 ring-1 ring-amber-300 font-black shadow-sm',
-        submitButton: 'bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-600 hover:to-yellow-600 text-slate-950 font-black active:scale-95 disabled:opacity-40 disabled:hover:from-amber-500 shadow-lg shadow-amber-500/25 border border-amber-300',
-        bottomNav: 'bg-[#181F26]/[0.03] backdrop-blur-md text-amber-100',
-        presetActive: 'bg-amber-500 text-slate-950 border-amber-400 font-black shadow-sm',
-        quickSymBtn: 'bg-amber-50/80 hover:bg-amber-100 text-slate-900 border-amber-200',
-        accentBadge: 'bg-amber-50 text-amber-900 border-amber-200',
-        settingsBorder: 'border-amber-300',
-        settingsText: 'text-amber-800',
-        // TV Mood — Luxe Frosted Glass
-        tvHeaderBanner: 'bg-gradient-to-br from-[#181F26]/96 via-[#1F2937]/92 to-[#181F26]/96 backdrop-blur-2xl border border-amber-300/45 ring-1 ring-white/10 shadow-[0_22px_60px_-18px_rgba(251,191,36,0.35),0_8px_20px_-10px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.16)]',
-        tvClockCard: 'bg-amber-950/10 backdrop-blur-2xl border border-amber-400/40 text-amber-100 shadow-[0_0_25px_rgba(245,158,11,0.3)]',
-        tvClockText: 'text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-100',
-        tvClockDate: 'text-amber-200',
-        tvDocName: 'text-amber-300',
-        tvCurrentCard: 'bg-gradient-to-br from-[#181F26] via-[#10151B] to-[#1E293B] text-amber-100 border-2 border-amber-400 shadow-[0_14px_45px_rgba(245,158,11,0.35),inset_0_1px_3px_rgba(255,255,255,0.25)]',
-        tvCurrentDot: 'bg-amber-400',
-        tvCurrentTitle: 'text-amber-300',
-        tvCurrentAge: 'text-amber-200',
-        tvChamberBadge: 'bg-amber-400 text-slate-950 font-black',
-        tvTokenCurrent: 'text-amber-100 drop-shadow-[0_4px_25px_rgba(245,158,11,0.6)]',
-        tvCurrentSubBadge: 'bg-[#10151B]/70 border border-amber-400/30',
-        tvNextCard: 'bg-gradient-to-br from-amber-950/80 via-[#181F26] to-[#10151B] text-amber-50 border-2 border-amber-400/80 shadow-[0_14px_40px_rgba(245,158,11,0.35)]',
-        tvNextDot: 'bg-amber-300',
-        tvNextTitle: 'text-amber-200',
-        tvNextBadge: 'bg-amber-400 text-slate-950 font-black',
-        tvTokenNext: 'text-amber-300 drop-shadow-[0_4px_20px_rgba(245,158,11,0.6)]',
-        tvNextAge: 'text-amber-200',
-        tvNextSubBox: 'bg-[#181F26]/70 border border-amber-400/40',
-        tvListCard: 'bg-[#10151B]/95 backdrop-blur-2xl border border-amber-400/35 shadow-[0_14px_40px_rgba(0,0,0,0.7)]',
-        tvCountBadge: 'bg-[#181F26] text-amber-300 border border-amber-400/40',
-        tvListItem: 'bg-white/5 hover:bg-white/10 border border-amber-400/25',
-        tvTokenList: 'text-amber-400',
-        tvStatusBadge: 'bg-amber-500/25 text-amber-200 border border-amber-400/35'
-      };
-    }
-    if (activeTheme === 'puffy-3d-clay') {
-      return {
-        id: 'puffy-3d-clay',
-        wrapper: 'min-h-screen bg-gradient-to-br from-[#EDE9FE] via-[#F3E8FF] to-[#FCE7F3] text-purple-950',
-        header: 'bg-gradient-to-r from-violet-700 via-purple-600 to-fuchsia-600 border-b-2 border-purple-400/40 text-white shadow-lg shadow-purple-600/20 relative sm:sticky sm:top-0 z-40',
-        brandBox: 'w-full sm:w-auto bg-purple-950/40 text-white border-white/30 backdrop-blur-xl border-2 rounded-2xl sm:rounded-3xl px-4 sm:px-5 py-3 sm:py-2.5 shadow-[inset_0_2px_4px_rgba(255,255,255,0.3),0_8px_20px_rgba(147,51,234,0.25)] ring-1 ring-white/20 transition-all duration-300',
-        brandSubtext: 'text-purple-200',
-        brandDot: 'bg-fuchsia-300 shadow-fuchsia-300 shadow-md',
-        card: 'bg-white/95 backdrop-blur-md border-2 border-purple-200/90 rounded-2xl sm:rounded-3xl text-purple-950 shadow-[0_12px_28px_rgba(168,85,247,0.14),inset_0_-2px_4px_rgba(168,85,247,0.05)]',
-        subCard: 'bg-[#FAF5FF] border-2 border-purple-100 rounded-2xl text-purple-950 shadow-[inset_0_2px_4px_rgba(255,255,255,0.7)]',
-        input: 'bg-white border-2 border-purple-200 text-purple-950 placeholder-purple-300 focus:ring-2 focus:ring-purple-400 focus:border-purple-400 rounded-xl shadow-xs',
-        buttonPrimary: 'bg-gradient-to-r from-violet-500 to-purple-600 hover:from-violet-600 hover:to-purple-700 active:scale-[0.98] text-white font-black rounded-xl transition shadow-[0_6px_16px_rgba(147,51,234,0.3),inset_0_1px_2px_rgba(255,255,255,0.4)]',
-        navActive: 'bg-white text-purple-950 shadow-md font-black ring-2 ring-purple-400',
-        navInactive: 'text-purple-100 hover:bg-purple-700/60',
-        badgeChild: 'bg-gradient-to-r from-pink-500 to-rose-500 text-white font-black shadow-xs',
-        badgeGen: 'bg-gradient-to-r from-violet-600 to-purple-600 text-white font-black shadow-xs',
-        borderGen: 'border-l-purple-500',
-        borderChild: 'border-l-pink-500',
-        dateActive: 'bg-gradient-to-r from-violet-600 to-purple-600 text-white border-purple-700 ring-2 ring-purple-300 font-black shadow-sm',
-        submitButton: 'bg-gradient-to-r from-violet-500 to-purple-600 hover:from-violet-600 hover:to-purple-700 text-white font-black active:scale-95 disabled:opacity-40 disabled:hover:from-violet-500 shadow-md shadow-purple-600/30 border border-purple-300',
-        bottomNav: 'bg-gradient-to-r from-violet-700/[0.03] via-purple-600/[0.03] to-fuchsia-600/[0.03] backdrop-blur-md text-purple-100',
-        presetActive: 'bg-purple-600 text-white border-purple-700 font-black shadow-sm',
-        quickSymBtn: 'bg-purple-50 hover:bg-purple-100 text-purple-950 border-purple-200',
-        accentBadge: 'bg-purple-100 text-purple-900 border-purple-200',
-        settingsBorder: 'border-purple-300',
-        settingsText: 'text-purple-800',
-        // TV Mood — Puffy 3D Clay
-        tvHeaderBanner: 'bg-gradient-to-br from-violet-800/95 via-purple-700/92 to-fuchsia-800/95 backdrop-blur-2xl border-2 border-purple-200/50 ring-1 ring-white/10 shadow-[0_22px_60px_-18px_rgba(168,85,247,0.5),0_8px_20px_-10px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.22)]',
-        tvClockCard: 'bg-white/10 backdrop-blur-2xl border-2 border-purple-300/40 text-purple-100 shadow-[0_0_25px_rgba(168,85,247,0.3)]',
-        tvClockText: 'text-transparent bg-clip-text bg-gradient-to-r from-violet-200 via-purple-200 to-pink-200',
-        tvClockDate: 'text-purple-200',
-        tvDocName: 'text-fuchsia-300',
-        tvCurrentCard: 'bg-gradient-to-br from-violet-950 via-purple-900 to-fuchsia-950 text-white border-2 border-purple-300 shadow-[0_14px_45px_rgba(168,85,247,0.4),inset_0_2px_4px_rgba(255,255,255,0.3)]',
-        tvCurrentDot: 'bg-fuchsia-300',
-        tvCurrentTitle: 'text-purple-200',
-        tvCurrentAge: 'text-purple-100',
-        tvChamberBadge: 'bg-purple-300 text-purple-950 font-black',
-        tvTokenCurrent: 'text-purple-100 drop-shadow-[0_4px_25px_rgba(168,85,247,0.6)]',
-        tvCurrentSubBadge: 'bg-purple-900/60 border border-purple-300/30',
-        tvNextCard: 'bg-gradient-to-br from-purple-950/90 via-slate-900 to-fuchsia-950/70 text-purple-100 border-2 border-pink-400 shadow-[0_14px_40px_rgba(236,72,153,0.35)]',
-        tvNextDot: 'bg-pink-400',
-        tvNextTitle: 'text-pink-300',
-        tvNextBadge: 'bg-pink-400 text-slate-950 font-black',
-        tvTokenNext: 'text-pink-300 drop-shadow-[0_4px_20px_rgba(236,72,153,0.6)]',
-        tvNextAge: 'text-pink-200',
-        tvNextSubBox: 'bg-pink-950/60 border border-pink-400/40',
-        tvListCard: 'bg-gradient-to-br from-purple-950/95 via-slate-950/90 to-violet-950/90 backdrop-blur-2xl border-2 border-purple-400/35 shadow-[0_14px_40px_rgba(147,51,234,0.35)]',
-        tvCountBadge: 'bg-purple-900 text-purple-200 border border-purple-400/40',
-        tvListItem: 'bg-purple-900/40 hover:bg-purple-900/60 border border-purple-300/25',
-        tvTokenList: 'text-pink-400',
-        tvStatusBadge: 'bg-purple-500/25 text-purple-200 border border-purple-300/35'
-      };
-    }
-    if (activeTheme === 'sooti-art-clay') {
-      return {
-        id: 'sooti-art-clay',
-        wrapper: 'min-h-screen bg-[#F7F2EB] text-[#4A3E39]',
-        header: 'bg-gradient-to-r from-[#BA7A5D] via-[#C48366] to-[#AD6E50] border-b border-[#9E6044] text-white shadow-md shadow-[#AD6E50]/20 relative sm:sticky sm:top-0 z-40',
-        brandBox: 'w-full sm:w-auto bg-[#874E35]/50 text-white border-white/25 backdrop-blur-xl border rounded-2xl sm:rounded-3xl px-4 sm:px-5 py-3 sm:py-2.5 shadow-xl ring-1 ring-white/15 transition-all duration-300',
-        brandSubtext: 'text-[#FBE8DE]',
-        brandDot: 'bg-[#FFD1BC] shadow-[#FFD1BC]',
-        card: 'bg-[#FFFDF9] border border-[#E8DED3] rounded-2xl sm:rounded-3xl text-[#4A3E39] shadow-[0_10px_25px_-5px_rgba(186,122,93,0.12),0_4px_10px_-2px_rgba(74,62,57,0.04)]',
-        subCard: 'bg-[#F5EDE3] border border-[#E3D3C4] rounded-2xl text-[#4A3E39]',
-        input: 'bg-[#FFFDF9] border border-[#D5C2B1] text-[#4A3E39] placeholder-[#9C8B7F] focus:ring-2 focus:ring-[#BA7A5D] focus:border-[#BA7A5D] rounded-xl shadow-xs',
-        buttonPrimary: 'bg-[#BA7A5D] hover:bg-[#A86A4E] active:scale-[0.98] text-white font-bold rounded-xl transition shadow-md shadow-[#BA7A5D]/25',
-        navActive: 'bg-[#FFFDF9] text-[#783D24] shadow-sm font-black ring-1 ring-[#BA7A5D]',
-        navInactive: 'text-[#FBE8DE] hover:bg-[#A86A4E]/60',
-        badgeChild: 'bg-gradient-to-br from-[#D96B43] to-[#C4572E] text-white font-black shadow-xs',
-        badgeGen: 'bg-gradient-to-br from-[#728C99] to-[#597482] text-white font-black shadow-xs',
-        borderGen: 'border-l-[#728C99]',
-        borderChild: 'border-l-[#D96B43]',
-        dateActive: 'bg-[#BA7A5D] text-white border-[#A86A4E] ring-1 ring-[#BA7A5D] shadow-xs font-bold',
-        submitButton: 'bg-[#BA7A5D] hover:bg-[#A86A4E] active:scale-95 disabled:opacity-40 disabled:hover:bg-[#BA7A5D] shadow-md shadow-[#BA7A5D]/25 border border-[#DEAC93]',
-        bottomNav: 'bg-gradient-to-r from-[#BA7A5D]/[0.03] via-[#C48366]/[0.03] to-[#AD6E50]/[0.03] backdrop-blur-md text-[#FBE8DE]',
-        presetActive: 'bg-[#BA7A5D] text-white border-[#A86A4E] shadow-sm',
-        quickSymBtn: 'bg-[#FAF3EB] hover:bg-[#F2E5D5] text-[#4A3E39] border-[#D5C2B1]',
-        accentBadge: 'bg-[#F3E7DC] text-[#783D24] border-[#E0CEBF]',
-        settingsBorder: 'border-[#D5C2B1]',
-        settingsText: 'text-[#783D24]',
-        // TV Mood — Sooti Art Clay
-        tvHeaderBanner: 'bg-gradient-to-br from-[#874E35]/95 via-[#9E6044]/92 to-[#AD6E50]/95 backdrop-blur-2xl border border-[#FFD1BC]/45 ring-1 ring-white/10 shadow-[0_22px_60px_-18px_rgba(255,209,188,0.35),0_8px_20px_-10px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.22)]',
-        tvClockCard: 'bg-white/10 backdrop-blur-2xl border border-[#E0A88F]/40 text-[#FBE8DE] shadow-[0_0_25px_rgba(186,122,93,0.3)]',
-        tvClockText: 'text-transparent bg-clip-text bg-gradient-to-r from-[#FFD1BC] via-[#FBE8DE] to-[#DEAC93]',
-        tvClockDate: 'text-[#FFD1BC]',
-        tvDocName: 'text-[#FFD1BC]',
-        tvCurrentCard: 'bg-gradient-to-br from-[#4F2E20] via-[#663C2B] to-[#3B1F14] text-[#FBE8DE] border-2 border-[#E0A88F] shadow-[0_14px_45px_rgba(186,122,93,0.4),inset_0_1px_3px_rgba(255,255,255,0.25)]',
-        tvCurrentDot: 'bg-[#FFD1BC]',
-        tvCurrentTitle: 'text-[#FFD1BC]',
-        tvCurrentAge: 'text-[#FBE8DE]',
-        tvChamberBadge: 'bg-[#E0A88F] text-slate-950 font-black',
-        tvTokenCurrent: 'text-[#FFD1BC] drop-shadow-[0_4px_25px_rgba(224,168,143,0.6)]',
-        tvCurrentSubBadge: 'bg-[#3B1F14]/70 border border-[#E0A88F]/40',
-        tvNextCard: 'bg-gradient-to-br from-[#663C2B] via-slate-900 to-[#4F2E20] text-[#FBE8DE] border-2 border-[#D96B43] shadow-[0_14px_40px_rgba(217,107,67,0.35)]',
-        tvNextDot: 'bg-[#D96B43]',
-        tvNextTitle: 'text-[#D96B43]',
-        tvNextBadge: 'bg-[#D96B43] text-white font-black',
-        tvTokenNext: 'text-[#D96B43] drop-shadow-[0_4px_20px_rgba(217,107,67,0.6)]',
-        tvNextAge: 'text-[#FFD1BC]',
-        tvNextSubBox: 'bg-[#4F2E20]/70 border border-[#D96B43]/40',
-        tvListCard: 'bg-gradient-to-br from-[#3B1F14]/95 via-slate-900/90 to-[#4F2E20]/90 backdrop-blur-2xl border border-[#E0A88F]/35 shadow-[0_14px_40px_rgba(79,46,32,0.45)]',
-        tvCountBadge: 'bg-[#4F2E20] text-[#FFD1BC] border border-[#E0A88F]/40',
-        tvListItem: 'bg-[#874E35]/40 hover:bg-[#874E35]/60 border border-[#FFD1BC]/25',
-        tvTokenList: 'text-[#D96B43]',
-        tvStatusBadge: 'bg-[#BA7A5D]/25 text-[#FFD1BC] border border-[#E0A88F]/40'
-      };
-    }
-    if (activeTheme === 'zomo-neo-cloud') {
-      return {
-        id: 'zomo-neo-cloud',
-        wrapper: 'min-h-screen bg-gradient-to-br from-[#EDE9FE] via-[#F5F3FF] to-[#E0E7FF] text-slate-800',
-        header: 'bg-gradient-to-r from-[#5B21B6] via-[#6D28D9] to-[#7C3AED] border-b border-purple-800/40 text-white shadow-lg shadow-purple-900/20 relative sm:sticky sm:top-0 z-40',
-        brandBox: 'w-full sm:w-auto bg-[#3B0764]/50 text-white border-white/20 backdrop-blur-xl border rounded-2xl sm:rounded-3xl px-4 sm:px-5 py-3 sm:py-2.5 shadow-xl ring-1 ring-white/15 transition-all duration-300',
-        brandSubtext: 'text-purple-200',
-        brandDot: 'bg-cyan-300 shadow-cyan-300 shadow-md',
-        card: 'bg-white/95 backdrop-blur-md border border-purple-100 rounded-2xl sm:rounded-3xl text-slate-800 shadow-[0_12px_30px_-5px_rgba(109,40,217,0.12),0_4px_12px_-2px_rgba(0,0,0,0.03)]',
-        subCard: 'bg-[#F5F3FF] border border-purple-100 rounded-2xl text-slate-800',
-        input: 'bg-white border border-purple-200 text-slate-800 placeholder-slate-400 focus:ring-2 focus:ring-purple-400 focus:border-purple-400 rounded-xl shadow-xs',
-        buttonPrimary: 'bg-gradient-to-r from-[#7C3AED] to-[#6366F1] hover:from-[#6D28D9] hover:to-[#4F46E5] active:scale-[0.98] text-white font-bold rounded-xl transition shadow-md shadow-purple-500/25',
-        navActive: 'bg-white text-purple-950 shadow-sm font-black ring-1 ring-purple-400',
-        navInactive: 'text-purple-100 hover:bg-purple-700/60',
-        badgeChild: 'bg-gradient-to-br from-[#EC4899] to-[#F43F5E] text-white font-black shadow-xs',
-        badgeGen: 'bg-gradient-to-br from-[#7C3AED] to-[#6366F1] text-white font-black shadow-xs',
-        borderGen: 'border-l-purple-500',
-        borderChild: 'border-l-pink-500',
-        dateActive: 'bg-gradient-to-r from-[#7C3AED] to-[#6366F1] text-white border-purple-700 ring-1 ring-purple-400 shadow-xs font-bold',
-        submitButton: 'bg-gradient-to-r from-[#7C3AED] to-[#6366F1] hover:from-[#6D28D9] hover:to-[#4F46E5] text-white active:scale-95 disabled:opacity-40 disabled:hover:from-[#7C3AED] shadow-md shadow-purple-600/25 border border-purple-300',
-        bottomNav: 'bg-gradient-to-r from-[#5B21B6]/[0.03] via-[#6D28D9]/[0.03] to-[#7C3AED]/[0.03] backdrop-blur-md text-white',
-        presetActive: 'bg-purple-600 text-white border-purple-700 shadow-sm',
-        quickSymBtn: 'bg-purple-50 hover:bg-purple-100 text-purple-950 border-purple-200',
-        accentBadge: 'bg-purple-50 text-purple-800 border-purple-200',
-        settingsBorder: 'border-purple-300',
-        settingsText: 'text-purple-800',
-        // TV Mood — Zomo Neo-Cloud
-        tvHeaderBanner: 'bg-gradient-to-br from-[#3B0764]/95 via-[#5B21B6]/92 to-[#6D28D9]/95 backdrop-blur-2xl border border-purple-200/45 ring-1 ring-white/10 shadow-[0_22px_60px_-18px_rgba(139,92,246,0.5),0_8px_20px_-10px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.22)]',
-        tvClockCard: 'bg-white/10 backdrop-blur-2xl border border-cyan-400/40 text-purple-100 shadow-[0_0_25px_rgba(6,182,212,0.3)]',
-        tvClockText: 'text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-purple-200 to-indigo-200',
-        tvClockDate: 'text-cyan-200',
-        tvDocName: 'text-cyan-300',
-        tvCurrentCard: 'bg-gradient-to-br from-[#2E1065] via-[#3B0764] to-[#1E1B4B] text-white border-2 border-cyan-400 shadow-[0_14px_45px_rgba(124,58,237,0.4),inset_0_1px_3px_rgba(255,255,255,0.25)]',
-        tvCurrentDot: 'bg-cyan-300',
-        tvCurrentTitle: 'text-cyan-300',
-        tvCurrentAge: 'text-purple-200',
-        tvChamberBadge: 'bg-cyan-400 text-slate-950 font-black',
-        tvTokenCurrent: 'text-cyan-200 drop-shadow-[0_4px_25px_rgba(6,182,212,0.7)]',
-        tvCurrentSubBadge: 'bg-[#2E1065]/70 border border-cyan-400/40',
-        tvNextCard: 'bg-gradient-to-br from-[#3B0764] via-slate-900 to-[#2E1065] text-purple-100 border-2 border-purple-400 shadow-[0_14px_40px_rgba(168,85,247,0.35)]',
-        tvNextDot: 'bg-purple-400',
-        tvNextTitle: 'text-purple-300',
-        tvNextBadge: 'bg-purple-400 text-white font-black',
-        tvTokenNext: 'text-purple-300 drop-shadow-[0_4px_20px_rgba(168,85,247,0.6)]',
-        tvNextAge: 'text-purple-200',
-        tvNextSubBox: 'bg-[#2E1065]/70 border border-purple-400/40',
-        tvListCard: 'bg-gradient-to-br from-[#1E1B4B]/95 via-slate-950/90 to-[#2E1065]/90 backdrop-blur-2xl border border-purple-400/35 shadow-[0_14px_40px_rgba(109,40,217,0.35)]',
-        tvCountBadge: 'bg-[#3B0764] text-purple-200 border border-purple-400/40',
-        tvListItem: 'bg-[#3B0764]/40 hover:bg-[#3B0764]/60 border border-purple-300/25',
-        tvTokenList: 'text-cyan-300',
-        tvStatusBadge: 'bg-purple-500/25 text-purple-200 border border-purple-400/40'
       };
     }
     if (activeTheme === 'dark-gold-luxe') {
@@ -5182,31 +4652,6 @@ export default function App({ cloudSyncEnabled = true } = {}) {
         accentBadge: 'bg-[#E8B93A]/12 text-[#F2C24A] border-[#E8B93A]/30',
         settingsBorder: 'border-[#E8B93A]/30',
         settingsText: 'text-[#F2C24A]',
-        // TV Mood — Dark Gold Luxe
-        tvHeaderBanner: 'bg-gradient-to-br from-[#0A0A0D]/96 via-[#1A150B]/94 to-[#0A0A0D]/96 backdrop-blur-2xl border border-[#E8B93A]/45 ring-1 ring-[#E8B93A]/10 shadow-[0_22px_60px_-18px_rgba(232,185,58,0.35),0_8px_20px_-10px_rgba(0,0,0,0.7),inset_0_1px_0_rgba(255,255,255,0.14)]',
-        tvClockCard: 'bg-[#15141A]/80 backdrop-blur-2xl border border-[#E8B93A]/40 text-[#F7D65A] shadow-[0_0_25px_rgba(232,185,58,0.25)]',
-        tvClockText: 'text-transparent bg-clip-text bg-gradient-to-r from-[#F7D65A] via-[#E8B93A] to-[#C8901C]',
-        tvClockDate: 'text-[#D9A21C]',
-        tvDocName: 'text-[#F2C24A]',
-        tvCurrentCard: 'bg-gradient-to-br from-[#1A150B] via-[#0A0A0D] to-[#15141A] text-[#F7D65A] border-2 border-[#E8B93A] shadow-[0_14px_45px_rgba(232,185,58,0.4),inset_0_1px_3px_rgba(255,255,255,0.18)]',
-        tvCurrentDot: 'bg-[#F7D65A]',
-        tvCurrentTitle: 'text-[#F2C24A]',
-        tvCurrentAge: 'text-[#D9A21C]',
-        tvChamberBadge: 'bg-[#E8B93A] text-[#1A1408] font-black',
-        tvTokenCurrent: 'text-[#F7D65A] drop-shadow-[0_4px_25px_rgba(232,185,58,0.7)]',
-        tvCurrentSubBadge: 'bg-[#0A0A0D]/80 border border-[#E8B93A]/40',
-        tvNextCard: 'bg-gradient-to-br from-[#15141A] via-[#0A0A0D] to-[#1A150B] text-[#F7D65A] border-2 border-[#F7D65A] shadow-[0_14px_40px_rgba(245,215,110,0.35)]',
-        tvNextDot: 'bg-[#F7D65A]',
-        tvNextTitle: 'text-[#F2C24A]',
-        tvNextBadge: 'bg-[#F7D65A] text-[#1A1408] font-black',
-        tvTokenNext: 'text-[#F7D65A] drop-shadow-[0_4px_20px_rgba(245,215,110,0.6)]',
-        tvNextAge: 'text-[#D9A21C]',
-        tvNextSubBox: 'bg-[#0A0A0D]/80 border border-[#E8B93A]/40',
-        tvListCard: 'bg-[#0F0E13]/95 backdrop-blur-2xl border border-[#E8B93A]/35 shadow-[0_14px_40px_rgba(0,0,0,0.8)]',
-        tvCountBadge: 'bg-[#1A150B] text-[#F2C24A] border border-[#E8B93A]/40',
-        tvListItem: 'bg-[#15141A]/70 hover:bg-[#1C1B22]/80 border border-[#E8B93A]/25',
-        tvTokenList: 'text-[#F7D65A]',
-        tvStatusBadge: 'bg-[#E8B93A]/20 text-[#F2C24A] border border-[#E8B93A]/40'
       };
     }
     if (activeTheme === 'obsidian-neumorphic') {
@@ -5235,31 +4680,6 @@ export default function App({ cloudSyncEnabled = true } = {}) {
         accentBadge: 'bg-[#7c6cf0]/15 text-[#c9bcff] border-[#8b7cf6]/30',
         settingsBorder: 'border-[#2d2d3c]',
         settingsText: 'text-[#c9bcff]',
-        // TV Mood — Obsidian Neumorphic
-        tvHeaderBanner: 'bg-gradient-to-br from-[#1b1b25]/96 via-[#15151d]/94 to-[#1e1e29]/96 backdrop-blur-2xl border border-[#8b7cf6]/40 shadow-[0_22px_60px_-18px_rgba(124,108,240,0.4),inset_0_1px_0_rgba(255,255,255,0.06)]',
-        tvClockCard: 'bg-[#1e1e29]/85 border border-[#2b2b3a] text-[#f3f4fa] shadow-[0_0_25px_rgba(139,124,246,0.25)]',
-        tvClockText: 'text-transparent bg-clip-text bg-gradient-to-r from-[#a78bfa] via-[#8b7cf6] to-[#22d3ee]',
-        tvClockDate: 'text-[#9a9cb0]',
-        tvDocName: 'text-[#c9bcff]',
-        tvCurrentCard: 'bg-gradient-to-br from-[#22222e] via-[#1a1a24] to-[#1e1e29] text-[#f3f4fa] border-2 border-[#8b7cf6] shadow-[0_14px_45px_rgba(124,108,240,0.4)]',
-        tvCurrentDot: 'bg-[#a78bfa]',
-        tvCurrentTitle: 'text-[#c9bcff]',
-        tvCurrentAge: 'text-[#9a9cb0]',
-        tvChamberBadge: 'bg-[#8b7cf6] text-[#0b1220] font-black',
-        tvTokenCurrent: 'text-[#c9bcff] drop-shadow-[0_4px_25px_rgba(139,124,246,0.7)]',
-        tvCurrentSubBadge: 'bg-[#1a1a24]/80 border border-[#8b7cf6]/40',
-        tvNextCard: 'bg-gradient-to-br from-[#1e1e29] via-[#15151d] to-[#22222e] text-[#f3f4fa] border-2 border-[#22d3ee] shadow-[0_14px_40px_rgba(34,211,238,0.3)]',
-        tvNextDot: 'bg-[#22d3ee]',
-        tvNextTitle: 'text-[#67e8f9]',
-        tvNextBadge: 'bg-[#22d3ee] text-[#0b1220] font-black',
-        tvTokenNext: 'text-[#67e8f9] drop-shadow-[0_4px_20px_rgba(34,211,238,0.6)]',
-        tvNextAge: 'text-[#9a9cb0]',
-        tvNextSubBox: 'bg-[#1a1a24]/80 border border-[#22d3ee]/40',
-        tvListCard: 'bg-[#16161e]/95 backdrop-blur-2xl border border-[#2b2b3a] shadow-[0_14px_40px_rgba(0,0,0,0.8)]',
-        tvCountBadge: 'bg-[#22222e] text-[#c9bcff] border border-[#8b7cf6]/40',
-        tvListItem: 'bg-[#1e1e29]/70 hover:bg-[#24242f]/80 border border-[#2b2b3a]',
-        tvTokenList: 'text-[#a78bfa]',
-        tvStatusBadge: 'bg-[#8b7cf6]/20 text-[#c9bcff] border border-[#8b7cf6]/40'
       };
     }
     if (activeTheme === 'neon-glass') {
@@ -5288,31 +4708,6 @@ export default function App({ cloudSyncEnabled = true } = {}) {
         accentBadge: 'bg-[#3b82f6]/15 text-[#9ec5ff] border-[#6366f1]/30',
         settingsBorder: 'border-[#3b82f6]/25',
         settingsText: 'text-[#9ec5ff]',
-        // TV Mood — Neon Glass Dashboard
-        tvHeaderBanner: 'bg-gradient-to-br from-[#0a0c14]/96 via-[#0e1220]/94 to-[#120a1f]/96 backdrop-blur-2xl border border-[#6366f1]/40 shadow-[0_22px_60px_-18px_rgba(99,102,241,0.45),inset_0_1px_0_rgba(255,255,255,0.06)]',
-        tvClockCard: 'bg-[#0f1220]/85 backdrop-blur-2xl border border-[#3b82f6]/30 text-[#dbe6ff] shadow-[0_0_25px_rgba(59,130,246,0.25)]',
-        tvClockText: 'text-transparent bg-clip-text bg-gradient-to-r from-[#60a5fa] via-[#818cf8] to-[#a78bfa]',
-        tvClockDate: 'text-[#8f97b3]',
-        tvDocName: 'text-[#9ec5ff]',
-        tvCurrentCard: 'bg-gradient-to-br from-[#0e1220] via-[#12141d] to-[#1a1030] text-[#eef1fb] border-2 border-[#3b82f6] shadow-[0_14px_45px_rgba(59,130,246,0.4)]',
-        tvCurrentDot: 'bg-[#60a5fa]',
-        tvCurrentTitle: 'text-[#9ec5ff]',
-        tvCurrentAge: 'text-[#8f97b3]',
-        tvChamberBadge: 'bg-[#3b82f6] text-[#061018] font-black',
-        tvTokenCurrent: 'text-[#bfdbfe] drop-shadow-[0_4px_25px_rgba(59,130,246,0.7)]',
-        tvCurrentSubBadge: 'bg-[#0b0e17]/80 border border-[#3b82f6]/40',
-        tvNextCard: 'bg-gradient-to-br from-[#12141d] via-[#0a0c14] to-[#1a1030] text-[#eef1fb] border-2 border-[#8b5cf6] shadow-[0_14px_40px_rgba(139,92,246,0.4)]',
-        tvNextDot: 'bg-[#a78bfa]',
-        tvNextTitle: 'text-[#c4b5fd]',
-        tvNextBadge: 'bg-[#8b5cf6] text-[#0b0618] font-black',
-        tvTokenNext: 'text-[#c4b5fd] drop-shadow-[0_4px_20px_rgba(139,92,246,0.6)]',
-        tvNextAge: 'text-[#8f97b3]',
-        tvNextSubBox: 'bg-[#0b0e17]/80 border border-[#8b5cf6]/40',
-        tvListCard: 'bg-[#0b0e17]/95 backdrop-blur-2xl border border-[#3b82f6]/25 shadow-[0_14px_40px_rgba(0,0,0,0.85)]',
-        tvCountBadge: 'bg-[#0f1220] text-[#9ec5ff] border border-[#3b82f6]/40',
-        tvListItem: 'bg-[#12141d]/70 hover:bg-[#1a1f2e]/80 border border-[#3b82f6]/20',
-        tvTokenList: 'text-[#93c5fd]',
-        tvStatusBadge: 'bg-[#3b82f6]/20 text-[#bfdbfe] border border-[#3b82f6]/40'
       };
     }
     if (activeTheme === 'neon-crystal-dark') {
@@ -5341,31 +4736,6 @@ export default function App({ cloudSyncEnabled = true } = {}) {
         accentBadge: 'bg-[#3b82f6]/15 text-[#9ec5ff] border-[#6366f1]/30',
         settingsBorder: 'border-[#3b82f6]/25',
         settingsText: 'text-[#9ec5ff]',
-        // TV Mood — Neon Crystal Dark
-        tvHeaderBanner: 'bg-gradient-to-br from-[#0a0c14]/96 via-[#0e1220]/94 to-[#120a1f]/96 backdrop-blur-2xl border border-[#6366f1]/40 shadow-[0_22px_60px_-18px_rgba(99,102,241,0.45),inset_0_1px_0_rgba(255,255,255,0.06)]',
-        tvClockCard: 'bg-[#0f1220]/85 backdrop-blur-2xl border border-[#3b82f6]/30 text-[#dbe6ff] shadow-[0_0_25px_rgba(59,130,246,0.25)]',
-        tvClockText: 'text-transparent bg-clip-text bg-gradient-to-r from-[#60a5fa] via-[#818cf8] to-[#a78bfa]',
-        tvClockDate: 'text-[#8f97b3]',
-        tvDocName: 'text-[#9ec5ff]',
-        tvCurrentCard: 'bg-gradient-to-br from-[#0e1220] via-[#12141d] to-[#1a1030] text-[#eef1fb] border-2 border-[#3b82f6] shadow-[0_14px_45px_rgba(59,130,246,0.4)]',
-        tvCurrentDot: 'bg-[#60a5fa]',
-        tvCurrentTitle: 'text-[#9ec5ff]',
-        tvCurrentAge: 'text-[#8f97b3]',
-        tvChamberBadge: 'bg-[#3b82f6] text-[#061018] font-black',
-        tvTokenCurrent: 'text-[#bfdbfe] drop-shadow-[0_4px_25px_rgba(59,130,246,0.7)]',
-        tvCurrentSubBadge: 'bg-[#0b0e17]/80 border border-[#3b82f6]/40',
-        tvNextCard: 'bg-gradient-to-br from-[#12141d] via-[#0a0c14] to-[#1a1030] text-[#eef1fb] border-2 border-[#8b5cf6] shadow-[0_14px_40px_rgba(139,92,246,0.4)]',
-        tvNextDot: 'bg-[#a78bfa]',
-        tvNextTitle: 'text-[#c4b5fd]',
-        tvNextBadge: 'bg-[#8b5cf6] text-[#0b0618] font-black',
-        tvTokenNext: 'text-[#c4b5fd] drop-shadow-[0_4px_20px_rgba(139,92,246,0.6)]',
-        tvNextAge: 'text-[#8f97b3]',
-        tvNextSubBox: 'bg-[#0b0e17]/80 border border-[#8b5cf6]/40',
-        tvListCard: 'bg-[#0b0e17]/95 backdrop-blur-2xl border border-[#3b82f6]/25 shadow-[0_14px_40px_rgba(0,0,0,0.85)]',
-        tvCountBadge: 'bg-[#0f1220] text-[#9ec5ff] border border-[#3b82f6]/40',
-        tvListItem: 'bg-[#12141d]/70 hover:bg-[#1a1f2e]/80 border border-[#3b82f6]/20',
-        tvTokenList: 'text-[#93c5fd]',
-        tvStatusBadge: 'bg-[#3b82f6]/20 text-[#bfdbfe] border border-[#3b82f6]/40'
       };
     }
     return {
@@ -10034,7 +9404,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
   }
 
   // বটম নেভিগেশন: ৩% ব্যাকগ্রাউন্ডে লাইট থিমে গাঢ় লেবেল, ডার্ক থিমে আগের হালকা লেবেল
-  const isDarkBottomNav = activeTheme === 'immersive-ui' || activeTheme === 'dark-gold-luxe' || activeTheme === 'obsidian-neumorphic' || activeTheme === 'neon-glass';
+  const isDarkBottomNav = activeTheme === 'dark-gold-luxe' || activeTheme === 'obsidian-neumorphic';
   const bottomNavLabelActiveClass = isDarkBottomNav ? 'text-white' : 'text-slate-900';
   const bottomNavLabelInactiveClass = isDarkBottomNav ? 'text-white/75' : 'text-slate-700';
   const bottomNavCountClass = isDarkBottomNav
@@ -10121,22 +9491,10 @@ export default function App({ cloudSyncEnabled = true } = {}) {
 
   const themeRootClass = useMemo(() => {
     switch (activeTheme) {
-      case 'minimal-light': return 'amh-theme-minimal-light';
       case 'minimal-dark': return 'amh-theme-minimal-dark';
       case 'aurora-ui': return 'amh-t-aurora';
-      case 'gradient-mesh-ui': return 'amh-t-mesh';
-      case 'aurora-glassmorphism-ui': return 'amh-t-auroraglass';
-      case 'immersive-ui': return 'amh-t-immersive';
-      case 'organic-ui': return 'amh-t-organic';
-      case 'dental-mint': return 'amh-t-dental';
-      case 'luxe-frosted-glass': return 'amh-t-luxefrost';
-      case 'plain-green': return 'amh-t-plaingreen';
-      case 'puffy-3d-clay': return 'amh-t-puffy';
-      case 'sooti-art-clay': return 'amh-t-sooti';
-      case 'zomo-neo-cloud': return 'amh-t-zomo';
       case 'dark-gold-luxe': return 'amh-theme-dark-gold';
       case 'obsidian-neumorphic': return 'amh-t-obsidian-neumorphic-dark';
-      case 'neon-glass': return 'amh-t-neon-crystal-dark';
       case 'neon-crystal-dark': return 'amh-t-neon-crystal-dark';
       default: return '';
     }
