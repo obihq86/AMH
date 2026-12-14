@@ -434,20 +434,38 @@ html, body {
 @keyframes amhTvPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.0); } 50% { box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.65); } }
 .amh-tv-pulse { animation: amhTvPulse 1.1s ease-in-out infinite; }
 /* নেভ বার: মোবাইলে নিচে অনুভূমিক; ডেস্কটপে (১০২px+) ডান প্রান্তে খাড়া রেল — মাঝের প্যানেলের ডান পাশে */
-.amh-bottomnav { position: fixed; bottom: 0; left: 0; right: 0; width: 100%; z-index: 50; padding-bottom: max(env(safe-area-inset-bottom, 0px), 4px); }
+.amh-bottomnav {
+  position: fixed !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  top: auto !important;
+  width: 100% !important;
+  transform: none !important;
+  -webkit-transform: none !important;
+  z-index: 999 !important;
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), 4px);
+}
 @media (min-width: 1024px) {
-  .amh-bottomnav { bottom: auto; top: 50%; left: auto; right: 8px; width: auto; transform: translate3d(0, -50%, 0); padding-bottom: 6px; }
-  .amh-bottomnav-inner { max-width: none; padding-left: 0; padding-right: 0; }
+  .amh-bottomnav {
+    bottom: auto !important;
+    top: 50% !important;
+    left: auto !important;
+    right: 8px !important;
+    width: auto !important;
+    transform: translate3d(0, -50%, 0) !important;
+    -webkit-transform: translate3d(0, -50%, 0) !important;
+    padding-bottom: 6px !important;
+  }
+  .amh-bottomnav-inner { max-width: none !important; padding-left: 0 !important; padding-right: 0 !important; }
   .amh-bottomnav-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 0 !important; border: none; border-radius: 22px; padding: 5px 3px; min-height: 480px; grid-auto-rows: 1fr; }
   .amh-bottomnav-grid > button { padding-top: 1px !important; padding-bottom: 1px !important; }
   .amh-bottomnav-grid > button > span:last-child { font-size: 12px !important; }
   /* রেল: সিলেকশনের ব্যাকড্রপ (কাচ-ফিল + রঙিন রিং) ফেরত — আকৃতি আয়তাকার (ছোট রাডিয়াস), গ্যাপ/হাইট কম */
   .amh-bottomnav-grid .amh-nav-icon-neon::before { top: -5px; bottom: -6px; left: 4px; right: 4px; border-radius: 14px; padding: 2px; }
   .amh-bottomnav-grid .amh-nav-icon-neon::after { top: 6px; bottom: 5px; left: 6px; right: 6px; border-radius: 12px; }
-  .amh-bottomnav-pad { padding-right: 7rem; }
+  .amh-bottomnav-pad { padding-right: 7rem !important; }
 }
-/* টিভি সেটআপের ৪টি ছোট বক্স: ডেস্কটপে ২×২ পাশাপাশি, মোবাইলে উপর-নিচ স্ট্যাক — কোনো সাইড স্ক্রল/ওভারল্যাপ নয় */
-.tv-quad > div { padding: 6px 10px; min-width: 0; }
 .tv-quad > div > div:first-child { margin-bottom: 3px; }
 .tv-quad button { padding: 2px 9px; }
 .tv-quad label { margin-bottom: 0; }
@@ -15617,28 +15635,29 @@ export default function App({ cloudSyncEnabled = true } = {}) {
 
       {/* ফিক্সড বটম নেভিগেশন বার - টিভি মোডে সম্পূর্ণ অদৃশ্য থাকবে */}
       {!currentUser?.isTvMode && currentUser?.role !== 'tv' && activeTab !== 'tv' && (
-      <nav
-        aria-label="Fixed Bottom Navigation"
-        className={`amh-bottomnav isolate ${
-          themeStyles.bottomNav
-        } text-white transition-all duration-300`}
-        style={{
-          // সম্পূর্ণ ট্রান্সপারেন্ট — শুধু লেখা ও আইকন দৃশ্যমান (অবস্থান .amh-bottomnav CSS-এ, ডেস্কটপে ডান রেল)
-          background: 'transparent',
-          backgroundImage: 'none',
-          boxShadow: 'none',
-          border: 'none',
-          // লাইট থিমে গাঢ় লেবেল; ডার্ক থিমে সাদা লেবেলের জন্য শ্যাডো
-          textShadow: isDarkBottomNav
-            ? '0 1px 2px rgba(0, 0, 0, 0.85), 0 0 4px rgba(0, 0, 0, 0.5)'
-            : '0 1px 2px rgba(255, 255, 255, 0.95), 0 0 6px rgba(255, 255, 255, 0.85)',
-          // হালকা ৫% ফ্রস্টেড ব্লার — ব্যাকগ্রাউন্ড এখনো সম্পূর্ণ ট্রান্সপারেন্ট
-          WebkitBackdropFilter: 'blur(2px) saturate(105%)',
-          backdropFilter: 'blur(2px) saturate(105%)',
-          WebkitBackfaceVisibility: 'hidden',
-          backfaceVisibility: 'hidden',
-          willChange: 'transform, backdrop-filter'
-        }}
+      createPortal(
+        <nav
+          aria-label="Fixed Bottom Navigation"
+          className={`amh-bottomnav isolate ${themeRootClass} ${
+            themeStyles.bottomNav
+          } text-white`}
+          style={{
+            // সম্পূর্ণ ট্রান্সপারেন্ট — শুধু লেখা ও আইকন দৃশ্যমান (অবস্থান .amh-bottomnav CSS-এ, ডেস্কটপে ডান রেল)
+            background: 'transparent',
+            backgroundImage: 'none',
+            boxShadow: 'none',
+            border: 'none',
+            // লাইট থিমে গাঢ় লেবেল; ডার্ক থিমে সাদা লেবেলের জন্য শ্যাডো
+            textShadow: isDarkBottomNav
+              ? '0 1px 2px rgba(0, 0, 0, 0.85), 0 0 4px rgba(0, 0, 0, 0.5)'
+              : '0 1px 2px rgba(255, 255, 255, 0.95), 0 0 6px rgba(255, 255, 255, 0.85)',
+            // হালকা ৫% ফ্রস্টেড ব্লার — ব্যাকগ্রাউন্ড এখনো সম্পূর্ণ ট্রান্সপারেন্ট
+            WebkitBackdropFilter: 'blur(2px) saturate(105%)',
+            backdropFilter: 'blur(2px) saturate(105%)',
+            WebkitBackfaceVisibility: 'hidden',
+            backfaceVisibility: 'hidden'
+          }}
+        >
       >
         <div className={`amh-bottomnav-inner relative z-10 mx-auto px-1 sm:px-4 ${currentUser?.isAdmin ? 'max-w-3xl' : 'max-w-2xl'}`}>
           {/* কলাম সংখ্যা রোল-অনুযায়ী: গেস্ট ২ (নতুন+কিউ), স্টাফ ৫ (লগআউট হেডারেই), এডমিন ৭ (টিভি সেটআপসহ — সবার ডানে) */}
@@ -15657,8 +15676,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
               aria-label={pendingApplicationCount > 0 ? `আবেদন অপেক্ষমাণ: ${toBengaliDigits(pendingApplicationCount)} টি` : "নতুন সিরিয়াল"}
               className={`relative flex flex-col items-center justify-center gap-0.5 py-[15px] px-1 sm:px-2 bg-transparent transition-transform duration-200 cursor-pointer select-none opacity-100 ${
                 activeTab === 'register' ? 'amh-nav-icon-neon amh-nav-neon-violet' : 'hover:scale-105'
-              }`}
-            >
+              }`}>
               <span className="amh-nav-glass g-violet" aria-hidden="true" />
               <span className="relative inline-flex items-center justify-center">
                 {activeTab === 'register' ? (
@@ -15893,7 +15911,9 @@ export default function App({ cloudSyncEnabled = true } = {}) {
             )}
           </div>
         </div>
-      </nav>
+      </nav>,
+    document.body
+  )
       )}
     </div>
   );
