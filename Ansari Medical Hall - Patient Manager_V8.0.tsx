@@ -6179,7 +6179,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
     setLastDeletedDateBackup(null);
   };
 
-  const getProjectedCallTime = useCallback((patient, listForDate) => {
+	const getProjectedCallTime = useCallback((patient, listForDate) => {
     if (patient.status !== 'WAITING') {
       if (patient.status === 'CALLED') return 'বর্তমানে ডাকা হচ্ছে';
       if (patient.status === 'COMPLETED') return 'সেবা সম্পন্ন';
@@ -6188,24 +6188,42 @@ export default function App({ cloudSyncEnabled = true } = {}) {
     }
 
     const currentList = listForDate || [];
-    const waitingSorted = currentList.filter(p => p.status === 'WAITING').sort((a, b) => a.serialNumber - b.serialNumber);
+    const waitingSorted = currentList
+      .filter(p => p.status === 'WAITING')
+      .sort((a, b) => a.serialNumber - b.serialNumber);
     const index = waitingSorted.findIndex(p => p.id === patient.id);
-    // চেম্বারের ভিতরে (ডাকা হয়েছে) যতজন আছেন, প্রত্যেকের জন্য গড় সময় যোগ করে তারপর থেকে পরবর্তী রোগীর ডাক শুরু
+    
     const calledCount = currentList.filter(p => p.status === 'CALLED').length;
     const waitMins = Math.max(0, calledCount + index) * avgServiceMinutes;
 
-    let baseMs = Date.now();
+    // ১. বাংলাদেশ টাইমজোন (Asia/Dhaka) অনুযায়ী বর্তমান সময় বের করা
+    const now = new Date();
+    const bdTimeStr = now.toLocaleString('en-US', { timeZone: 'Asia/Dhaka' });
+    const bdNow = new Date(bdTimeStr);
+    
+    // আজকের তারিখ YYYY-MM-DD ফরম্যাটে (আপনার appointmentDate যে ফরম্যাটে আছে সেটি দিন)
+    const todayStr = bdNow.toLocaleDateString('en-CA'); // যেমন: "2026-12-14"
+
+    let baseMs = bdNow.getTime();
+
     if (chamberStartTime) {
       const [h, m] = chamberStartTime.split(':').map(Number);
-      const chamberDate = new Date();
-      chamberDate.setHours(h || 16, m || 0, 0, 0);
-      if (patient.appointmentDate !== 'TODAY_KEY' || chamberDate.getTime() > baseMs) {
+      const chamberDate = new Date(bdNow);
+      chamberDate.setHours(h ?? 16, m ?? 0, 0, 0);
+
+      // ২. স্ট্রিং 'TODAY_KEY' এর বদলে আসল আজকের তারিখ (todayStr) চেক করা
+      if (patient.appointmentDate !== todayStr || chamberDate.getTime() > baseMs) {
         baseMs = chamberDate.getTime();
       }
     }
 
     const projectedDate = new Date(baseMs + waitMins * 60000);
-    const clockStr = projectedDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    const clockStr = projectedDate.toLocaleTimeString('bn-BD', { 
+      hour: '2-digit', 
+      minute: '2-digit',
+      hour12: true 
+    });
+    
     return `সম্ভাব্য ডাক: ${clockStr}`;
   }, [avgServiceMinutes, chamberStartTime]);
 
