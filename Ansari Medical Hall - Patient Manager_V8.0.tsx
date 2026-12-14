@@ -15658,7 +15658,6 @@ export default function App({ cloudSyncEnabled = true } = {}) {
             backfaceVisibility: 'hidden'
           }}
         >
-      >
         <div className={`amh-bottomnav-inner relative z-10 mx-auto px-1 sm:px-4 ${currentUser?.isAdmin ? 'max-w-3xl' : 'max-w-2xl'}`}>
           {/* কলাম সংখ্যা রোল-অনুযায়ী: গেস্ট ২ (নতুন+কিউ), স্টাফ ৫ (লগআউট হেডারেই), এডমিন ৭ (টিভি সেটআপসহ — সবার ডানে) */}
           <div className={`amh-bottomnav-grid grid ${currentUser?.isGuest ? 'grid-cols-2 max-w-sm mx-auto' : currentUser?.isAdmin ? 'grid-cols-7' : 'grid-cols-5'} items-center gap-1 sm:gap-2.5 pt-0 pb-0`}>
