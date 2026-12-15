@@ -97,7 +97,43 @@ body {
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-/* প্লেসহোল্ডার লেখা যেন সাদা-ধূসর হয়ে অস্পষ্ট না হয় */
+/* ===== ফিক্সড নেভিগেশন বার (ডেস্কটপ ডান, মোবাইল নিচ) ===== */
+
+/* ডেস্কটপে ডান পাশে (মOBILE-এর জন্য ডিফল্ট নিচে): */
+.amh-nav-fixed {
+  position: fixed;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 999999;
+  width: auto;
+}
+
+/* মোবাইলビュー: নিচে ব্যবহার করাই */
+@media (max-width: 768px) {
+  .amh-nav-fixed {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    transform: none;
+    width: 100%;
+    max-width: none;
+  }
+}
+
+/* নেভ-গ্রিডের গ্রিড কলাম সংখ্যা রোল-অনুযায়ী */
+.amh-nav-grid {
+  display: grid;
+}
+
+/* নেভ-ইকন বডি স্টাইল (ডিফল্ট) */
+.amh-nav-icon-neon {
+  transition: transform 0.2s ease;
+}
+.amh-nav-icon-neon:hover {
+  transform: scale(1.05);
+}
 input::placeholder,
 textarea::placeholder {
   color: currentColor;
