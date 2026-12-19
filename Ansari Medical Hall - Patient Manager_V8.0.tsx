@@ -5420,6 +5420,29 @@ export default function App({ cloudSyncEnabled = true } = {}) {
       tvStatusBadge: 'bg-emerald-500/25 text-emerald-200 border border-emerald-400/35'
     };  }, [activeTheme]);
 
+  const themeRootClass = useMemo(() => {
+    switch (activeTheme) {
+      case 'minimal-light': return 'amh-theme-minimal-light';
+      case 'minimal-dark': return 'amh-theme-minimal-dark';
+      case 'aurora-ui': return 'amh-t-aurora';
+      case 'gradient-mesh-ui': return 'amh-t-mesh';
+      case 'aurora-glassmorphism-ui': return 'amh-t-auroraglass';
+      case 'immersive-ui': return 'amh-t-immersive';
+      case 'organic-ui': return 'amh-t-organic';
+      case 'dental-mint': return 'amh-t-dental';
+      case 'luxe-frosted-glass': return 'amh-t-luxefrost';
+      case 'plain-green': return 'amh-t-plaingreen';
+      case 'puffy-3d-clay': return 'amh-t-puffy';
+      case 'sooti-art-clay': return 'amh-t-sooti';
+      case 'zomo-neo-cloud': return 'amh-t-zomo';
+      case 'dark-gold-luxe': return 'amh-theme-dark-gold';
+      case 'obsidian-neumorphic': return 'amh-t-obsidian-neumorphic-dark';
+      case 'neon-glass': return 'amh-t-neon-crystal-dark';
+      case 'neon-crystal-dark': return 'amh-t-neon-crystal-dark';
+      default: return '';
+    }
+  }, [activeTheme]);
+
   // মেইন প্যানেল ফরগ্রাউন্ড শিট — থিমের পেজ-ব্যাকগ্রাউন্ডের সাথে মিলিয়ে
   const mainPanelSurface = useMemo(() => {
     const surface = String(themeStyles.wrapper || '')
@@ -7679,7 +7702,7 @@ const [h, m] = chamberStartTime.split(':').map(Number);
                 <span>{toBengaliDigits(patient.ageYears)}y {toBengaliDigits(patient.ageMonths)}m {toBengaliDigits(patient.ageDays || 0)}d</span>
                 {patient.phoneNumber ? <span className="font-mono">{patient.phoneNumber}</span> : null}
                 {patient.registeredByName && <span className="text-slate-600">নিবন্ধন: {patient.registeredByName}</span>}
-                {patient.updatedByName && <span className="text-slate-900">সম্পাদিত: {patient.updatedByName}</span>}
+                {patient.updatedByName && <span className="text-slate-900">আপডেটকারী: {patient.updatedByName}</span>}
               </div>
             </div>
           </div>
@@ -7703,7 +7726,7 @@ const [h, m] = chamberStartTime.split(':').map(Number);
                 <span>{toBengaliDigits(patient.ageYears)}y {toBengaliDigits(patient.ageMonths)}m {toBengaliDigits(patient.ageDays || 0)}d</span>
                 {patient.phoneNumber ? <span className="font-mono">{patient.phoneNumber}</span> : null}
                 {patient.registeredByName && <span className="text-slate-600">নিবন্ধন: {patient.registeredByName}</span>}
-                {patient.updatedByName && <span className="text-slate-900">সম্পাদিত: {patient.updatedByName}</span>}
+                {patient.updatedByName && <span className="text-slate-900">আপডেটকারী: {patient.updatedByName}</span>}
               </div>
             </div>
           </div>
@@ -7756,7 +7779,7 @@ const [h, m] = chamberStartTime.split(':').map(Number);
                 {patient.phoneNumber && <span className="font-mono">{patient.phoneNumber}</span>}
                 <span>{patient.registeredAt}</span>
                 {patient.registeredByName && <span className="text-slate-600">নিবন্ধন: {patient.registeredByName}</span>}
-                {patient.updatedByName && <span className="text-slate-900">সম্পাদিত: {patient.updatedByName}</span>}
+                {patient.updatedByName && <span className="text-slate-900">আপডেটকারী: {patient.updatedByName}</span>}
               </div>
             </div>
           </div>
@@ -7800,7 +7823,7 @@ const [h, m] = chamberStartTime.split(':').map(Number);
                       {(p.updatedByName || p.registeredByName || p.deletedByName) && (
                         <span className="text-[10px] font-bold text-slate-900/80 bg-white/40 px-1 rounded-sm">
                           {p.registeredByName && <span className="font-normal">নিবন্ধন: {p.registeredByName} </span>}
-                          {p.updatedByName && <span>সম্পাদিত: {p.updatedByName} </span>}
+                          {p.updatedByName && <span>, আপডেটকারী: {p.updatedByName} </span>}
                           {p.deletedByName && <span>ডিলিটকারী: {p.deletedByName}</span>}
                         </span>
                       )}
@@ -10127,28 +10150,6 @@ const [h, m] = chamberStartTime.split(':').map(Number);
     queuePatients: activeQueuePatients
   };
 
-  const themeRootClass = useMemo(() => {
-    switch (activeTheme) {
-      case 'minimal-light': return 'amh-theme-minimal-light';
-      case 'minimal-dark': return 'amh-theme-minimal-dark';
-      case 'aurora-ui': return 'amh-t-aurora';
-      case 'gradient-mesh-ui': return 'amh-t-mesh';
-      case 'aurora-glassmorphism-ui': return 'amh-t-auroraglass';
-      case 'immersive-ui': return 'amh-t-immersive';
-      case 'organic-ui': return 'amh-t-organic';
-      case 'dental-mint': return 'amh-t-dental';
-      case 'luxe-frosted-glass': return 'amh-t-luxefrost';
-      case 'plain-green': return 'amh-t-plaingreen';
-      case 'puffy-3d-clay': return 'amh-t-puffy';
-      case 'sooti-art-clay': return 'amh-t-sooti';
-      case 'zomo-neo-cloud': return 'amh-t-zomo';
-      case 'dark-gold-luxe': return 'amh-theme-dark-gold';
-      case 'obsidian-neumorphic': return 'amh-t-obsidian-neumorphic-dark';
-      case 'neon-glass': return 'amh-t-neon-crystal-dark';
-      case 'neon-crystal-dark': return 'amh-t-neon-crystal-dark';
-      default: return '';
-    }
-  }, [activeTheme]);
 
   return (
     <div
