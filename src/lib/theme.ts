@@ -24,9 +24,9 @@ export const TRANSLATIONS = {
 };
 
 export const THEMES = [
-  { id: 'minimal-dark', name: 'Minimal Dark' },
   { id: 'aurora-ui', name: 'Aurora UI (Light)' },
   { id: 'dark-gold-luxe', name: 'Dark Gold Luxe (Dark)' },
-  { id: 'obsidian-neumorphic', name: 'Obsidian Neumorphic (Dark)' },
-  { id: 'neon-crystal-dark', name: 'Neon Crystal (Dark)' }
+  { id: 'minimal-dark', name: 'Minimal Dark' },
+  { id: 'neon-crystal-dark', name: 'Neon Crystal (Dark)' },
+  { id: 'obsidian-neumorphic', name: 'Obsidian Neumorphic (Dark)' }
 ].sort((a, b) => a.name.localeCompare(b.name));

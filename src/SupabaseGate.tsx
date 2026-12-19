@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
-import App from '../Ansari Medical Hall - Patient Manager_V8.0';
+import App from '../Ansari Medical Hall - Patient Manager_V9.0';
 import { readClinicState, writeClinicState } from './lib/clinicApi';
 
 const DEFAULT_ROOM = 'ansari-medical-hall-queue-2026';

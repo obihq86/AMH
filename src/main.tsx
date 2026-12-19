@@ -21,12 +21,12 @@ if (typeof Node === 'function' && Node.prototype) {
 
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import SupabaseGate from './SupabaseGate';
+import App from '../Ansari Medical Hall - Patient Manager_V8.0';
 import './index.css';
 
 const rootEl = document.getElementById('root')!;
 ReactDOM.createRoot(rootEl).render(
   <React.StrictMode>
-    <SupabaseGate />
+    <App />
   </React.StrictMode>
 );

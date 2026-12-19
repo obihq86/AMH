@@ -668,38 +668,43 @@ div.liquid-glass-3d-panel::before {
 
 
 /* ==========================================================================
-   ২. AURORA UI (.amh-t-aurora) — টিল, সায়ান ও এমারেলাড ফ্রেশ লাইট থিম
+   ১. AURORA UI (.amh-t-aurora) — টিল, সায়ান ও এমারেলাড ফ্রেশ লাইট থিম
    ========================================================================== */
+
+/* ট্রান্সপারেন্সি কন্ট্রোল ভেরিয়েবল (0 = সম্পূর্ণ স্বচ্ছ, 1 = সম্পূর্ণ গাঢ়/সলিড) */
 .amh-t-aurora {
+  --aurora-card-alpha: 0.95;        /* মূল কার্ডগুলোর ট্রান্সপারেন্সি */
+  --aurora-subcard-alpha: 0.85;     /* সাব-কার্ডগুলোর ট্রান্সপারেন্সি */
+  --aurora-input-alpha: 0.95;       /* ইনপুট ও সিলেক্ট বক্সের ট্রান্সপারেন্সি */
+
   background: linear-gradient(135deg, #E2F7F4 0%, #EEF9F6 50%, #E3EFFB 100%) !important;
   color: #1e293b !important;
 }
 
-/* হেডার বার */
-.amh-t-aurora header {
-  background: linear-gradient(90deg, #005C53 0%, #042940 50%, #0D3B66 100%) !important;
-  border-bottom: 1px solid rgba(34, 211, 238, 0.4) !important;
-  color: #ecfeff !important;
-}
-
-/* মূল কার্ডসমূহ */
-.amh-t-aurora :is(.bg-white, [class*="bg-white/"], .spotlight-card__surface) {
-  background-color: rgba(255, 255, 255, 0.94) !important;
+/* মূল কার্ডসমূহ (হেডারের বাইরের কার্ড) */
+.amh-t-aurora :is(.bg-white, [class*="bg-white/"], .spotlight-card__surface):not(header *) {
+  background-color: rgba(255, 255, 255, var(--aurora-card-alpha)) !important;
   border-color: rgba(153, 246, 228, 0.9) !important;
   color: #1e293b !important;
   box-shadow: 0 12px 32px rgba(4, 41, 64, 0.09), 0 0 15px rgba(0, 92, 83, 0.06) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
 }
 
 /* সাব-কার্ড ও হালকা ব্যাকগ্রাউন্ড */
-.amh-t-aurora :is(.bg-slate-50, .bg-slate-100, .queue-spotlight-card__surface) {
-  background: linear-gradient(135deg, #EEFAF8 0%, #EAF2FA 100%) !important;
+.amh-t-aurora :is(.bg-slate-50, .bg-slate-100, .queue-spotlight-card__surface):not(header *) {
+  background: linear-gradient(
+    135deg,
+    rgba(238, 250, 248, var(--aurora-subcard-alpha)) 0%,
+    rgba(234, 242, 250, var(--aurora-subcard-alpha)) 100%
+  ) !important;
   border-color: rgba(153, 246, 228, 0.75) !important;
   color: #1e293b !important;
 }
 
-/* ইনপুট, টেক্সটএরিয়া ও সিলেক্ট বক্স */
+/* ইনপুট, টেক্সটএরিয়া ও সিলেক্ট বক্স */
 .amh-t-aurora :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, select) {
-  background-color: #ffffff !important;
+  background-color: rgba(255, 255, 255, var(--aurora-input-alpha)) !important;
   border-color: #5eead4 !important;
   color: #1e293b !important;
 }
@@ -736,9 +741,8 @@ div.liquid-glass-3d-panel::before {
 
 
 
-
 /* ==========================================================================
-   ৩. DARK GOLD LUXE (.amh-theme-dark-gold) — প্রিমিয়াম কালো ও সোনালি থিম
+   ২. DARK GOLD LUXE (.amh-theme-dark-gold) — প্রিমিয়াম কালো ও সোনালি থিম
    ========================================================================== */
 .amh-theme-dark-gold {
   --amh-panel: rgba(21, 20, 26, 0.95);
@@ -746,14 +750,6 @@ div.liquid-glass-3d-panel::before {
   background-color: #0a0a0d;
   background: linear-gradient(135deg, #0A0A0D 0%, #131118 50%, #0A0A0D 100%) !important;
   color: #E9E2D0 !important;
-}
-
-/* হেডার বার */
-.amh-theme-dark-gold header {
-  background: linear-gradient(90deg, #0A0A0D 0%, #1A150B 50%, #0A0A0D 100%) !important;
-  border-bottom: 1px solid rgba(232, 185, 58, 0.4) !important;
-  color: #F7D65A !important;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65) !important;
 }
 
 /* মূল কার্ডসমূহ */
@@ -857,255 +853,10 @@ div.liquid-glass-3d-panel::before {
 
 
 
-/* ==========================================================================
-   ৪. OBSIDIAN NEUMORPHIC DARK (.amh-t-obsidian-neumorphic-dark) — 3D Tactile Glass
-   ========================================================================== */
-.amh-t-obsidian-neumorphic-dark {
-  /* ===== কর্নার ও মূল অপটিক্যাল মান ===== */
-  --lg-radius: 20px;                            /* কর্নার রেডিয়াস */
-
-  /* স্বচ্ছ সাদা-ক্রিস্টাল কোর (মাঝখান স্বচ্ছ যাতে নিরেট সাদা না হয়ে কাচের মতো দেখায়) */
-  --lg-core-top: rgba(255, 255, 255, 0.22);     /* ওপরের হালকা সাদা কাচের আভা */
-  --lg-core-mid: rgba(255, 255, 255, 0.08);     /* মাঝের একদম স্বচ্ছ ক্রিস্টাল কোর */
-  --lg-core-bot: rgba(241, 245, 249, 0.16);     /* নিচের রিফ্র্যাকশন কোর */
-  --lg-blur: 10px;                              /* ব্যাকড্রপ ব্লার */
-  --lg-saturate: 100%;                          /* কালার স্যাচুরেশন */
-
-  /* প্রিজম ও কস্টিক প্রতিসরণ রঙ (প্যাস্টেল আইস-ব্লু, ল্যাভেন্ডার ও পীচ আভা) */
-  --lg-prism-blue: 186, 214, 255;               /* নিচ-বামের কুল আইস-ব্লু প্রিজম RGB */
-  --lg-prism-violet: 232, 198, 240;             /* ডান-নিচের সফট রোজ-ল্যাভেন্ডার প্রিজম RGB */
-  --lg-prism-amber: 254, 215, 170;              /* ওয়ার্ম পীচ-সাদা কস্টিক RGB */
-  --lg-caustic-strength: 0.75;                  /* নিচের কস্টিক প্রতিসরণ ও আভার তীব্রতা */
-
-  /* ৩ডি কাচের পুরুত্ব, রিম ও স্পেকুলার হাইলাইট */
-  --lg-rim-thickness: 1.0px;                    /* পুরু কাচের রিম বর্ডার সাইজ */
-  --lg-specular-bright: 0.50;                   /* ওপরের তীক্ষ্ণ সাদা কাচের হাইলাইট */
-  --lg-lens-gloss: 0.40;                        /* ওপরের বাঁকা লেন্স শাইনের তীব্রতা */
-  --lg-brightness: 1.08;                        /* সার্বিক উজ্জ্বলতা গুণক */
-  --lg-text-color: #ffffff;                     /* স্বচ্ছ কাচের ওপর স্পষ্ট উজ্জ্বল লেখা */
-
-  /* উঁচু কাচের প্রাচীর ডানে-বামে প্রসারিত ও সংকুচিত করার কন্ট্রোল */
-  --lg-wall-left: 2px;                          /* বাম প্রান্তের কাচের দেয়ালের প্রস্থ */
-  --lg-wall-right: 1px;                         /* ডান প্রান্তের কাচের দেয়ালের প্রস্থ */
-  --lg-wall-top: 3px;                           /* ওপরের কাচের কিনারার পুরুত্ব */
-  --lg-wall-bottom: 1px;                        /* নিচের কাচের কিনারার পুরুত্ব */
-  --lg-wall-spread: 3px;                        /* কাচের দেয়ালের ভেতরমুখী প্রসারণ */
-
-  /* ওপরের লেন্স হাইলাইট ডানে-বামে বাড়ানো/কমানোর কন্ট্রোল */
-  --lg-gloss-inset-x: 6px;                      /* ডানে-বামে প্রসারণ/সংকোচন */
-  --lg-gloss-height: 50%;                       /* ওপর-নিচে লেন্স শাইনের উচ্চতা */
-  --lg-gloss-curve: 25%;                        /* নিচের বাঁকানো কার্ভের গভীরতা */
-}
-
-/* স্পটলাইট র‍্যাপার রিসেট */
-.amh-t-obsidian-neumorphic-dark .spotlight-card:has(> .crystal-glass-panel) {
-  background: transparent !important;
-  padding: 0 !important;
-  box-shadow: none !important;
-  border: 0 !important;
-  overflow: visible !important;
-}
-
-.amh-t-obsidian-neumorphic-dark .spotlight-card:has(> .crystal-glass-panel)::before {
-  display: none !important;
-}
-
-/* মূল প্যানেল ও কার্ডসমূহ */
-.amh-t-obsidian-neumorphic-dark :is(
-  .crystal-glass-panel,
-  [class*="from-[#FAF5FF]"],
-  .animate-panel-slide-left [class*="bg-white/95"][class*="p-6"],
-  .animate-panel-slide-left [class*="rounded-3xl"],
-  .animate-panel-slide-left [class*="rounded-2xl"],
-  main [class*="rounded-3xl"],
-  main [class*="rounded-2xl"]
-):not([class*="amh-gold-marked"]) {
-  position: relative;
-  isolation: isolate;
-  overflow: visible !important;
-  border-radius: var(--lg-radius) !important;
-
-  /* স্বচ্ছ সাদা-ক্রিস্টাল কোর + সূক্ষ্ম প্যাস্টেল প্রিজম প্রতিসরণ */
-  background:
-    radial-gradient(
-      62% 52% at 14% 96%,
-      rgba(var(--lg-prism-blue), calc(0.24 * var(--lg-caustic-strength))) 0%,
-      transparent 72%
-    ),
-    radial-gradient(
-      58% 50% at 88% 94%,
-      rgba(var(--lg-prism-violet), calc(0.22 * var(--lg-caustic-strength))) 0%,
-      transparent 72%
-    ),
-    radial-gradient(
-      45% 40% at 86% 12%,
-      rgba(var(--lg-prism-amber), calc(0.18 * var(--lg-caustic-strength))) 0%,
-      transparent 70%
-    ),
-    linear-gradient(
-      172deg,
-      var(--lg-core-top) 0%,
-      var(--lg-core-mid) 54%,
-      var(--lg-core-bot) 100%
-    ) !important;
-
-  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate)) brightness(var(--lg-brightness)) !important;
-  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate)) brightness(var(--lg-brightness)) !important;
-
-  /* শক্ত ৩ডি কাচের প্রাচীর, ডার্ক কনট্রাস্ট শ্যাডো ও কস্টিক ফ্লোর কাস্ট */
-  border: 1px solid rgba(255, 255, 255, calc(0.65 * var(--lg-specular-bright))) !important;
-  box-shadow:
-    /* মেঝেতে পড়া গভীর ৩ডি ছায়া ও সাদা-প্যাস্টেল কস্টিক প্রতিসরণ */
-    0 22px 38px -10px rgba(0, 0, 0, 0.72),
-    0 8px 16px -4px rgba(0, 0, 0, 0.45),
-    -10px 18px 28px -12px rgba(var(--lg-prism-blue), calc(0.28 * var(--lg-caustic-strength))),
-    10px 18px 28px -12px rgba(var(--lg-prism-violet), calc(0.24 * var(--lg-caustic-strength))),
-    /* ওপরের পুরু ও তীক্ষ্ণ সাদা কাচের বেভেল */
-    inset 0 var(--lg-wall-top) 1px rgba(255, 255, 255, 0.98),
-    /* বাম ও ডানের প্রসারণযোগ্য পুরু ৩ডি কাচের প্রাচীর */
-    inset var(--lg-wall-left) 0 var(--lg-wall-spread) rgba(255, 255, 255, calc(0.75 * var(--lg-specular-bright))),
-    inset calc(var(--lg-wall-right) * -1) 0 var(--lg-wall-spread) rgba(255, 255, 255, calc(0.68 * var(--lg-specular-bright))),
-    /* নিচের পুরু কাচের ভেতরের কস্টিক প্রিজম রেখা ও ডার্ক বেভেল গভীরতা (যা ৩ডি ভাব ফুটিয়ে তোলে) */
-    inset 0 calc(var(--lg-wall-bottom) * -1) 4px rgba(255, 255, 255, calc(0.55 * var(--lg-specular-bright))),
-    inset 0 -9px 16px rgba(0, 0, 0, 0.42),
-    inset 0 -10px 16px rgba(var(--lg-prism-blue), calc(0.20 * var(--lg-caustic-strength))) !important;
-
-  color: var(--lg-text-color) !important;
-}
-
-/* লেয়ার ১: ৩ডি কাচের কিনারার তীক্ষ্ণ সাদা-প্যাস্টেল রিম-রিং */
-.amh-t-obsidian-neumorphic-dark :is(
-  .crystal-glass-panel,
-  [class*="from-[#FAF5FF]"],
-  .animate-panel-slide-left [class*="bg-white/95"][class*="p-6"],
-  .animate-panel-slide-left [class*="rounded-3xl"],
-  .animate-panel-slide-left [class*="rounded-2xl"],
-  main [class*="rounded-3xl"],
-  main [class*="rounded-2xl"]
-):not([class*="amh-gold-marked"])::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: var(--lg-rim-thickness);
-  z-index: 2;
-  pointer-events: none;
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.98) 0%,
-    rgba(255, 255, 255, 0.45) 26%,
-    rgba(var(--lg-prism-amber), calc(0.50 * var(--lg-caustic-strength))) 52%,
-    rgba(var(--lg-prism-blue), calc(0.78 * var(--lg-caustic-strength))) 78%,
-    rgba(var(--lg-prism-violet), calc(0.78 * var(--lg-caustic-strength))) 100%
-  );
-  -webkit-mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-}
-
-/* লেয়ার ২: ওপরের বাঁকা লেন্স স্পেকুলার হাইলাইট (ডানে-বামে প্রসারণযোগ্য) */
-.amh-t-obsidian-neumorphic-dark :is(
-  .crystal-glass-panel,
-  [class*="from-[#FAF5FF]"],
-  .animate-panel-slide-left [class*="bg-white/95"][class*="p-6"],
-  .animate-panel-slide-left [class*="rounded-3xl"],
-  .animate-panel-slide-left [class*="rounded-2xl"],
-  main [class*="rounded-3xl"],
-  main [class*="rounded-2xl"]
-):not([class*="amh-gold-marked"])::after {
-  content: "";
-  position: absolute;
-  top: 1px;
-  left: var(--lg-gloss-inset-x);
-  right: var(--lg-gloss-inset-x);
-  height: var(--lg-gloss-height);
-  border-radius:
-    calc(var(--lg-radius) - 1px)
-    calc(var(--lg-radius) - 1px)
-    50% 50% /
-    calc(var(--lg-radius) - 1px)
-    calc(var(--lg-radius) - 1px)
-    var(--lg-gloss-curve)
-    var(--lg-gloss-curve);
-  z-index: 1;
-  pointer-events: none;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, calc(var(--lg-lens-gloss) * 1.15)) 0%,
-    rgba(255, 255, 255, calc(var(--lg-lens-gloss) * 0.25)) 52%,
-    transparent 100%
-  );
-}
-
-/* ভেতরের কন্টেন্ট সবসময় ওপরে স্পষ্ট থাকবে */
-.amh-t-obsidian-neumorphic-dark :is(
-  .crystal-glass-panel,
-  [class*="from-[#FAF5FF]"],
-  .animate-panel-slide-left [class*="bg-white/95"][class*="p-6"],
-  .animate-panel-slide-left [class*="rounded-3xl"],
-  .animate-panel-slide-left [class*="rounded-2xl"],
-  main [class*="rounded-3xl"],
-  main [class*="rounded-2xl"]
-):not([class*="amh-gold-marked"]) > * {
-  position: relative;
-  z-index: 3;
-}
-
-.amh-t-obsidian-neumorphic-dark :is(
-  .crystal-glass-panel,
-  [class*="from-[#FAF5FF]"],
-  .animate-panel-slide-left [class*="bg-white/95"][class*="p-6"],
-  .animate-panel-slide-left [class*="rounded-3xl"],
-  .animate-panel-slide-left [class*="rounded-2xl"],
-  main [class*="rounded-3xl"],
-  main [class*="rounded-2xl"]
-):not([class*="amh-gold-marked"]) :is(p, span, label, h1, h2, h3, h4, div:not([class*="icon"]):not([class*="badge"])) {
-  color: var(--lg-text-color);
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
-}
-
-/* ভেতরের সাব-কার্ড ও বাটনগুলোতেও একই স্বচ্ছ হোয়াইট-ক্রিস্টাল ৩ডি লিকুইড গ্লাস বেভেল */
-.amh-t-obsidian-neumorphic-dark :is(
-  .animate-panel-slide-left div.rounded-xl.border,
-  main div.rounded-xl.border
-):not([class*="amh-gold-marked"]) {
-  background:
-    radial-gradient(
-      70% 65% at 15% 96%,
-      rgba(var(--lg-prism-blue), calc(0.18 * var(--lg-caustic-strength))) 0%,
-      transparent 75%
-    ),
-    linear-gradient(
-      170deg,
-      rgba(255, 255, 255, 0.18) 0%,
-      rgba(255, 255, 255, 0.07) 100%
-    ) !important;
-  border: 1px solid rgba(255, 255, 255, 0.52) !important;
-  border-radius: calc(var(--lg-radius) - 6px) !important;
-  box-shadow:
-    0 12px 22px -8px rgba(0, 0, 0, 0.65),
-    inset 0 calc(var(--lg-wall-top) * 0.8) 0.5px rgba(255, 255, 255, 0.92),
-    inset calc(var(--lg-wall-left) * 0.7) 0 calc(var(--lg-wall-spread) * 0.75) rgba(255, 255, 255, 0.65),
-    inset calc(var(--lg-wall-right) * -0.7) 0 calc(var(--lg-wall-spread) * 0.75) rgba(255, 255, 255, 0.58),
-    inset 0 calc(var(--lg-wall-bottom) * -0.75) 3px rgba(255, 255, 255, 0.42),
-    inset 0 -6px 10px rgba(0, 0, 0, 0.35) !important;
-  backdrop-filter: blur(12px) saturate(var(--lg-saturate)) !important;
-  -webkit-backdrop-filter: blur(12px) saturate(var(--lg-saturate)) !important;
-  color: var(--lg-text-color) !important;
-}
-
-
-
-
-
-
-
 
 
 /* ==========================================================================
-   ৫. MINIMAL DARK (.amh-theme-minimal-dark / .amh-t-minimal-dark) — স্মোকি ব্ল্যাক গ্লাস
+   ৩. MINIMAL DARK (.amh-theme-minimal-dark / .amh-t-minimal-dark) — স্মোকি ব্ল্যাক গ্লাস
    ========================================================================== */
 .amh-theme-minimal-dark,
 .amh-t-minimal-dark {
@@ -1449,10 +1200,10 @@ div.liquid-glass-3d-panel::before {
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
   filter: none !important;
-  color: #f8fafc !important;
+  color: #ff0000 !important;
   text-shadow:
-    -2px -2px 0 #000000,
-     2px  0   0 #000000 !important;
+    -1px -1px 0 #000000,
+     1px  0   0 #000000 !important;
 }
 
 
@@ -1464,7 +1215,7 @@ div.liquid-glass-3d-panel::before {
 
 
 /* ==========================================================================
-   ৬. NEON CRYSTAL DARK (.amh-t-neon-crystal-dark) — এমারেল্ড, সায়ান ও পার্পল গ্লো গ্লাস
+   ৪. NEON CRYSTAL DARK (.amh-t-neon-crystal-dark) — এমারেল্ড, সায়ান ও পার্পল গ্লো গ্লাস
    ========================================================================== */
 .amh-t-neon-crystal-dark .spotlight-card:has(> .crystal-glass-panel) {
   background: transparent !important;
@@ -1665,4 +1416,254 @@ div.liquid-glass-3d-panel::before {
   color: var(--cg-text-color) !important;
   backdrop-filter: blur(14px) !important;
   -webkit-backdrop-filter: blur(14px) !important;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* ==========================================================================
+   ৫. OBSIDIAN NEUMORPHIC DARK (.amh-t-obsidian-neumorphic-dark) — 3D Tactile Glass
+   ========================================================================== */
+.amh-t-obsidian-neumorphic-dark {
+  /* ===== কর্নার ও মূল অপটিক্যাল মান ===== */
+  --lg-radius: 20px;                            /* কর্নার রেডিয়াস */
+
+  /* স্বচ্ছ সাদা-ক্রিস্টাল কোর (মাঝখান স্বচ্ছ যাতে নিরেট সাদা না হয়ে কাচের মতো দেখায়) */
+  --lg-core-top: rgba(255, 255, 255, 0.22);     /* ওপরের হালকা সাদা কাচের আভা */
+  --lg-core-mid: rgba(255, 255, 255, 0.08);     /* মাঝের একদম স্বচ্ছ ক্রিস্টাল কোর */
+  --lg-core-bot: rgba(241, 245, 249, 0.16);     /* নিচের রিফ্র্যাকশন কোর */
+  --lg-blur: 10px;                              /* ব্যাকড্রপ ব্লার */
+  --lg-saturate: 100%;                          /* কালার স্যাচুরেশন */
+
+  /* প্রিজম ও কস্টিক প্রতিসরণ রঙ (প্যাস্টেল আইস-ব্লু, ল্যাভেন্ডার ও পীচ আভা) */
+  --lg-prism-blue: 186, 214, 255;               /* নিচ-বামের কুল আইস-ব্লু প্রিজম RGB */
+  --lg-prism-violet: 232, 198, 240;             /* ডান-নিচের সফট রোজ-ল্যাভেন্ডার প্রিজম RGB */
+  --lg-prism-amber: 254, 215, 170;              /* ওয়ার্ম পীচ-সাদা কস্টিক RGB */
+  --lg-caustic-strength: 0.75;                  /* নিচের কস্টিক প্রতিসরণ ও আভার তীব্রতা */
+
+  /* ৩ডি কাচের পুরুত্ব, রিম ও স্পেকুলার হাইলাইট */
+  --lg-rim-thickness: 1.0px;                    /* পুরু কাচের রিম বর্ডার সাইজ */
+  --lg-specular-bright: 0.50;                   /* ওপরের তীক্ষ্ণ সাদা কাচের হাইলাইট */
+  --lg-lens-gloss: 0.40;                        /* ওপরের বাঁকা লেন্স শাইনের তীব্রতা */
+  --lg-brightness: 1.08;                        /* সার্বিক উজ্জ্বলতা গুণক */
+  --lg-text-color: #ffffff;                     /* স্বচ্ছ কাচের ওপর স্পষ্ট উজ্জ্বল লেখা */
+
+  /* উঁচু কাচের প্রাচীর ডানে-বামে প্রসারিত ও সংকুচিত করার কন্ট্রোল */
+  --lg-wall-left: 2px;                          /* বাম প্রান্তের কাচের দেয়ালের প্রস্থ */
+  --lg-wall-right: 1px;                         /* ডান প্রান্তের কাচের দেয়ালের প্রস্থ */
+  --lg-wall-top: 3px;                           /* ওপরের কাচের কিনারার পুরুত্ব */
+  --lg-wall-bottom: 1px;                        /* নিচের কাচের কিনারার পুরুত্ব */
+  --lg-wall-spread: 3px;                        /* কাচের দেয়ালের ভেতরমুখী প্রসারণ */
+
+  /* ওপরের লেন্স হাইলাইট ডানে-বামে বাড়ানো/কমানোর কন্ট্রোল */
+  --lg-gloss-inset-x: 6px;                      /* ডানে-বামে প্রসারণ/সংকোচন */
+  --lg-gloss-height: 50%;                       /* ওপর-নিচে লেন্স শাইনের উচ্চতা */
+  --lg-gloss-curve: 25%;                        /* নিচের বাঁকানো কার্ভের গভীরতা */
+}
+
+/* স্পটলাইট র‍্যাপার রিসেট */
+.amh-t-obsidian-neumorphic-dark .spotlight-card:has(> .crystal-glass-panel) {
+  background: transparent !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  overflow: visible !important;
+}
+
+.amh-t-obsidian-neumorphic-dark .spotlight-card:has(> .crystal-glass-panel)::before {
+  display: none !important;
+}
+
+/* মূল প্যানেল ও কার্ডসমূহ */
+.amh-t-obsidian-neumorphic-dark :is(
+  .crystal-glass-panel,
+  [class*="from-[#FAF5FF]"],
+  .animate-panel-slide-left [class*="bg-white/95"][class*="p-6"],
+  .animate-panel-slide-left [class*="rounded-3xl"],
+  .animate-panel-slide-left [class*="rounded-2xl"],
+  main [class*="rounded-3xl"],
+  main [class*="rounded-2xl"]
+):not([class*="amh-gold-marked"]) {
+  position: relative;
+  isolation: isolate;
+  overflow: visible !important;
+  border-radius: var(--lg-radius) !important;
+
+  /* স্বচ্ছ সাদা-ক্রিস্টাল কোর + সূক্ষ্ম প্যাস্টেল প্রিজম প্রতিসরণ */
+  background:
+    radial-gradient(
+      62% 52% at 14% 96%,
+      rgba(var(--lg-prism-blue), calc(0.24 * var(--lg-caustic-strength))) 0%,
+      transparent 72%
+    ),
+    radial-gradient(
+      58% 50% at 88% 94%,
+      rgba(var(--lg-prism-violet), calc(0.22 * var(--lg-caustic-strength))) 0%,
+      transparent 72%
+    ),
+    radial-gradient(
+      45% 40% at 86% 12%,
+      rgba(var(--lg-prism-amber), calc(0.18 * var(--lg-caustic-strength))) 0%,
+      transparent 70%
+    ),
+    linear-gradient(
+      172deg,
+      var(--lg-core-top) 0%,
+      var(--lg-core-mid) 54%,
+      var(--lg-core-bot) 100%
+    ) !important;
+
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate)) brightness(var(--lg-brightness)) !important;
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate)) brightness(var(--lg-brightness)) !important;
+
+  /* শক্ত ৩ডি কাচের প্রাচীর, ডার্ক কনট্রাস্ট শ্যাডো ও কস্টিক ফ্লোর কাস্ট */
+  border: 1px solid rgba(255, 255, 255, calc(0.65 * var(--lg-specular-bright))) !important;
+  box-shadow:
+    /* মেঝেতে পড়া গভীর ৩ডি ছায়া ও সাদা-প্যাস্টেল কস্টিক প্রতিসরণ */
+    0 22px 38px -10px rgba(0, 0, 0, 0.72),
+    0 8px 16px -4px rgba(0, 0, 0, 0.45),
+    -10px 18px 28px -12px rgba(var(--lg-prism-blue), calc(0.28 * var(--lg-caustic-strength))),
+    10px 18px 28px -12px rgba(var(--lg-prism-violet), calc(0.24 * var(--lg-caustic-strength))),
+    /* ওপরের পুরু ও তীক্ষ্ণ সাদা কাচের বেভেল */
+    inset 0 var(--lg-wall-top) 1px rgba(255, 255, 255, 0.98),
+    /* বাম ও ডানের প্রসারণযোগ্য পুরু ৩ডি কাচের প্রাচীর */
+    inset var(--lg-wall-left) 0 var(--lg-wall-spread) rgba(255, 255, 255, calc(0.75 * var(--lg-specular-bright))),
+    inset calc(var(--lg-wall-right) * -1) 0 var(--lg-wall-spread) rgba(255, 255, 255, calc(0.68 * var(--lg-specular-bright))),
+    /* নিচের পুরু কাচের ভেতরের কস্টিক প্রিজম রেখা ও ডার্ক বেভেল গভীরতা (যা ৩ডি ভাব ফুটিয়ে তোলে) */
+    inset 0 calc(var(--lg-wall-bottom) * -1) 4px rgba(255, 255, 255, calc(0.55 * var(--lg-specular-bright))),
+    inset 0 -9px 16px rgba(0, 0, 0, 0.42),
+    inset 0 -10px 16px rgba(var(--lg-prism-blue), calc(0.20 * var(--lg-caustic-strength))) !important;
+
+  color: var(--lg-text-color) !important;
+}
+
+/* লেয়ার ১: ৩ডি কাচের কিনারার তীক্ষ্ণ সাদা-প্যাস্টেল রিম-রিং */
+.amh-t-obsidian-neumorphic-dark :is(
+  .crystal-glass-panel,
+  [class*="from-[#FAF5FF]"],
+  .animate-panel-slide-left [class*="bg-white/95"][class*="p-6"],
+  .animate-panel-slide-left [class*="rounded-3xl"],
+  .animate-panel-slide-left [class*="rounded-2xl"],
+  main [class*="rounded-3xl"],
+  main [class*="rounded-2xl"]
+):not([class*="amh-gold-marked"])::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: var(--lg-rim-thickness);
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.98) 0%,
+    rgba(255, 255, 255, 0.45) 26%,
+    rgba(var(--lg-prism-amber), calc(0.50 * var(--lg-caustic-strength))) 52%,
+    rgba(var(--lg-prism-blue), calc(0.78 * var(--lg-caustic-strength))) 78%,
+    rgba(var(--lg-prism-violet), calc(0.78 * var(--lg-caustic-strength))) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+/* লেয়ার ২: ওপরের বাঁকা লেন্স স্পেকুলার হাইলাইট (ডানে-বামে প্রসারণযোগ্য) */
+.amh-t-obsidian-neumorphic-dark :is(
+  .crystal-glass-panel,
+  [class*="from-[#FAF5FF]"],
+  .animate-panel-slide-left [class*="bg-white/95"][class*="p-6"],
+  .animate-panel-slide-left [class*="rounded-3xl"],
+  .animate-panel-slide-left [class*="rounded-2xl"],
+  main [class*="rounded-3xl"],
+  main [class*="rounded-2xl"]
+):not([class*="amh-gold-marked"])::after {
+  content: "";
+  position: absolute;
+  top: 1px;
+  left: var(--lg-gloss-inset-x);
+  right: var(--lg-gloss-inset-x);
+  height: var(--lg-gloss-height);
+  border-radius:
+    calc(var(--lg-radius) - 1px)
+    calc(var(--lg-radius) - 1px)
+    50% 50% /
+    calc(var(--lg-radius) - 1px)
+    calc(var(--lg-radius) - 1px)
+    var(--lg-gloss-curve)
+    var(--lg-gloss-curve);
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, calc(var(--lg-lens-gloss) * 1.15)) 0%,
+    rgba(255, 255, 255, calc(var(--lg-lens-gloss) * 0.25)) 52%,
+    transparent 100%
+  );
+}
+
+/* ভেতরের কন্টেন্ট সবসময় ওপরে স্পষ্ট থাকবে */
+.amh-t-obsidian-neumorphic-dark :is(
+  .crystal-glass-panel,
+  [class*="from-[#FAF5FF]"],
+  .animate-panel-slide-left [class*="bg-white/95"][class*="p-6"],
+  .animate-panel-slide-left [class*="rounded-3xl"],
+  .animate-panel-slide-left [class*="rounded-2xl"],
+  main [class*="rounded-3xl"],
+  main [class*="rounded-2xl"]
+):not([class*="amh-gold-marked"]) > * {
+  position: relative;
+  z-index: 3;
+}
+
+.amh-t-obsidian-neumorphic-dark :is(
+  .crystal-glass-panel,
+  [class*="from-[#FAF5FF]"],
+  .animate-panel-slide-left [class*="bg-white/95"][class*="p-6"],
+  .animate-panel-slide-left [class*="rounded-3xl"],
+  .animate-panel-slide-left [class*="rounded-2xl"],
+  main [class*="rounded-3xl"],
+  main [class*="rounded-2xl"]
+):not([class*="amh-gold-marked"]) :is(p, span, label, h1, h2, h3, h4, div:not([class*="icon"]):not([class*="badge"])) {
+  color: var(--lg-text-color);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+}
+
+/* ভেতরের সাব-কার্ড ও বাটনগুলোতেও একই স্বচ্ছ হোয়াইট-ক্রিস্টাল ৩ডি লিকুইড গ্লাস বেভেল */
+.amh-t-obsidian-neumorphic-dark :is(
+  .animate-panel-slide-left div.rounded-xl.border,
+  main div.rounded-xl.border
+):not([class*="amh-gold-marked"]) {
+  background:
+    radial-gradient(
+      70% 65% at 15% 96%,
+      rgba(var(--lg-prism-blue), calc(0.18 * var(--lg-caustic-strength))) 0%,
+      transparent 75%
+    ),
+    linear-gradient(
+      170deg,
+      rgba(255, 255, 255, 0.18) 0%,
+      rgba(255, 255, 255, 0.07) 100%
+    ) !important;
+  border: 1px solid rgba(255, 255, 255, 0.52) !important;
+  border-radius: calc(var(--lg-radius) - 6px) !important;
+  box-shadow:
+    0 12px 22px -8px rgba(0, 0, 0, 0.65),
+    inset 0 calc(var(--lg-wall-top) * 0.8) 0.5px rgba(255, 255, 255, 0.92),
+    inset calc(var(--lg-wall-left) * 0.7) 0 calc(var(--lg-wall-spread) * 0.75) rgba(255, 255, 255, 0.65),
+    inset calc(var(--lg-wall-right) * -0.7) 0 calc(var(--lg-wall-spread) * 0.75) rgba(255, 255, 255, 0.58),
+    inset 0 calc(var(--lg-wall-bottom) * -0.75) 3px rgba(255, 255, 255, 0.42),
+    inset 0 -6px 10px rgba(0, 0, 0, 0.35) !important;
+  backdrop-filter: blur(12px) saturate(var(--lg-saturate)) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(var(--lg-saturate)) !important;
+  color: var(--lg-text-color) !important;
 }
