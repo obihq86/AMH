@@ -12349,8 +12349,8 @@ const [h, m] = chamberStartTime.split(':').map(Number);
             )}
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-              <div  className="lg:col-span-6">
-              <div className={`${themeStyles.card} p-4 space-y-3 h-full lg:max-h-[calc(100dvh-9rem)] lg:overflow-y-auto`}>
+              <div className="lg:col-span-6 overflow-y-auto">
+              <div className={`${themeStyles.card} p-4 space-y-3 h-full`}>
                 <div className="border-b border-slate-200 pb-2 flex items-center justify-between flex-wrap gap-2">
                   <div className="flex items-center gap-2">
                     <div className="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-black">
