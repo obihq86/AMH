@@ -661,6 +661,34 @@ div.liquid-glass-3d-panel::before {
 
 
 
+/* ==========================================================================
+   সব থিমে ডান/নিচের নেভিগেশন বারের আইকনের উপরের সংখ্যার সব ইফেক্ট বন্ধ + ১px কালো টেক্সট আউটলাইন
+   ========================================================================== */
+.amh-bottomnav button :is(span, div)[class*="absolute"]:not(.amh-nav-glass),
+.amh-bottomnav button :is(span, div)[class*="rounded-full"]:not(.amh-nav-glass),
+.amh-bottomnav-grid > button > span:first-of-type > :is(span, div):not(img):not(svg):not(.amh-nav-glass) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  filter: none !important;
+  color: #d93232 !important;
+  font-weight: 800 !important;
+}
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -676,25 +704,29 @@ div.liquid-glass-3d-panel::before {
   --aurora-subcard-alpha: 0.25;       /* সাব-কার্ডগুলোর ট্রান্সপারেন্সি */
   --aurora-input-alpha: 0.25;         /* ইনপুট ও সিলেক্ট বক্সের ট্রান্সপারেন্সি */
 
-  /* ===== উপরের হেডার বারের কালার (RGB মান), স্বচ্ছতা ও গ্লাস ব্লার ===== */
-  --aurora-header-c1: 15, 118, 110;   /* বাম দিকের রঙ */
-  --aurora-header-c2: 13, 148, 136;   /* মাঝখানের রঙ */
-  --aurora-header-c3: 1, 99, 140;     /* ডান দিকের রঙ */
-  --aurora-header-alpha: 0.30;        /* হেডারের স্বচ্ছতা (0.0 - 1.0) */
+  /* ===== উপরের হেডার বারের কালার (২ কালারের গ্রেডিয়েন্ট RGB মান), স্বচ্ছতা ও গ্লাস ব্লার ===== */
+  --aurora-header-c1: 111, 195, 247;  /* বাম দিকের রঙ */
+  --aurora-header-c2: 194, 253, 255;  /* ডান দিকের রঙ */
+  --aurora-header-alpha: 1.00;        /* হেডারের স্বচ্ছতা (0.0 - 1.0) */
   --aurora-header-blur: 12px;         /* হেডারের গ্লাস ব্লার */
 
-/* ===== ডান/নিচের নেভিগেশন বারের কালার, স্বচ্ছতা ও ব্লার ===== */
-  --aurora-nav-c1: 1, 99, 140;      /* নেভ বার উপরের রঙ (টিল - যাতে সাদার ওপর বোঝা যায়) */
-  --aurora-nav-c2: 13, 148, 136;         /* নেভ বার মাঝের রঙ (গাঢ় নেভি) */
-  --aurora-nav-c3: 15, 118, 110;       /* নেভ বার নিচের রঙ (নীল) */
+  /* ===== হেডারের ভেতরের বাম (brandBox) ও ডান পাশের পিল বক্সের ট্রান্সপারেন্সি ও ব্লার ===== */
+  --aurora-header-box-alpha: 0.55;    /* পিল বক্সগুলোর স্বচ্ছতা (0.0 = পুরো স্বচ্ছ, 1.0 = পুরো গাঢ়) */
+  --aurora-header-box-blur: 1px;      /* পিল বক্সগুলোর গ্লাস ব্লার */
+
+  /* ===== ডান/নিচের নেভিগেশন বারের কালার, স্বচ্ছতা ও ব্লার ===== */
+  --aurora-nav-c1: 1, 99, 140;        /* নেভ বার উপরের রঙ */
+  --aurora-nav-c2: 13, 148, 136;      /* নেভ বার মাঝের রঙ */
+  --aurora-nav-c3: 15, 118, 110;      /* নেভ বার নিচের রঙ */
   --aurora-nav-alpha: 0.00;           /* স্বচ্ছতা (0.0 = পুরো স্বচ্ছ, 0.25 = হালকা রঙিন কাচ) */
-  --aurora-nav-blur: 0px;            /* গ্লাস ব্লার ইফেক্ট */
+  --aurora-nav-blur: 0px;             /* গ্লাস ব্লার ইফেক্ট */
 
   /* মূল পেজের ব্যাকগ্রাউন্ড ও টেক্সট কালার */
   background: linear-gradient(135deg, #E2F7F4 0%, #EEF9F6 50%, #E3EFFB 100%) !important;
   color: #1e293b !important;
 }
-/* =====ডান/নিচের নেভিগেশন বার — পুরো বারটি স্পষ্ট করার কোড ===== */
+
+/* ===== ডান/নিচের নেভিগেশন বার — কালার, স্বচ্ছতা ও ব্লার ===== */
 .amh-t-aurora nav.amh-bottomnav,
 div.amh-t-aurora nav.amh-bottomnav[class*="from-[#005C53]/"] {
   background-color: transparent !important;
@@ -706,51 +738,75 @@ div.amh-t-aurora nav.amh-bottomnav[class*="from-[#005C53]/"] {
   ) !important;
   backdrop-filter: blur(var(--aurora-nav-blur)) !important;
   -webkit-backdrop-filter: blur(var(--aurora-nav-blur)) !important;
-
-  /* পুরো নেভ বারটিকে আলাদা করে বোঝানোর জন্য সূক্ষ্ম বর্ডার ও শ্যাডো */
   border: 0px solid rgba(13, 148, 136, 0.28) !important;
   box-shadow: 0 90px 24px rgba(4, 41, 64, 0.14) !important;
 }
 
-
-
-/* ১. শুধু উপরের হেডার বার (এখানে /[0.03] এবং tvHeaderBanner বাদ দেওয়া হয়েছে) */
+/* ১. শুধু উপরের মূল হেডার বার (কোনো অতিরিক্ত ৪র্থ লেয়ার তৈরি হবে না) */
 .amh-t-aurora [class*="from-[#005C53]"]:not([class*="from-[#005C53]/"]):not([class*="tvHeaderBanner"]) {
   background: linear-gradient(
-    90deg,                                                            /* বাম থেকে ডানে গ্রেডিয়েন্ট */
-    rgba(var(--aurora-header-c1), var(--aurora-header-alpha)) 0%,     /* শুরুর রঙ ও স্বচ্ছতা */
-    rgba(var(--aurora-header-c2), var(--aurora-header-alpha)) 50%,    /* মাঝের রঙ ও স্বচ্ছতা */
-    rgba(var(--aurora-header-c3), var(--aurora-header-alpha)) 100%    /* শেষের রঙ ও স্বচ্ছতা */
+    90deg,
+    rgba(var(--aurora-header-c1), var(--aurora-header-alpha)) 0%,
+    rgba(var(--aurora-header-c2), var(--aurora-header-alpha)) 100%
   ) !important;
   background-color: transparent !important;
-  backdrop-filter: blur(var(--aurora-header-blur)) !important;        /* পেছনের অংশ ঝাপসা (গ্লাস ইফেক্ট) */
+  backdrop-filter: blur(var(--aurora-header-blur)) !important;
   -webkit-backdrop-filter: blur(var(--aurora-header-blur)) !important;
-  border-color: rgba(153, 246, 228, 0.55) !important;                 /* হেডারের নিচের বর্ডারের রঙ */
-  box-shadow: 0 14px 34px -16px rgba(13, 148, 136, 0.45) !important;  /* হেডারের নিচের হালকা শ্যাডো */
+  border-bottom: 1.5px solid rgba(13, 148, 136, 0.35) !important;
+  box-shadow: 0 10px 26px -12px rgba(4, 41, 64, 0.28) !important;
 }
 
-/* ৩. মূল কার্ডসমূহ (হেডারের বাইরের কার্ড) */
-.amh-t-aurora :is(.bg-white, [class*="bg-white/"], .spotlight-card__surface):not(header *):not(.amh-bottomnav *) {
+/* ২. হেডারের ভেতরের বাম (brandBox button) ও ডান পাশের কন্ট্রোল পিল বক্স (div) */
+html body div.amh-t-aurora header :is(
+  button[class*="min-h-[44px]"][class*="bg-white/10"],
+  button[class*="bg-[#042940]/"],
+  div[class*="bg-[#042940]/"],
+  div[class*="max-sm:!bg-slate-950/30"],
+  div.rounded-2xl.backdrop-blur-xl,
+  div[class*="border-white/25"][class*="rounded-2xl"]
+) {
+  background-color: rgba(255, 255, 255, var(--aurora-header-box-alpha)) !important;
+  background-image: none !important;
+  backdrop-filter: blur(var(--aurora-header-box-blur)) !important;
+  -webkit-backdrop-filter: blur(var(--aurora-header-box-blur)) !important;
+  border: 1px solid rgba(153, 246, 228, 0.55) !important;
+  box-shadow: none !important;
+  --tw-ring-shadow: 0 0 #0000 !important;
+}
+
+/* ডান পাশের বক্সের ভেতরের ছোট আইটেমগুলো আলাদা রঙ যেন না নেয় */
+html body div.amh-t-aurora header div.rounded-2xl.backdrop-blur-xl > div {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* ৩. সব মূল প্যানেল — উচ্চ স্পেসিফিসিটি (0.55 ওভাররাইড প্রতিরোধসহ) */
+html body div.amh-t-aurora div.amh-main-panel:not(header):not(header *):not(.amh-bottomnav):not(.amh-bottomnav *),
+html body div.amh-t-aurora [class*="bg-white/95"][class*="border-teal-200"]:not(header):not(header *):not(.amh-bottomnav):not(.amh-bottomnav *) {
   background-color: rgba(255, 255, 255, var(--aurora-card-alpha)) !important;
-  border-color: rgba(153, 246, 228, 0.9) !important;
+  background-image: none !important;
+  border: 1px solid rgba(153, 246, 228, 0.9) !important;
   color: #1e293b !important;
   box-shadow: 0 12px 32px rgba(4, 41, 64, 0.09), 0 0 15px rgba(0, 92, 83, 0.06) !important;
   backdrop-filter: blur(8px) !important;
   -webkit-backdrop-filter: blur(8px) !important;
+  box-sizing: border-box !important;
 }
 
-/* ৪. সাব-কার্ড ও হালকা ব্যাকগ্রাউন্ড */
-.amh-t-aurora :is(.bg-slate-50, .bg-slate-100, .queue-spotlight-card__surface):not(header *):not(.amh-bottomnav *) {
-  background: linear-gradient(
+/* ৪. সব সাব-প্যানেল — উচ্চ স্পেসিফিসিটি (0.55 ওভাররাইড প্রতিরোধসহ) */
+html body div.amh-t-aurora div.amh-sub-panel:not(header):not(header *):not(.amh-bottomnav):not(.amh-bottomnav *),
+html body div.amh-t-aurora [class*="from-[#EEFAF8]"][class*="to-[#EAF2FA]"]:not(header):not(header *):not(.amh-bottomnav):not(.amh-bottomnav *) {
+  background-color: transparent !important;
+  background-image: linear-gradient(
     135deg,
     rgba(238, 250, 248, var(--aurora-subcard-alpha)) 0%,
     rgba(234, 242, 250, var(--aurora-subcard-alpha)) 100%
   ) !important;
-  border-color: rgba(153, 246, 228, 0.75) !important;
+  border: 1px solid rgba(153, 246, 228, 0.75) !important;
   color: #1e293b !important;
 }
 
-/* ৫. ইনপুট, টেক্সটএরিয়া ও সিলেক্ট বক্স */
+/* ৫. ইনপুট, টেক্সটএরিয়া ও সিলেক্ট বক্স (নিজস্ব স্বচ্ছতা কন্ট্রোল) */
 .amh-t-aurora :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, select) {
   background-color: rgba(255, 255, 255, var(--aurora-input-alpha)) !important;
   border-color: #5eead4 !important;
@@ -772,16 +828,15 @@ div.amh-t-aurora nav.amh-bottomnav[class*="from-[#005C53]/"] {
   background: linear-gradient(90deg, #047857 0%, #0f766e 50%, #0e7490 100%) !important;
 }
 
-/* ৭. কুইক ব্যাজ ও অ্যাকসেন্ট ট্যাগ */
-.amh-t-aurora :is(.bg-emerald-50, .bg-teal-50) {
-  background-color: #f0fdfa !important;
+/* ৭. কুইক ব্যাজ ও অ্যাকসেন্ট ট্যাগ (বড় div সাব-কার্ডগুলো বাদে, শুধু ছোট span/label ব্যাজে) */
+.amh-t-aurora :is(span.bg-emerald-50, span.bg-teal-50, .bg-emerald-50:not(div), .bg-teal-50:not(div)) {
+  background-color: rgba(240, 253, 250, var(--aurora-subcard-alpha)) !important;
   color: #134e4a !important;
   border-color: #99f6e4 !important;
 }
 .amh-t-aurora :is(.text-emerald-700, .text-emerald-800, .text-emerald-900) {
   color: #115e59 !important;
 }
-
 
 
 
@@ -1347,24 +1402,6 @@ div.amh-t-aurora nav.amh-bottomnav[class*="from-[#005C53]/"] {
   box-shadow: var(--amh-glass-inner), 0 10px 28px rgba(0, 0, 0, 0.58) !important;
 }
 
-/* (ঞ) ডান সাইডবার নেভিগেশনের আইকনের উপরের সংখ্যার সব ইফেক্ট বন্ধ + ১px কালো টেক্সট আউটলাইন */
-:is(.amh-theme-minimal-dark, .amh-t-minimal-dark) .amh-bottomnav button :is(span, div)[class*="absolute"]:not(.amh-nav-glass),
-:is(.amh-theme-minimal-dark, .amh-t-minimal-dark) .amh-bottomnav button :is(span, div)[class*="rounded-full"]:not(.amh-nav-glass),
-:is(.amh-theme-minimal-dark, .amh-t-minimal-dark) .amh-bottomnav-grid > button > span:first-of-type > :is(span, div):not(img):not(svg):not(.amh-nav-glass) {
-  background: transparent !important;
-  background-color: transparent !important;
-  background-image: none !important;
-  border: none !important;
-  outline: none !important;
-  box-shadow: none !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-  filter: none !important;
-  color: #ff0000 !important;
-  text-shadow:
-    -1px -1px 0 #000000,
-     1px  0   0 #000000 !important;
-}
 
 
 

@@ -437,7 +437,7 @@ html, body {
 :is(.amh-t-aurora,.amh-t-mesh,.amh-t-auroraglass,.amh-t-immersive,.amh-t-organic,.amh-t-dental,.amh-t-luxefrost,.amh-t-plaingreen,.amh-t-puffy,.amh-t-sooti,.amh-t-zomo) [data-queue-selected="true"] [class*="text-emerald-2"], :is(.amh-t-aurora,.amh-t-mesh,.amh-t-auroraglass,.amh-t-immersive,.amh-t-organic,.amh-t-dental,.amh-t-luxefrost,.amh-t-plaingreen,.amh-t-puffy,.amh-t-sooti,.amh-t-zomo) [data-queue-selected="true"] [class*="text-emerald-3"] { color: var(--amh-sel-text) !important; }
 
 /* ③+④ ইফেক্ট — সব লাইট থিমের সব "বক্স" (কার্ড/সেটিংস-বক্স/ফিল্ড-বক্স) এ: স্বচ্ছ টিন্ট + গোলাকার উপরের ধার + নরম ছায়া। বাদ: মেইন প্যানেল (rounded-t-3xl), বোর্ডের প্যানেল/সাব-প্যানেল (data-el), বাটন/ইনপুট/সিলেক্ট। ডার্ক থিম (dark-gold/obsidian/neon/immersive) এই নিয়মে নেই → অক্ষত */
-:is(.amh-t-aurora,.amh-t-mesh,.amh-t-auroraglass,.amh-t-immersive,.amh-t-organic,.amh-t-dental,.amh-t-luxefrost,.amh-t-plaingreen,.amh-t-puffy,.amh-t-sooti,.amh-t-zomo) :is([class*="rounded-xl"],[class*="rounded-2xl"],[class*="rounded-3xl"])[class*="border"]:not([data-el="panel"]):not([data-el="sub"]):not(button):not(input):not(select):not(textarea) { background-color: rgba(255,255,255,0.55) !important; border-top-left-radius: 18px !important; border-top-right-radius: 18px !important; border-top: 1px solid rgba(255,255,255,0.65) !important; box-shadow: 0 -6px 18px rgba(2,6,23,0.14), 0 6px 16px rgba(2,6,23,0.08) !important; }
+:is(.amh-t-aurora,.amh-t-mesh,.amh-t-auroraglass,.amh-t-immersive,.amh-t-organic,.amh-t-dental,.amh-t-luxefrost,.amh-t-plaingreen,.amh-t-puffy,.amh-t-sooti,.amh-t-zomo) :is([class*="rounded-xl"],[class*="rounded-2xl"],[class*="rounded-3xl"])[class*="border"]:not([data-el="panel"]):not([data-el="sub"]):not(.amh-main-panel):not(.amh-sub-panel):not(button):not(input):not(select):not(textarea):not(header *) { background-color: rgba(255,255,255,0.55) !important; border-top-left-radius: 18px !important; border-top-right-radius: 18px !important; border-top: 1px solid rgba(255,255,255,0.65) !important; box-shadow: 0 -6px 18px rgba(2,6,23,0.14), 0 6px 16px rgba(2,6,23,0.08) !important; }
 
 /* নেভ আইকন: active হলে হালকা pulse / gear-এর জন্য spin (static PNG/SVG-এর ওপর transform → মসৃণ, ফ্লিকার নেই) */
 @keyframes amhNavPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.14); } }
@@ -1530,6 +1530,27 @@ function AnnotationShapeSvg({ shape, strokeWidth }) {
     );
   }
   return null;
+}
+
+function normalizeAge(years, months, days) {
+  let y = Math.max(0, Number(parseBengaliDigits(String(years || ''))) || 0);
+  let m = Math.max(0, Number(parseBengaliDigits(String(months || ''))) || 0);
+  let d = Math.max(0, Number(parseBengaliDigits(String(days || ''))) || 0);
+
+  // Cascading overflow: days -> months -> years
+  const extraMonths = Math.floor(d / 30);
+  d = d % 30;
+  m += extraMonths;
+
+  const extraYears = Math.floor(m / 12);
+  m = m % 12;
+  y += extraYears;
+
+  return {
+    years: toBengaliDigits(y),
+    months: toBengaliDigits(m),
+    days: toBengaliDigits(d)
+  };
 }
 
 function calculateAgeFromDob(dobString) {
@@ -4634,8 +4655,8 @@ export default function App({ cloudSyncEnabled = true } = {}) {
         brandBox: 'w-full sm:w-auto bg-[#042940]/80 text-cyan-50 border-cyan-400/40 backdrop-blur-xl border rounded-2xl sm:rounded-3xl px-4 sm:px-5 py-3 sm:py-2.5 shadow-xl ring-1 ring-cyan-300/20 transition-all duration-300',
         brandSubtext: 'text-cyan-200',
         brandDot: 'bg-emerald-300 shadow-emerald-300 shadow-md animate-pulse',
-        card: 'bg-white/95 backdrop-blur-md border border-teal-200/90 rounded-2xl sm:rounded-3xl text-slate-800 shadow-[0_12px_32px_rgba(4,41,64,0.09),0_0_15px_rgba(0,92,83,0.06)]',
-        subCard: 'bg-gradient-to-br from-[#EEFAF8] to-[#EAF2FA] border border-teal-200/70 rounded-2xl text-slate-800',
+        card: 'amh-main-panel bg-white/95 backdrop-blur-md border border-teal-200/90 rounded-2xl sm:rounded-3xl text-slate-800 shadow-[0_12px_32px_rgba(4,41,64,0.09),0_0_15px_rgba(0,92,83,0.06)]',
+        subCard: 'amh-sub-panel bg-gradient-to-br from-[#EEFAF8] to-[#EAF2FA] border border-teal-200/70 rounded-2xl text-slate-800',
         input: 'bg-white border border-teal-300 text-slate-800 placeholder-teal-600/40 focus:ring-2 focus:ring-teal-500 focus:border-cyan-500 rounded-xl shadow-xs',
         buttonPrimary: 'bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 hover:from-emerald-700 hover:to-cyan-700 active:scale-[0.98] text-white font-bold rounded-xl transition shadow-lg shadow-teal-600/25',
         navActive: 'bg-white text-teal-950 shadow-sm font-black ring-1 ring-cyan-400',
@@ -7295,9 +7316,10 @@ const [h, m] = chamberStartTime.split(':').map(Number);
     }
 
     setIsSubmitting(true);
-    const engY = Number(parseBengaliDigits(ageYears)) || 0;
-    const engM = Number(parseBengaliDigits(ageMonths)) || 0;
-    const engD = Number(parseBengaliDigits(ageDays)) || 0;
+    const { years, months, days } = normalizeAge(ageYears, ageMonths, ageDays);
+    const engY = years;
+    const engM = months;
+    const engD = days;
     const totalAge = engY + engM / 12 + engD / 365;
     const ruleAgeLimit = Number(registrationRuleConfig?.ageLimitYears ?? 4);
     const isChildUnder4 = totalAge < ruleAgeLimit;
@@ -8099,9 +8121,11 @@ const [h, m] = chamberStartTime.split(':').map(Number);
     if (!idFormName.trim() || !idFormPhone.trim()) return;
 
     const dobAge = idFormDob ? calculateAgeFromDob(idFormDob) : null;
-    const engY = dobAge ? dobAge.years : (Number(parseBengaliDigits(idFormAgeYears)) || 0);
-    const engM = dobAge ? dobAge.months : (Number(parseBengaliDigits(idFormAgeMonths)) || 0);
-    const engD = dobAge ? dobAge.days : (Number(parseBengaliDigits(idFormAgeDays)) || 0);
+    const { years: engY, months: engM, days: engD } = normalizeAge(
+      idFormAgeYears,
+      idFormAgeMonths,
+      idFormAgeDays
+    );
     const totalAge = engY + engM / 12 + engD / 365;
     const ruleAgeLimit = Number(registrationRuleConfig?.ageLimitYears ?? 4);
     const isChildUnder4 = totalAge < ruleAgeLimit;
@@ -11704,6 +11728,12 @@ const [h, m] = chamberStartTime.split(':').map(Number);
                       const val = e.target.value.replace(/[^0-9০-৯]/g, '');
                       setAgeYears(val);
                     }}
+                    onBlur={() => {
+                      const { years, months, days } = normalizeAge(ageYears, ageMonths, ageDays);
+                      setAgeYears(years);
+                      setAgeMonths(months);
+                      setAgeDays(days);
+                    }}
                     onKeyDown={(e) => {
                       if (e.key === 'Enter' || e.keyCode === 13) {
                         e.preventDefault();
@@ -11729,6 +11759,12 @@ const [h, m] = chamberStartTime.split(':').map(Number);
                       const val = e.target.value.replace(/[^0-9০-৯]/g, '');
                       setAgeMonths(val);
                     }}
+                    onBlur={() => {
+                      const { years, months, days } = normalizeAge(ageYears, ageMonths, ageDays);
+                      setAgeYears(years);
+                      setAgeMonths(months);
+                      setAgeDays(days);
+                    }}
                     onKeyDown={(e) => {
                       if (e.key === 'Enter' || e.keyCode === 13) {
                         e.preventDefault();
@@ -11753,6 +11789,12 @@ const [h, m] = chamberStartTime.split(':').map(Number);
                     onChange={(e) => {
                       const val = e.target.value.replace(/[^0-9০-৯]/g, '');
                       setAgeDays(val);
+                    }}
+                    onBlur={() => {
+                      const { years, months, days } = normalizeAge(ageYears, ageMonths, ageDays);
+                      setAgeYears(years);
+                      setAgeMonths(months);
+                      setAgeDays(days);
                     }}
                     onKeyDown={(e) => {
                       if (e.key === 'Enter' || e.keyCode === 13) {
@@ -12405,6 +12447,12 @@ const [h, m] = chamberStartTime.split(':').map(Number);
                         type="text"
                         value={idFormAgeYears}
                         onChange={(e) => setIdFormAgeYears(e.target.value.replace(/[^0-9০-৯]/g, ''))}
+                        onBlur={() => {
+                          const { years, months, days } = normalizeAge(idFormAgeYears, idFormAgeMonths, idFormAgeDays);
+                          setIdFormAgeYears(toBengaliDigits(years));
+                          setIdFormAgeMonths(toBengaliDigits(months));
+                          setIdFormAgeDays(toBengaliDigits(days));
+                        }}
                         placeholder="২৫"
                         className={`w-full px-2 py-2 text-xs font-bold text-center focus:outline-none ${themeStyles.input}`}
                       />
@@ -12415,6 +12463,12 @@ const [h, m] = chamberStartTime.split(':').map(Number);
                         type="text"
                         value={idFormAgeMonths}
                         onChange={(e) => setIdFormAgeMonths(e.target.value.replace(/[^0-9০-৯]/g, ''))}
+                        onBlur={() => {
+                          const { years, months, days } = normalizeAge(idFormAgeYears, idFormAgeMonths, idFormAgeDays);
+                          setIdFormAgeYears(toBengaliDigits(years));
+                          setIdFormAgeMonths(toBengaliDigits(months));
+                          setIdFormAgeDays(toBengaliDigits(days));
+                        }}
                         placeholder="০"
                         className={`w-full px-2 py-2 text-xs font-bold text-center focus:outline-none ${themeStyles.input}`}
                       />
@@ -12425,6 +12479,12 @@ const [h, m] = chamberStartTime.split(':').map(Number);
                         type="text"
                         value={idFormAgeDays}
                         onChange={(e) => setIdFormAgeDays(e.target.value.replace(/[^0-9০-৯]/g, ''))}
+                        onBlur={() => {
+                          const { years, months, days } = normalizeAge(idFormAgeYears, idFormAgeMonths, idFormAgeDays);
+                          setIdFormAgeYears(toBengaliDigits(years));
+                          setIdFormAgeMonths(toBengaliDigits(months));
+                          setIdFormAgeDays(toBengaliDigits(days));
+                        }}
                         placeholder="০"
                         className={`w-full px-2 py-2 text-xs font-bold text-center focus:outline-none ${themeStyles.input}`}
                       />
@@ -12861,7 +12921,7 @@ const [h, m] = chamberStartTime.split(':').map(Number);
               {currentUser?.isAdmin && (
               <div className="mt-3 pt-3 border-t border-slate-200/90">
                 <div  variant="sub">
-                <div className="p-3 rounded-2xl bg-gradient-to-br from-blue-50/90 via-indigo-50/70 to-emerald-50/80 border border-blue-200/90 shadow-xs space-y-2.5">
+                <div className={`p-3 rounded-2xl border border-blue-200/90 shadow-xs space-y-2.5 ${themeStyles.subCard}`}>
                   <div className="flex items-center justify-between gap-2 flex-wrap">
                     <div className="flex items-center gap-2">
                       <div className="w-8 h-8 rounded-xl bg-blue-600 text-white flex items-center justify-center shrink-0 shadow-xs">
@@ -13420,19 +13480,19 @@ const [h, m] = chamberStartTime.split(':').map(Number);
                 </div>
               </div>
               <div  variant="sub">
-                <div className="p-3 bg-blue-100 rounded-xl border border-blue-200 h-full">
+                <div className={`p-3 rounded-xl border border-blue-200 h-full ${themeStyles.subCard}`}>
                   <span className="text-xs font-bold text-blue-800 block">শিশু (&lt; {toBengaliDigits(registrationRuleConfig?.ageLimitYears ?? 4)} বছর)</span>
                   <span className="block text-2xl leading-none mt-1 tabular-nums font-black text-blue-900">{toBengaliDigits(reportDatePatients.filter(p => p.isChildUnder4).length)}</span>
                 </div>
               </div>
               <div  variant="sub">
-                <div className="p-3 bg-emerald-100 rounded-xl border border-emerald-200 h-full">
+                <div className={`p-3 rounded-xl border border-emerald-200 h-full ${themeStyles.subCard}`}>
                   <span className="text-xs font-bold text-emerald-800 block">সাধারণ (≥ {toBengaliDigits(registrationRuleConfig?.ageLimitYears ?? 4)} বছর)</span>
                   <span className="block text-2xl leading-none mt-1 tabular-nums font-black text-emerald-900">{toBengaliDigits(reportDatePatients.filter(p => !p.isChildUnder4).length)}</span>
                 </div>
               </div>
               <div  variant="sub">
-                <div className="p-3 bg-amber-100 rounded-xl border border-amber-200 h-full">
+                <div className={`p-3 rounded-xl border border-amber-200 h-full ${themeStyles.subCard}`}>
                   <span className="text-xs font-bold text-amber-800 block">সেবা সম্পন্ন</span>
                   <span className="block text-2xl leading-none mt-1 tabular-nums font-black text-amber-900">{toBengaliDigits(reportDatePatients.filter(p => p.status === 'COMPLETED').length)}</span>
                 </div>
@@ -13478,7 +13538,7 @@ const [h, m] = chamberStartTime.split(':').map(Number);
                             : 'bg-slate-200 text-slate-700';
                           const label = isCalled ? 'ডাকা হয়েছে' : isDone ? 'সেবা সম্পন্ন' : 'অপেক্ষমাণ';
                           return (
-                            <div key={p.id} className="flex items-center gap-2 px-2 py-1 rounded-lg bg-white/80 border border-slate-200">
+                            <div key={p.id} className={`flex items-center gap-2 px-2 py-1 rounded-lg border border-slate-200 ${themeStyles.subCard}`}>
                               <span className={`shrink-0 w-9 text-center px-1 py-0.5 rounded text-[10px] font-black font-mono border ${chipClass}`}>
                                 #{toBengaliDigits(p.serialNumber)}
                               </span>
@@ -13516,8 +13576,8 @@ const [h, m] = chamberStartTime.split(':').map(Number);
             </div>
 
                 {/* লগইন পাসওয়ার্ড রিকোয়ার্ড অন/অফ বাটন */}
-                <div  dark>
-                <div className="p-4 rounded-2xl bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white border border-slate-700 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                <div className={`p-4 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${themeStyles.card}`}>
                   <div className="flex items-center gap-3">
                     <div className={`w-11 h-11 rounded-2xl flex items-center justify-center font-black transition-colors ${
                       requireLoginPassword ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-400/40' : 'bg-rose-500/20 text-rose-400 border border-rose-500/30'
@@ -13526,16 +13586,16 @@ const [h, m] = chamberStartTime.split(':').map(Number);
                     </div>
                     <div>
                       <div className="flex items-center gap-2 flex-wrap">
-                        <h4 className="text-sm font-black text-white">লগইন করার সময় পাসওয়ার্ড যাচাই</h4>
+                        <h4 className="text-sm font-black text-slate-900">লগইন করার সময় পাসওয়ার্ড যাচাই</h4>
                         <span className={`${requireLoginPassword ? 'amh-gold-marked ' : ''}text-[10px] font-black px-2.5 py-0.5 rounded-full ${
                           requireLoginPassword
                             ? 'bg-emerald-400 text-slate-950 font-black shadow-xs'
-                            : 'bg-rose-500/30 text-rose-300 border border-rose-500/40 font-bold'
+                            : 'bg-rose-100 text-rose-800 border border-rose-300 font-bold'
                         }`}>
                           {requireLoginPassword ? 'চালু (ON) • পাসওয়ার্ড আবশ্যক' : 'বন্ধ (OFF) • পাসওয়ার্ড ছাড়া প্রবেশ'}
                         </span>
                       </div>
-                      <p className="text-[11px] text-slate-300 mt-0.5">
+                      <p className="text-[11px] text-slate-600 mt-0.5">
                         {requireLoginPassword
                           ? 'চালু করা আছে: প্রতিবার লগইন করার সময় স্টাফ বা অ্যাডমিন অ্যাকাউন্টের জন্য সঠিক পাসওয়ার্ড / পিন দেওয়া বাধ্যতামূলক।'
                           : 'বন্ধ করা আছে: কোনো পাসওয়ার্ড লাগবে না—স্টাফ বা অ্যাডমিন নির্বাচন করে সরাসরি এক ক্লিকে সিস্টেমে প্রবেশ করা যাবে।'}
@@ -13578,7 +13638,7 @@ const [h, m] = chamberStartTime.split(':').map(Number);
                     <div  key={member.id} variant="sub">
                     <div
                       className={`p-3 rounded-xl border flex items-center justify-between transition h-full ${
-                        isActive ? 'bg-emerald-50 border-emerald-500 ring-1 ring-emerald-500' : `${themeStyles.subCard} border-slate-200`
+                        isActive ? `${themeStyles.subCard} border-emerald-500 ring-1 ring-emerald-500` : `${themeStyles.subCard} border-slate-200`
                       }`}
                     >
                       <div className="flex items-center gap-2.5">
@@ -13628,7 +13688,7 @@ const [h, m] = chamberStartTime.split(':').map(Number);
 
             {/* নতুন নিবন্ধনের বয়স ও জোড়/বিজোড় সিরিয়াল রুলস সেটিংস কার্ড */}
             <div >
-            <div className={`${themeStyles.subCard} p-5 space-y-4 border-2 ${themeStyles.settingsBorder || 'border-emerald-400'}`}>
+            <div className={`${themeStyles.card} p-5 space-y-4 border-2 ${themeStyles.settingsBorder || 'border-emerald-400'}`}>
               <div className="flex items-center justify-between border-b border-slate-200 pb-2.5 flex-wrap gap-2">
                 <div className={`flex items-center gap-2 font-black text-xs ${themeStyles.settingsText || 'text-emerald-800'}`}>
                   <Settings className="w-4 h-4 text-emerald-600" />
@@ -13886,8 +13946,8 @@ const [h, m] = chamberStartTime.split(':').map(Number);
           <div className="max-w-2xl mx-auto space-y-5">
             {/* মোবাইল অ্যাপ (PWA) ইনস্টল */}
               {!pwaInstalled && (
-                <div  variant="sub" className="!bg-transparent !p-0 !shadow-none">
-                  <div className={`${themeStyles.subCard} p-4 space-y-2`}>
+                <div  variant="main" className="!bg-transparent !p-0 !shadow-none">
+                  <div className={`${themeStyles.card} p-4 space-y-2`}>
                     <div className="flex items-center gap-2">
                       <span className="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-sm">
                         <Download className="w-4 h-4" />
@@ -13913,8 +13973,8 @@ const [h, m] = chamberStartTime.split(':').map(Number);
                   </div>
                 </div>
               )}
-            <div  variant="sub">
-            <div className={`${themeStyles.subCard} p-5`}>
+            <div  variant="main">
+            <div className={`${themeStyles.card} p-5`}>
               <div className="flex items-center gap-1.5 sm:gap-3">
                 <label className="block text-[10px] sm:text-xs font-bold uppercase tracking-normal sm:tracking-wider text-slate-700 shrink-0 whitespace-nowrap">থিম নির্বাচন করুন:</label>
                 <div className="relative flex-1 min-w-0">
@@ -13943,8 +14003,8 @@ const [h, m] = chamberStartTime.split(':').map(Number);
             </div>
 
             {/* চেম্বার সেটিংস কার্ড */}
-            <div  variant="sub">
-            <div className={`${themeStyles.subCard} p-5 space-y-4 border ${themeStyles.settingsBorder || 'border-emerald-300'}`}>
+            <div  variant="main">
+            <div className={`${themeStyles.card} p-5 space-y-4 border ${themeStyles.settingsBorder || 'border-emerald-300'}`}>
 
               {/* শিডিউল */}
               <div className="space-y-2">
@@ -14028,8 +14088,8 @@ const [h, m] = chamberStartTime.split(':').map(Number);
             </div>
 
             {/* Clinic Info Settings */}
-            <div  variant="sub">
-            <div className={`${themeStyles.subCard} p-5 space-y-3 border border-slate-300`}>
+            <div  variant="main">
+            <div className={`${themeStyles.card} p-5 space-y-3 border border-slate-300`}>
               <div className="flex items-center justify-between border-b border-slate-200 pb-2.5">
                 <div className="flex items-center gap-2 font-black text-xs text-slate-900">
                   <Building2 className="w-4 h-4 text-emerald-700" />
@@ -14098,8 +14158,8 @@ const [h, m] = chamberStartTime.split(':').map(Number);
             </div>
 
             {/* WhatsApp / SMS মেসেজ ড্রাফট সেটিংস কার্ড */}
-            <div  variant="sub">
-            <div className={`${themeStyles.subCard} p-5 space-y-3 border-2 border-emerald-500/40`}>
+            <div  variant="main">
+            <div className={`${themeStyles.card} p-5 space-y-3 border-2 border-emerald-500/40`}>
               <div className="flex items-center justify-between border-b border-slate-200 pb-2.5">
                 <div className="flex items-center gap-2 text-emerald-800 font-black text-xs">
                   <MessageCircle className="w-4 h-4 text-emerald-600" />
