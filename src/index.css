@@ -686,6 +686,23 @@ div.liquid-glass-3d-panel::before {
 
 
 
+/* ওয়াটারমার্ক লোগোর অপাসিটি কন্ট্রোল (ডেস্কটপ ও মোবাইল আলাদা) */
+:root {
+  --wm-opacity-light: 0.20;  /* ডেস্কটপ — লাইট থিম */
+  --wm-opacity-dark: 0.50;   /* ডেস্কটপ — ডার্ক থিম */
+}
+
+/* শুধু মোবাইল ভিউয়ের জন্য (640px বা তার নিচের স্ক্রিন) */
+@media (max-width: 640px) {
+  :root {
+    --wm-opacity-light: 0.10;  /* মোবাইল — লাইট থিম (কমাতে/বাড়াতে এখানে বদলান) */
+    --wm-opacity-dark: 0.50;   /* মোবাইল — ডার্ক থিম */
+  }
+}
+
+
+
+
 
 
 
@@ -700,9 +717,14 @@ div.liquid-glass-3d-panel::before {
 
 .amh-t-aurora {
   /* ===== কার্ড ও ইনপুটের ট্রান্সপারেন্সি কন্ট্রোল (0.0 = সম্পূর্ণ স্বচ্ছ, 1.0 = সম্পূর্ণ গাঢ়/সলিড) ===== */
-  --aurora-card-alpha: 0.25;          /* মূল কার্ডগুলোর ট্রান্সপারেন্সি */
-  --aurora-subcard-alpha: 0.25;       /* সাব-কার্ডগুলোর ট্রান্সপারেন্সি */
-  --aurora-input-alpha: 0.25;         /* ইনপুট ও সিলেক্ট বক্সের ট্রান্সপারেন্সি */
+  --aurora-card-alpha: 0.20;          /* মূল কার্ডগুলোর ট্রান্সপারেন্সি */
+  --aurora-subcard-alpha: 0.50;       /* সাব-কার্ডগুলোর ট্রান্সপারেন্সি */
+  --aurora-input-alpha: 0.05;         /* ইনপুট ও সিলেক্ট বক্সের ট্রান্সপারেন্সি */
+
+  /* ===== মূল কার্ডের গ্রেডিয়েন্ট কালার ও দিক কন্ট্রোল (RGB মান) ===== */
+  --aurora-card-c1: 111, 195, 247;    /* মূল কার্ডের ১ম রঙ (উপর/বাম দিক) */
+  --aurora-card-c2: 194, 253, 255;    /* মূল কার্ডের ২য় রঙ (নিচ/ডান দিক) */
+  --aurora-card-angle: 90deg;        /* গ্রেডিয়েন্টের দিক (180deg = ওপর-নিচ, 135deg = কোণাকুণি, 90deg = বাম-ডান) */
 
   /* ===== উপরের হেডার বারের কালার (২ কালারের গ্রেডিয়েন্ট RGB মান), স্বচ্ছতা ও গ্লাস ব্লার ===== */
   --aurora-header-c1: 111, 195, 247;  /* বাম দিকের রঙ */
@@ -780,16 +802,27 @@ html body div.amh-t-aurora header div.rounded-2xl.backdrop-blur-xl > div {
   background-image: none !important;
 }
 
-/* ৩. সব মূল প্যানেল — উচ্চ স্পেসিফিসিটি (0.55 ওভাররাইড প্রতিরোধসহ) */
+/* ৩. সব মূল প্যানেল — ডেস্কটপ ও মোবাইল উভয় ভিউতে স্বচ্ছতা ও গ্রেডিয়েন্ট নিশ্চিতকরণ */
 html body div.amh-t-aurora div.amh-main-panel:not(header):not(header *):not(.amh-bottomnav):not(.amh-bottomnav *),
 html body div.amh-t-aurora [class*="bg-white/95"][class*="border-teal-200"]:not(header):not(header *):not(.amh-bottomnav):not(.amh-bottomnav *) {
-  background-color: rgba(255, 255, 255, var(--aurora-card-alpha)) !important;
-  background-image: none !important;
+  /* মোবাইলে নিচের সলিড সাদা ব্যাকগ্রাউন্ড পুরোপুরি মুছে ফেলার জন্য এটি অবশ্যই জরুরি */
+  background-color: transparent !important;
+  
+  /* আধুনিক স্পেস-সেপারেটেড rgb() সিনট্যাক্স (প্রোডাকশন বিল্ড ও মোবাইলের জন্য সবচেয়ে নিরাপদ) */
+  background-image: linear-gradient(
+    var(--aurora-card-angle, 180deg),
+    rgba(var(--aurora-card-c1, 111, 195, 247), var(--aurora-card-alpha, 0.20)) 0%,
+    rgba(var(--aurora-card-c2, 194, 253, 255), var(--aurora-card-alpha, 0.20)) 100%
+  ) !important;
+
   border: 1px solid rgba(153, 246, 228, 0.9) !important;
   color: #1e293b !important;
-  box-shadow: 0 12px 32px rgba(4, 41, 64, 0.09), 0 0 15px rgba(0, 92, 83, 0.06) !important;
+  box-shadow: 0 12px 32px rgba(4, 41, 64, 0.05), 0 0 15px rgba(0, 92, 83, 0.05) !important;
+  
+  /* মোবাইলে হার্ডওয়্যার অ্যাক্সিলারেশন ও সঠিক ব্লার রেন্ডারিংয়ের জন্য */
   backdrop-filter: blur(8px) !important;
   -webkit-backdrop-filter: blur(8px) !important;
+  transform: translateZ(0);
   box-sizing: border-box !important;
 }
 
@@ -1416,7 +1449,7 @@ html body div.amh-t-aurora [class*="from-[#EEFAF8]"][class*="to-[#EAF2FA]"]:not(
 
 
 /* ==========================================================================
-   ৪. NEON CRYSTAL DARK (.amh-t-neon-crystal-dark) — এমারেল্ড, সায়ান ও পার্পল গ্লো গ্লাস
+   ৪. NEON CRYSTAL DARK (.amh-t-neon-crystal-dark) — এমারেল্ড, সায়ান ও পার্পল গ্লো গ্লাস
    ========================================================================== */
 .amh-t-neon-crystal-dark .spotlight-card:has(> .crystal-glass-panel) {
   background: transparent !important;
@@ -1430,51 +1463,89 @@ html body div.amh-t-aurora [class*="from-[#EEFAF8]"][class*="to-[#EAF2FA]"]:not(
   display: none !important;
 }
 
-/* ===== ৪. Neon Crystal Dark: হেডার ও নেভিগেশন বারের কালার এবং স্বচ্ছতা কন্ট্রোল ===== */
+/* ১. হেডার, নেভ বার, মূল কার্ড ও সাব-কার্ডের স্বচ্ছতা কন্ট্রোল ভেরিয়েবল */
 .amh-t-neon-crystal-dark {
-  /* উপরের হেডার বারের কালার (RGB মান) ও স্বচ্ছতা */
-  --nc-header-c1: 10, 34, 44;         /* বাম দিকের রঙ (গাঢ় টিল-ব্লু) */
-  --nc-header-c2: 12, 24, 42;         /* মাঝখানের রঙ (ডিপ নেভি) */
-  --nc-header-c3: 28, 16, 54;         /* ডান দিকের রঙ (গাঢ় বেগুনি) */
-  --nc-header-alpha: 0.90;            /* হেডারের স্বচ্ছতা (0.0 = পুরো স্বচ্ছ, 1.0 = পুরো গাঢ়) */
+  /* ===== কার্ড ও ইনপুটের ট্রান্সপারেন্সি কন্ট্রোল (0.0 = সম্পূর্ণ স্বচ্ছ, 1.0 = সম্পূর্ণ গাঢ়/সলিড) ===== */
+  --nc-card-alpha: 0.05;              /* মূল কার্ডগুলোর ট্রান্সপারেন্সি (Aurora-এর মতো স্বচ্ছতা) */
+  --nc-subcard-alpha: 0.40;           /* সাব-কার্ডগুলোর ট্রান্সপারেন্সি */
+  --nc-input-alpha: 0.15;             /* ইনপুট ও সিলেক্ট বক্সের ট্রান্সপারেন্সি */
 
-  /* ডান/নিচের নেভিগেশন বারের কালার (RGB মান) ও স্বচ্ছতা */
-  --nc-nav-c1: 10, 34, 44;            /* উপরের রঙ (গাঢ় টিল-ব্লু) */
+  /* ===== উপরের হেডার বারের কালার (RGB মান), স্বচ্ছতা ও গ্লাস ব্লার ===== */
+  --nc-header-c1: 10, 34, 44;         /* বাম দিকের রঙ (গাঢ় টিল-ব্লু) */
+  --nc-header-c2: 12, 24, 42;         /* মাঝখানের রঙ (ডিপ নেভি) */
+  --nc-header-c3: 28, 16, 54;         /* ডান দিকের রঙ (গাঢ় বেগুনি) */
+  --nc-header-alpha: 0.85;            /* হেডারের স্বচ্ছতা (0.0 = পুরো স্বচ্ছ, 1.0 = পুরো গাঢ়) */
+  --nc-header-blur: 18px;             /* হেডারের গ্লাস ব্লার */
+
+  /* ===== হেডারের ভেতরের বাম (brandBox) ও ডান পাশের পিল বক্সের ট্রান্সপারেন্সি ও ব্লার ===== */
+  --nc-header-box-alpha: 0.35;        /* পিল বক্সগুলোর স্বচ্ছতা (0.0 = পুরো স্বচ্ছ, 1.0 = পুরো গাঢ়) */
+  --nc-header-box-blur: 4px;          /* পিল বক্সগুলোর গ্লাস ব্লার */
+
+  /* ===== ডান/নিচের নেভিগেশন বারের কালার (RGB মান), স্বচ্ছতা ও ব্লার ===== */
+  --nc-nav-c1: 10, 34, 44;            /* উপরের রঙ (গাঢ় টিল-ব্লু) */
   --nc-nav-c2: 12, 24, 42;            /* মাঝখানের রঙ (ডিপ নেভি) */
-  --nc-nav-c3: 28, 16, 54;            /* নিচের রঙ (গাঢ় বেগুনি) */
-  --nc-nav-alpha: 0.85;               /* নেভিগেশন বারের স্বচ্ছতা */
+  --nc-nav-c3: 28, 16, 54;            /* নিচের রঙ (গাঢ় বেগুনি) */
+  --nc-nav-alpha: 0.05;               /* নেভিগেশন বারের স্বচ্ছতা */
+  --nc-nav-blur: 2px;                /* নেভ বারের গ্লাস ব্লার */
 }
 
-/* শুধু উপরের হেডার বার */
+/* ২. শুধু উপরের মূল হেডার বার */
 .amh-t-neon-crystal-dark header:is([class*="from-[#005C53]"], [class*="via-[#042940]"]),
-.amh-t-neon-crystal-dark header :is([class*="from-[#005C53]"], [class*="via-[#042940]"]):not(.amh-bottomnav):not(.amh-bottomnav *) {
+.amh-t-neon-crystal-dark header :is([class*="from-[#005C53]"], [class*="via-[#042940]"]):not(.amh-bottomnav):not(.amh-bottomnav *),
+.amh-t-neon-crystal-dark [class*="from-[#005C53]"]:not([class*="from-[#005C53]/"]):not([class*="tvHeaderBanner"]) {
+  background-color: transparent !important;
   background-image: linear-gradient(
-    90deg,                                                            /* বাম থেকে ডানে গ্রেডিয়েন্ট */
+    90deg,                                                            /* বাম থেকে ডানে গ্রেডিয়েন্ট */
     rgba(var(--nc-header-c1), var(--nc-header-alpha)) 0%,             /* বাম পাশের রঙ */
     rgba(var(--nc-header-c2), var(--nc-header-alpha)) 55%,            /* মাঝের রঙ */
     rgba(var(--nc-header-c3), var(--nc-header-alpha)) 100%            /* ডান পাশের রঙ */
   ) !important;
-  backdrop-filter: blur(18px) saturate(170%) !important;              /* ক্রিস্টাল গ্লাস ব্লার ও কালার বুস্ট */
-  -webkit-backdrop-filter: blur(18px) saturate(170%) !important;
-  border-color: rgba(52, 211, 153, 0.45) !important;                  /* নিয়ন এমারেল্ড বর্ডার */
+  backdrop-filter: blur(var(--nc-header-blur)) saturate(170%) !important;
+  -webkit-backdrop-filter: blur(var(--nc-header-blur)) saturate(170%) !important;
+  border-color: rgba(52, 211, 153, 0.45) !important;                  /* নিয়ন এমারেল্ড বর্ডার */
 }
 
-/* শুধু ডান/নিচের নেভিগেশন বার */
+/* ৩. হেডারের ভেতরের বাম (brandBox button) ও ডান পাশের কন্ট্রোল পিল বক্স (div) */
+html body div.amh-t-neon-crystal-dark header :is(
+  button[class*="min-h-[44px]"][class*="bg-white/10"],
+  button[class*="bg-[#042940]/"],
+  div[class*="bg-[#042940]/"],
+  div[class*="max-sm:!bg-slate-950/30"],
+  div.rounded-2xl.backdrop-blur-xl,
+  div[class*="border-white/25"][class*="rounded-2xl"]
+) {
+  background-color: rgba(10, 34, 44, var(--nc-header-box-alpha)) !important;
+  background-image: none !important;
+  backdrop-filter: blur(var(--nc-header-box-blur)) !important;
+  -webkit-backdrop-filter: blur(var(--nc-header-box-blur)) !important;
+  border: 1px solid rgba(52, 211, 153, 0.35) !important;
+  box-shadow: none !important;
+  --tw-ring-shadow: 0 0 #0000 !important;
+}
+
+/* ডান পাশের বক্সের ভেতরের ছোট আইটেমগুলো আলাদা রঙ যেন না নেয় */
+html body div.amh-t-neon-crystal-dark header div.rounded-2xl.backdrop-blur-xl > div {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* ৪. শুধু ডান/নিচের নেভিগেশন বার */
+.amh-t-neon-crystal-dark nav.amh-bottomnav,
 .amh-t-neon-crystal-dark .amh-bottomnav:is([class*="from-[#005C53]"], [class*="via-[#042940]"]),
 .amh-t-neon-crystal-dark .amh-bottomnav :is([class*="from-[#005C53]"], [class*="via-[#042940]"]) {
+  background-color: transparent !important;
   background-image: linear-gradient(
-    180deg,                                                           /* উপর থেকে নিচে গ্রেডিয়েন্ট */
+    180deg,                                                           /* উপর থেকে নিচে গ্রেডিয়েন্ট */
     rgba(var(--nc-nav-c1), var(--nc-nav-alpha)) 0%,                   /* উপরের রঙ */
     rgba(var(--nc-nav-c2), var(--nc-nav-alpha)) 55%,                  /* মাঝের রঙ */
     rgba(var(--nc-nav-c3), var(--nc-nav-alpha)) 100%                  /* নিচের রঙ */
   ) !important;
-  backdrop-filter: blur(18px) saturate(170%) !important;              /* ক্রিস্টাল গ্লাস ব্লার ও কালার বুস্ট */
-  -webkit-backdrop-filter: blur(18px) saturate(170%) !important;
-  border-color: rgba(52, 211, 153, 0.40) !important;                  /* নিয়ন এমারেল্ড বর্ডার */
+  backdrop-filter: blur(var(--nc-nav-blur)) saturate(170%) !important;
+  -webkit-backdrop-filter: blur(var(--nc-nav-blur)) saturate(170%) !important;
+  border-color: rgba(52, 211, 153, 0.40) !important;                  /* নিয়ন এমারেল্ড বর্ডার */
 }
 
-
-
+/* ৫. মূল কার্ডসমূহ — নিয়ন গ্লো অক্ষুণ্ণ রেখে স্বচ্ছতা কন্ট্রোল */
 .amh-t-neon-crystal-dark :is(
   .crystal-glass-panel,
   [class*="from-[#FAF5FF]"],
@@ -1482,16 +1553,17 @@ html body div.amh-t-aurora [class*="from-[#EEFAF8]"][class*="to-[#EAF2FA]"]:not(
   .animate-panel-slide-left [class*="rounded-3xl"],
   .animate-panel-slide-left [class*="rounded-2xl"],
   main [class*="rounded-3xl"],
-  main [class*="rounded-2xl"]
-):not([class*="amh-gold-marked"]) {
+  main [class*="rounded-2xl"],
+  div.amh-main-panel
+):not([class*="amh-gold-marked"]):not(header):not(header *):not(.amh-bottomnav):not(.amh-bottomnav *) {
   /* ===== সহজে কন্ট্রোল করার CSS ভেরিয়েবল ===== */
   --cg-radius: 12px;                 /* কর্নার রেডিয়াস */
 
-  /* ব্যাকগ্রাউন্ড কালার ও অপাসিটি */
+  /* ব্যাকগ্রাউন্ড কালার ও অপাসিটি (উপরের --nc-card-alpha এর সাথে যুক্ত) */
   --cg-bg-start: 10, 34, 44;         /* বাম-উপরের RGB রঙ */
   --cg-bg-mid: 12, 24, 42;           /* মাঝের মূল RGB রঙ */
   --cg-bg-end: 28, 16, 54;           /* ডান-নিচের RGB রঙ */
-  --cg-bg-alpha: 0.98;               /* ব্যাকগ্রাউন্ড অপাসিটি (0.0 - 1.0) */
+  --cg-bg-alpha: var(--nc-card-alpha); /* ব্যাকগ্রাউন্ড অপাসিটি (0.0 - 1.0) */
 
   /* নিয়ন কালার ও ভেতরের আভা */
   --cg-glow-cyan: 52, 211, 153;      /* এমারেল্ড/মিন্ট গ্লো RGB */
@@ -1500,22 +1572,22 @@ html body div.amh-t-aurora [class*="from-[#EEFAF8]"][class*="to-[#EAF2FA]"]:not(
   --cg-glow-alpha: 0.02;             /* ভেতরের গ্রেডিয়েন্ট আভার তীব্রতা */
 
   /* কালার ও উজ্জ্বলতা কন্ট্রোল (সহজে বাড়ানো/কমানোর জন্য) */
-  --cg-glow-boost: 0.75;             /* সব নিয়ন গ্লো ও ওয়েভের উজ্জ্বলতা গুণক (0.5 - 2.0) */
+  --cg-glow-boost: 0.75;             /* সব নিয়ন গ্লো ও ওয়েভের উজ্জ্বলতা গুণক (0.5 - 2.0) */
   --cg-rim-glow-boost: 1.00;         /* রিম ও বর্ডার উজ্জ্বলতা গুণক (0.5 - 1.5) */
   --cg-shine-alpha: 0.10;            /* ওপরের গ্লাস শাইনের উজ্জ্বলতা (0.0 - 0.6) */
   --cg-text-shadow-alpha: 1.00;      /* লেখার পেছনের ডার্ক শ্যাডোর ঘনত্ব (0.0 - 1.0) */
 
   /* বর্ডার সাইজ (পুরুত্ব) ও গ্লো কন্ট্রোল */
-  --cg-border-width: 0.01px;          /* মূল বর্ডারের পুরুত্ব */
+  --cg-border-width: 0.01px;         /* মূল বর্ডারের পুরুত্ব */
   --cg-rim-ring-size: 2.5px;         /* রঙিন ইরিডিসেন্ট রিম রিংয়ের পুরুত্ব */
   --cg-rim-ring-opacity: 0.75;       /* রিম রিংয়ের দৃশ্যমানতা (0.0 - 1.0) */
   --cg-outer-glow-spread: 10px;      /* বাইরের নিয়ন গ্লোর ছড়ানো/বিস্তৃতি */
   --cg-outer-glow-alpha: 0.35;       /* বাইরের নিয়ন গ্লোর উজ্জ্বলতা */
-  --cg-inner-bevel-size: 10px;        /* ভেতরের রঙিন ৩ডি বেভেল গ্লোর গভীরতা */
+  --cg-inner-bevel-size: 10px;       /* ভেতরের রঙিন ৩ডি বেভেল গ্লোর গভীরতা */
   --cg-inner-bevel-alpha: 0.50;      /* ভেতরের রঙিন বেভেল গ্লোর তীব্রতা */
 
   /* ব্লার ও টেক্সট কন্ট্রোল */
-  --cg-blur: 26px;                   /* ব্যাকড্রপ ব্লার */
+  --cg-blur: 14px;                   /* ব্যাকড্রপ ব্লার */
   --cg-saturate: 190%;               /* কালার স্যাচুরেশন */
   --cg-text-color: #f8fafc;          /* স্পষ্ট লেখার রঙ */
 
@@ -1523,8 +1595,9 @@ html body div.amh-t-aurora [class*="from-[#EEFAF8]"][class*="to-[#EAF2FA]"]:not(
   isolation: isolate;
   overflow: auto !important;
   border-radius: var(--cg-radius) !important;
+  background-color: transparent !important;
 
-  background:
+  background-image:
     radial-gradient(
       65% 85% at 15% 88%,
       rgba(var(--cg-glow-cyan), calc(var(--cg-glow-alpha) * var(--cg-glow-boost))) 0%,
@@ -1544,7 +1617,7 @@ html body div.amh-t-aurora [class*="from-[#EEFAF8]"][class*="to-[#EAF2FA]"]:not(
       135deg,
       rgba(var(--cg-bg-start), var(--cg-bg-alpha)) 0%,
       rgba(var(--cg-bg-mid), var(--cg-bg-alpha)) 55%,
-      rgba(var(--cg-bg-end), calc(var(--cg-bg-alpha) - 0.02)) 100%
+      rgba(var(--cg-bg-end), var(--cg-bg-alpha)) 100%
     ) !important;
 
   backdrop-filter: blur(var(--cg-blur)) saturate(var(--cg-saturate)) !important;
@@ -1565,6 +1638,7 @@ html body div.amh-t-aurora [class*="from-[#EEFAF8]"][class*="to-[#EAF2FA]"]:not(
   color: var(--cg-text-color) !important;
 }
 
+/* ৬. মূল কার্ডের ইরিডিসেন্ট নিয়ন রিম রিং (::before) */
 .amh-t-neon-crystal-dark :is(
   .crystal-glass-panel,
   [class*="from-[#FAF5FF]"],
@@ -1572,8 +1646,9 @@ html body div.amh-t-aurora [class*="from-[#EEFAF8]"][class*="to-[#EAF2FA]"]:not(
   .animate-panel-slide-left [class*="rounded-3xl"],
   .animate-panel-slide-left [class*="rounded-2xl"],
   main [class*="rounded-3xl"],
-  main [class*="rounded-2xl"]
-):not([class*="amh-gold-marked"])::before {
+  main [class*="rounded-2xl"],
+  div.amh-main-panel
+):not([class*="amh-gold-marked"]):not(header):not(header *):not(.amh-bottomnav):not(.amh-bottomnav *)::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -1598,6 +1673,7 @@ html body div.amh-t-aurora [class*="from-[#EEFAF8]"][class*="to-[#EAF2FA]"]:not(
   opacity: calc(var(--cg-rim-ring-opacity) * var(--cg-rim-glow-boost));
 }
 
+/* ৭. মূল কার্ডের গ্লাস শাইন ও ভেতরের আভা (::after) */
 .amh-t-neon-crystal-dark :is(
   .crystal-glass-panel,
   [class*="from-[#FAF5FF]"],
@@ -1605,8 +1681,9 @@ html body div.amh-t-aurora [class*="from-[#EEFAF8]"][class*="to-[#EAF2FA]"]:not(
   .animate-panel-slide-left [class*="rounded-3xl"],
   .animate-panel-slide-left [class*="rounded-2xl"],
   main [class*="rounded-3xl"],
-  main [class*="rounded-2xl"]
-):not([class*="amh-gold-marked"])::after {
+  main [class*="rounded-2xl"],
+  div.amh-main-panel
+):not([class*="amh-gold-marked"]):not(header):not(header *):not(.amh-bottomnav):not(.amh-bottomnav *)::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -1626,6 +1703,7 @@ html body div.amh-t-aurora [class*="from-[#EEFAF8]"][class*="to-[#EAF2FA]"]:not(
     );
 }
 
+/* ৮. মূল কার্ডের ভেতরের কনটেন্ট ও টেক্সট কালার */
 .amh-t-neon-crystal-dark :is(
   .crystal-glass-panel,
   [class*="from-[#FAF5FF]"],
@@ -1633,8 +1711,9 @@ html body div.amh-t-aurora [class*="from-[#EEFAF8]"][class*="to-[#EAF2FA]"]:not(
   .animate-panel-slide-left [class*="rounded-3xl"],
   .animate-panel-slide-left [class*="rounded-2xl"],
   main [class*="rounded-3xl"],
-  main [class*="rounded-2xl"]
-):not([class*="amh-gold-marked"]) > * {
+  main [class*="rounded-2xl"],
+  div.amh-main-panel
+):not([class*="amh-gold-marked"]):not(header):not(header *):not(.amh-bottomnav):not(.amh-bottomnav *) > * {
   position: relative;
   z-index: 3;
 }
@@ -1646,25 +1725,60 @@ html body div.amh-t-aurora [class*="from-[#EEFAF8]"][class*="to-[#EAF2FA]"]:not(
   .animate-panel-slide-left [class*="rounded-3xl"],
   .animate-panel-slide-left [class*="rounded-2xl"],
   main [class*="rounded-3xl"],
-  main [class*="rounded-2xl"]
-):not([class*="amh-gold-marked"]) :is(p, span, label, h1, h2, h3, h4, div:not([class*="icon"]):not([class*="badge"])) {
+  main [class*="rounded-2xl"],
+  div.amh-main-panel
+):not([class*="amh-gold-marked"]):not(header):not(header *):not(.amh-bottomnav):not(.amh-bottomnav *) :is(p, span, label, h1, h2, h3, h4, div:not([class*="icon"]):not([class*="badge"])) {
   color: var(--cg-text-color);
   text-shadow: 0 1px 2px rgba(0, 0, 0, var(--cg-text-shadow-alpha));
 }
 
+/* ৯. সাব-কার্ডসমূহ — নিজস্ব ট্রান্সপারেন্সি কন্ট্রোলসহ */
 .amh-t-neon-crystal-dark :is(
   .animate-panel-slide-left div.rounded-xl.border,
-  main div.rounded-xl.border
-):not([class*="amh-gold-marked"]) {
-  background: rgba(12, 30, 42, calc(var(--cg-bg-alpha) + 0.16)) !important;
+  main div.rounded-xl.border,
+  div.amh-sub-panel
+):not([class*="amh-gold-marked"]):not(header):not(header *):not(.amh-bottomnav):not(.amh-bottomnav *) {
+  background-color: rgba(12, 30, 42, var(--nc-subcard-alpha)) !important;
+  background-image: none !important;
   border-color: rgba(52, 211, 153, calc(0.36 * var(--cg-rim-glow-boost))) !important;
   border-radius: var(--cg-radius) !important;
   color: var(--cg-text-color) !important;
-  backdrop-filter: blur(14px) !important;
-  -webkit-backdrop-filter: blur(14px) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
 }
 
+/* ১০. ইনপুট, টেক্সটএরিয়া ও সিলেক্ট বক্স (নিজস্ব স্বচ্ছতা কন্ট্রোল) */
+.amh-t-neon-crystal-dark :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, select) {
+  background-color: rgba(10, 24, 38, var(--nc-input-alpha)) !important;
+  border-color: rgba(52, 211, 153, 0.45) !important;
+  color: #f8fafc !important;
+}
+/* ১১. শুধু এই থিমের (Neon Crystal Dark) ওয়াটারমার্ক লোগোর উজ্জ্বলতা ও স্বচ্ছতা কন্ট্রোল */
+.amh-t-neon-crystal-dark {
+  --nc-wm-opacity: 0.3;      /* লোগোর স্বচ্ছতা (0.05 = হালকা, 0.25 = গাঢ়) */
+  --nc-wm-brightness: 2.0;    /* লোগোর উজ্জ্বলতা (1.0 = সাধারণ, 2.0 = বেশি উজ্জ্বল) */
+  --nc-wm-contrast: 1.0;      /* লোগোর কনট্রাস্ট */
+  --nc-wm-saturate: 1.0;      /* লোগোর রঙের উজ্জ্বলতা (রঙিন রাখার জন্য) */
+}
 
+.amh-t-neon-crystal-dark img[src*="amh-logo-watermark"] {
+  opacity: var(--nc-wm-opacity) !important;
+  filter: brightness(var(--nc-wm-brightness)) contrast(var(--nc-wm-contrast)) saturate(var(--nc-wm-saturate)) !important;
+}
+/* ১২. Neon Crystal Dark থিমে লাল চিহ্নিত বাটন/বক্স (দ্রুত বয়স নির্বাচন) এবং ডান পাশের নেভিগেশন বারের টেক্সট সাদা করা */
+
+/* দ্রুত বয়স নির্বাচনের বাটনগুলোর (মাঝের লাল চিহ্নিত বক্স) টেক্সট সাদা */
+.amh-t-neon-crystal-dark main button:not([class*="amh-gold-marked"]),
+.amh-t-neon-crystal-dark main button:not([class*="amh-gold-marked"]) * {
+  color: #ffffff !important;
+}
+
+/* ডান/নিচের নেভিগেশন বারের (ডান পাশের লাল চিহ্নিত বক্স) সব আইকন ও টেক্সট সাদা */
+.amh-t-neon-crystal-dark nav.amh-bottomnav,
+.amh-t-neon-crystal-dark nav.amh-bottomnav :is(button, a, span, p, div, label) {
+  color: #ffffff !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+}
 
 
 

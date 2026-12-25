@@ -37,8 +37,8 @@ BACKUP_*
 .netlify
 
 .netlify/
-# সব .tsx ফাইল ইগনোর করো
-*.tsx
+# শুধু মূল ফোল্ডারের (root) অতিরিক্ত .tsx ফাইল ইগনোর করো
+/*.tsx
 
-# শুধু মূল ফাইলটি বাদে (এটি গিটে ট্র্যাক হবে)
+# কিন্তু মূল V8.0 ফাইলটি ট্র্যাক করো
 !/Ansari Medical Hall - Patient Manager_V8.0.tsx
