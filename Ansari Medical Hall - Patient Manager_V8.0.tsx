@@ -10191,18 +10191,23 @@ const [h, m] = chamberStartTime.split(':').map(Number);
         <div
           aria-hidden="true"
           data-select-ask-ignore="true"
-          className="pointer-events-none fixed inset-0 z-0 overflow-hidden select-none"
+          className="pointer-events-none fixed inset-0 z-[5] overflow-hidden select-none"
         >
-          <img
-            src="/images/amh-logo-watermark.webp"
-            alt=""
-            draggable={false}
-            className="absolute left-1/2 top-1/2 h-[115vmin] w-[115vmin] max-w-full -translate-x-1/2 -translate-y-1/2 object-contain amh-wm"
-            style={{
-              opacity: isDarkBottomNav ? 0.05 : 0.08,
-              filter: isDarkBottomNav ? 'invert(1) grayscale(1) brightness(1.8)' : 'none'
-            }}
-          />
+		  <img
+			src="/images/amh-logo-watermark.webp"
+			alt=""
+			draggable={false}
+			className="pointer-events-none fixed left-1/2 z-[5] -translate-x-1/2 -translate-y-1/2 object-contain select-none"
+			style={{
+			top: '50%',
+			width: '100vw',
+			height: '100vw',
+			maxWidth: '500px',
+			maxHeight: '500px',
+			opacity: isDarkBottomNav ? 'var(--wm-opacity-dark)' : 'var(--wm-opacity-light)',
+			filter: 'none',
+			}}
+			/>
         </div>
       )}
 
