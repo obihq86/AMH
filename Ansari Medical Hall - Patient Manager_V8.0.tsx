@@ -1547,9 +1547,12 @@ function normalizeAge(years, months, days) {
   y += extraYears;
 
   return {
-    years: toBengaliDigits(y),
-    months: toBengaliDigits(m),
-    days: toBengaliDigits(d)
+    years: y,
+    months: m,
+    days: d,
+    yearsDisplay: toBengaliDigits(y),
+    monthsDisplay: toBengaliDigits(m),
+    daysDisplay: toBengaliDigits(d)
   };
 }
 
@@ -7316,10 +7319,7 @@ const [h, m] = chamberStartTime.split(':').map(Number);
     }
 
     setIsSubmitting(true);
-    const { years, months, days } = normalizeAge(ageYears, ageMonths, ageDays);
-    const engY = years;
-    const engM = months;
-    const engD = days;
+    const { years: engY, months: engM, days: engD } = normalizeAge(ageYears, ageMonths, ageDays);
     const totalAge = engY + engM / 12 + engD / 365;
     const ruleAgeLimit = Number(registrationRuleConfig?.ageLimitYears ?? 4);
     const isChildUnder4 = totalAge < ruleAgeLimit;
@@ -8129,6 +8129,9 @@ const [h, m] = chamberStartTime.split(':').map(Number);
     const totalAge = engY + engM / 12 + engD / 365;
     const ruleAgeLimit = Number(registrationRuleConfig?.ageLimitYears ?? 4);
     const isChildUnder4 = totalAge < ruleAgeLimit;
+
+    // UI Display
+    const { years: displayY, months: displayM, days: displayD } = normalizeAgeForDisplay(idFormAgeYears, idFormAgeMonths, idFormAgeDays);
     const nextNumber = String(allPatientIdRecords.length + 1).padStart(5, '0');
     const newCode = customPatientIdInput.trim() || `${patientIdPrefix || 'AMH'}-${nextNumber}`;
     const now = new Date();
