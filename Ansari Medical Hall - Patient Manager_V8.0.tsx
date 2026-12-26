@@ -2497,8 +2497,128 @@ export default function App({ cloudSyncEnabled = true } = {}) {
     designPresets: tvDesignPresets,
     editedAt: tvConfigEditedAtRef.current || 0,
   });
-  // (2026-11-02: "সবে কপি" বাটানটি ব্যবহারকারীর অনুরোধে সরানো হয়েছে — শুধু লিংক মোডই আছে)
+// ক্যালেন্ডার পপওভার কম্পোনেন্ট (TV বোর্ড নির্বাচন মেনুর ডার্ক গ্লাস ডিজাইনে)
+  const CustomCalendarPopover = ({ selectedDate, onSelect, onClose, patientsByDate, popoverStyle = {} }) => {
+    const [viewDate, setViewDate] = useState(() => {
+      const parts = String(selectedDate || '').split('-');
+      return new Date(Number(parts[0]) || 2026, (Number(parts[1]) || 12) - 1, 1);
+    });
+    const year = viewDate.getFullYear();
+    const month = viewDate.getMonth();
 
+    const formatDateKey = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const selectedKey = String(selectedDate || '');
+    const todayKey = formatDateKey(new Date());
+
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const firstDayRaw = new Date(year, month, 1).getDay(); // 0=রবি
+    // বাংলা ক্যালেন্ডার সপ্তাহ শুরু শনিবার
+    const firstDay = (firstDayRaw + 1) % 7; // 0=শনি, 1=রবি ...
+
+    type Cell = { date: Date | null; inMonth: boolean };
+    const cells: Cell[] = [];
+    const prevMonthDays = new Date(year, month, 0).getDate();
+    for (let i = firstDay - 1; i >= 0; i--) {
+      cells.push({ date: new Date(year, month - 1, prevMonthDays - i), inMonth: false });
+    }
+    for (let i = 1; i <= daysInMonth; i++) {
+      cells.push({ date: new Date(year, month, i), inMonth: true });
+    }
+    let nextDay = 1;
+    while (cells.length < 42) {
+      cells.push({ date: new Date(year, month + 1, nextDay++), inMonth: false });
+    }
+
+    const monthNamesBn = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'];
+    const weekLabels = ['শনি', 'রবি', 'সোম', 'মঙ্গল', 'বুধ', 'বৃহঃ', 'শুক্র'];
+
+    return (
+      <>
+        {/* পপআপের বাইরে ক্লিক করলে বন্ধ হওয়ার জন্য ইনভিজিবল ব্যাকড্রপ */}
+        <div className="fixed inset-0 z-[9998]" onClick={onClose} aria-hidden="true" />
+        <div
+          className="fixed z-[9999] w-64 rounded-2xl border border-white/25 bg-slate-900/95 backdrop-blur-xl shadow-2xl p-2 text-white animate-fadeIn"
+          style={{
+            position: 'fixed',
+            backgroundColor: 'rgba(15, 23, 42, 0.96)',
+            borderColor: 'rgba(255, 255, 255, 0.25)',
+            color: '#ffffff',
+            ...popoverStyle,
+          }}
+        >
+          {/* হেডার: মাস ও বছর */}
+          <div className="flex items-center justify-between mb-1.5 pb-1 border-b border-white/10">
+            <button
+              type="button"
+              onClick={() => setViewDate(new Date(year, month - 1, 1))}
+              aria-label="আগের মাস"
+              className="w-6 h-6 flex items-center justify-center rounded-lg text-slate-300 hover:bg-white/10 hover:text-white transition cursor-pointer"
+            >
+              <ChevronLeft className="w-3.5 h-3.5" />
+            </button>
+            <span className="font-black text-[12px] tracking-wide text-indigo-300">
+              {monthNamesBn[month]} {toBengaliDigits(year)}
+            </span>
+            <button
+              type="button"
+              onClick={() => setViewDate(new Date(year, month + 1, 1))}
+              aria-label="পরের মাস"
+              className="w-6 h-6 flex items-center justify-center rounded-lg text-slate-300 hover:bg-white/10 hover:text-white transition cursor-pointer"
+            >
+              <ChevronRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+
+          {/* সপ্তাহের দিনগুলো */}
+          <div className="grid grid-cols-7 mb-1">
+            {weekLabels.map((d) => (
+              <div key={d} className="text-center text-[12px] font-bold text-slate-400 py-0.5">{d}</div>
+            ))}
+          </div>
+
+          {/* তারিখের গ্রিড — বর্ডারসহ গ্রিড, উপরে লাল রঙের রোগীর সংখ্যা ও নিচে সাদা তারিখ (সাইজ ১২px) */}
+          <div className="grid grid-cols-7 border-t border-l border-white/15 rounded-lg overflow-hidden">
+            {cells.map((cell, i) => {
+              if (!cell.date) return <div key={i} className="h-9 border-r border-b border-white/15" />;
+              const key = formatDateKey(cell.date);
+              const count = patientsByDate?.[key]?.length || 0;
+              const isSelected = key === selectedKey;
+              const isToday = key === todayKey;
+              return (
+                <button
+                  key={i}
+                  type="button"
+                  onClick={() => { onSelect(key); onClose(); }}
+                  className={`relative flex flex-col items-center justify-center h-9 border-r border-b border-white/15 transition cursor-pointer ${
+                    isSelected
+                      ? 'bg-indigo-500/35 ring-1 ring-inset ring-indigo-300/70'
+                      : isToday
+                      ? 'bg-cyan-500/20 ring-1 ring-inset ring-cyan-400/50'
+                      : cell.inMonth
+                      ? 'hover:bg-white/10'
+                      : 'opacity-40 hover:bg-white/5'
+                  }`}
+                  title={count > 0 ? `${toBengaliDigits(count)} জন রোগী` : undefined}
+                >
+                  {/* উপরে: মোট রোগীর সংখ্যা (কোনো বৃত্ত ছাড়া, লাল রঙে, ১২px) */}
+                  {count > 0 && (
+                    <span className="text-[12px] font-black leading-none text-red-400">
+                      {toBengaliDigits(count)}
+                    </span>
+                  )}
+
+                  {/* নিচে: তারিখ (সাদা রঙে, ১২px) */}
+                  <span className={`text-[12px] leading-none ${isSelected ? 'font-black text-white' : cell.inMonth ? 'font-bold text-white' : 'font-semibold text-slate-300'}`}>
+                    {toBengaliDigits(cell.date.getDate())}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+         </div>
+      </>
+    );
+  };
 
   const [tvDefaultVariant, setTvDefaultVariant] = useState(() => {
     try { const v = Number(localStorage.getItem('amh_tv_default_variant')); if ([1, 2, 3, 4].includes(v)) return v; } catch {}
@@ -4036,6 +4156,41 @@ export default function App({ cloudSyncEnabled = true } = {}) {
 
   const [queueSelectedDate, setQueueSelectedDate] = useState(TODAY_KEY);
   const [reportSelectedDate, setReportSelectedDate] = useState(TODAY_KEY);
+  const [isCalendarOpen, setIsCalendarOpen] = useState(false);
+  const reportDateTriggerRef = useRef(null);
+  const [calendarPopoverStyle, setCalendarPopoverStyle] = useState({});
+  useEffect(() => {
+    if (!isCalendarOpen || !reportDateTriggerRef.current) return;
+
+    const updatePosition = () => {
+      if (!reportDateTriggerRef.current) return;
+      const rect = reportDateTriggerRef.current.getBoundingClientRect();
+      const popupHeight = 315; // ছোট ক্যালেন্ডারের নতুন উচ্চতা
+      const popupWidth = 256;  // w-64 = 256px
+      const gap = 2;           // বাটন ও পপআপের মাঝের ফাঁকা জায়গা
+
+      const spaceBelow = window.innerHeight - rect.bottom;
+      const spaceAbove = rect.top;
+
+      // নিচে জায়গা না থাকলে কিন্তু ওপরে পর্যাপ্ত জায়গা থাকলে -> ওপরে খুলবে
+      const openAbove = spaceBelow < popupHeight + gap && spaceAbove > spaceBelow;
+
+      setCalendarPopoverStyle({
+        top: openAbove
+          ? Math.max(8, rect.top - popupHeight - gap)
+          : Math.min(window.innerHeight - popupHeight - 8, rect.bottom + gap),
+        left: Math.max(8, Math.min(rect.left, window.innerWidth - popupWidth - 8)),
+      });
+    };
+
+    updatePosition();
+    window.addEventListener('scroll', updatePosition, true);
+    window.addEventListener('resize', updatePosition);
+    return () => {
+      window.removeEventListener('scroll', updatePosition, true);
+      window.removeEventListener('resize', updatePosition);
+    };
+  }, [isCalendarOpen]);
   const [filterStatus, setFilterStatus] = useState('ALL');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedQueuePatientId, setSelectedQueuePatientId] = useState(null);
@@ -10092,7 +10247,7 @@ const [h, m] = chamberStartTime.split(':').map(Number);
   }
 
   // বটম নেভিগেশন: ৩% ব্যাকগ্রাউন্ডে লাইট থিমে গাঢ় লেবেল, ডার্ক থিমে আগের হালকা লেবেল
-  const isDarkBottomNav = activeTheme === 'immersive-ui' || activeTheme === 'dark-gold-luxe' || activeTheme === 'obsidian-neumorphic' || activeTheme === 'neon-glass';
+  const isDarkBottomNav = activeTheme === 'dark-gold-luxe' || activeTheme === 'minimal-dark' || activeTheme === 'neon-crystal-dark' || activeTheme === 'obsidian-neumorphic';
   const bottomNavLabelActiveClass = isDarkBottomNav ? 'text-white' : 'text-slate-900';
   const bottomNavLabelInactiveClass = isDarkBottomNav ? 'text-white/75' : 'text-slate-700';
   const bottomNavCountClass = isDarkBottomNav
@@ -13422,12 +13577,27 @@ const [h, m] = chamberStartTime.split(':').map(Number);
               </div>
 
               <div className="flex items-center gap-2">
-                <input
-                  type="date"
-                  value={reportSelectedDate}
-                  onChange={(e) => setReportSelectedDate(e.target.value)}
-                  className={`px-3 py-1.5 text-xs font-bold focus:outline-none ${themeStyles.input}`}
-                />
+                <div className="relative">
+                  <button
+                    type="button"
+                    ref={reportDateTriggerRef}
+                    onClick={() => setIsCalendarOpen(!isCalendarOpen)}
+                    className={`px-3 py-1.5 text-xs font-bold focus:outline-none ${themeStyles.input} flex items-center gap-2 cursor-pointer`}
+                  >
+                    <Calendar className="w-3.5 h-3.5" />
+                    {formatDateToDDMMYYYY(reportSelectedDate)}
+                  </button>
+                  {isCalendarOpen && typeof document !== 'undefined' && createPortal(
+					<CustomCalendarPopover
+						selectedDate={reportSelectedDate}
+						onSelect={setReportSelectedDate}
+						onClose={() => setIsCalendarOpen(false)}
+						patientsByDate={patientsByDate}
+						popoverStyle={calendarPopoverStyle}
+						/>,
+						getPortalRoot()
+						)}
+                </div>
                 <button
                   type="button"
                   onClick={() => setReportSelectedDate((d) => shiftDateKey(d, -1))}
