@@ -688,15 +688,15 @@ div.liquid-glass-3d-panel::before {
 
 /* ওয়াটারমার্ক লোগোর অপাসিটি কন্ট্রোল (ডেস্কটপ ও মোবাইল আলাদা) */
 :root {
-  --wm-opacity-light: 0.20;  /* ডেস্কটপ — লাইট থিম */
-  --wm-opacity-dark: 0.50;   /* ডেস্কটপ — ডার্ক থিম */
+  --wm-opacity-light: 0.10;  /* ডেস্কটপ — লাইট থিম */
+  --wm-opacity-dark: 0.20;   /* ডেস্কটপ — ডার্ক থিম */
 }
 
 /* শুধু মোবাইল ভিউয়ের জন্য (640px বা তার নিচের স্ক্রিন) */
 @media (max-width: 640px) {
   :root {
     --wm-opacity-light: 0.10;  /* মোবাইল — লাইট থিম (কমাতে/বাড়াতে এখানে বদলান) */
-    --wm-opacity-dark: 0.50;   /* মোবাইল — ডার্ক থিম */
+    --wm-opacity-dark: 0.20;   /* মোবাইল — ডার্ক থিম */
   }
 }
 
@@ -733,7 +733,7 @@ div.liquid-glass-3d-panel::before {
   --aurora-header-blur: 12px;         /* হেডারের গ্লাস ব্লার */
 
   /* ===== হেডারের ভেতরের বাম (brandBox) ও ডান পাশের পিল বক্সের ট্রান্সপারেন্সি ও ব্লার ===== */
-  --aurora-header-box-alpha: 0.55;    /* পিল বক্সগুলোর স্বচ্ছতা (0.0 = পুরো স্বচ্ছ, 1.0 = পুরো গাঢ়) */
+  --aurora-header-box-alpha: 0.15;    /* পিল বক্সগুলোর স্বচ্ছতা (0.0 = পুরো স্বচ্ছ, 1.0 = পুরো গাঢ়) */
   --aurora-header-box-blur: 1px;      /* পিল বক্সগুলোর গ্লাস ব্লার */
 
   /* ===== ডান/নিচের নেভিগেশন বারের কালার, স্বচ্ছতা ও ব্লার ===== */
@@ -1752,18 +1752,6 @@ html body div.amh-t-neon-crystal-dark header div.rounded-2xl.backdrop-blur-xl > 
   background-color: rgba(10, 24, 38, var(--nc-input-alpha)) !important;
   border-color: rgba(52, 211, 153, 0.45) !important;
   color: #f8fafc !important;
-}
-/* ১১. শুধু এই থিমের (Neon Crystal Dark) ওয়াটারমার্ক লোগোর উজ্জ্বলতা ও স্বচ্ছতা কন্ট্রোল */
-.amh-t-neon-crystal-dark {
-  --nc-wm-opacity: 0.3;      /* লোগোর স্বচ্ছতা (0.05 = হালকা, 0.25 = গাঢ়) */
-  --nc-wm-brightness: 2.0;    /* লোগোর উজ্জ্বলতা (1.0 = সাধারণ, 2.0 = বেশি উজ্জ্বল) */
-  --nc-wm-contrast: 1.0;      /* লোগোর কনট্রাস্ট */
-  --nc-wm-saturate: 1.0;      /* লোগোর রঙের উজ্জ্বলতা (রঙিন রাখার জন্য) */
-}
-
-.amh-t-neon-crystal-dark img[src*="amh-logo-watermark"] {
-  opacity: var(--nc-wm-opacity) !important;
-  filter: brightness(var(--nc-wm-brightness)) contrast(var(--nc-wm-contrast)) saturate(var(--nc-wm-saturate)) !important;
 }
 /* ১২. Neon Crystal Dark থিমে লাল চিহ্নিত বাটন/বক্স (দ্রুত বয়স নির্বাচন) এবং ডান পাশের নেভিগেশন বারের টেক্সট সাদা করা */
 
