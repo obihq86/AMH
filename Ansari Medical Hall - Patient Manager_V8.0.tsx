@@ -2525,7 +2525,7 @@ export default function App({ cloudSyncEnabled = true } = {}) {
       cells.push({ date: new Date(year, month, i), inMonth: true });
     }
     let nextDay = 1;
-    while (cells.length < 42) {
+    while (cells.length % 7 !== 0) {
       cells.push({ date: new Date(year, month + 1, nextDay++), inMonth: false });
     }
 
