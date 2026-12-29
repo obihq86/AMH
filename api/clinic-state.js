@@ -13,37 +13,31 @@ function jsonResponse(status, data, extraHeaders = {}) {
   });
 }
 
-function getServerConfig(env) {
-  const baseUrl = String(env?.SUPABASE_URL || '').trim().replace(/\/+$/, '');
-  const serviceKey = String(env?.SUPABASE_SERVICE_ROLE_KEY || '').trim();
-
-  if (!baseUrl || !serviceKey) {
-    throw new Error('Missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY in environment variables.');
-  }
-  if (!/^https:\/\/[^/]+$/i.test(baseUrl)) {
-    throw new Error('SUPABASE_URL must be an HTTPS project URL.');
-  }
-
-  return { baseUrl, serviceKey };
+function getD1Binding(env) {
+  // Cloudflare Pages -> Settings -> Functions -> Bindings-এ D1 নাম 'DB' (বা 'CLINIC_DB') রাখুন
+  return env?.DB || env?.CLINIC_DB || env?.D1_DB || null;
 }
 
-async function callSupabase(config, path, init = {}) {
-  const response = await fetch(`${config.baseUrl}/rest/v1/${path}`, {
-    ...init,
-    headers: {
-      apikey: config.serviceKey,
-      Authorization: `Bearer ${config.serviceKey}`,
-      'Content-Type': 'application/json',
-      ...(init.headers || {}),
-    },
-  });
+async function ensureD1Table(db) {
+  await db
+    .prepare(
+      `CREATE TABLE IF NOT EXISTS clinic_sync_state (
+        room_id TEXT PRIMARY KEY,
+        payload TEXT NOT NULL,
+        updated_at INTEGER NOT NULL
+      )`
+    )
+    .run();
+}
 
-  if (!response.ok) {
-    const detail = await response.text();
-    throw new Error(`Supabase error (${response.status}): ${detail}`);
+function parsePayload(raw) {
+  if (!raw) return null;
+  if (typeof raw === 'object') return raw;
+  try {
+    return JSON.parse(raw);
+  } catch {
+    return null;
   }
-
-  return response;
 }
 
 export async function onRequest(context) {
@@ -65,7 +59,16 @@ export async function onRequest(context) {
   }
 
   try {
-    const config = getServerConfig(env);
+    const db = getD1Binding(env);
+    if (!db) {
+      return jsonResponse(503, {
+        error: 'Cloudflare D1 binding (DB) পাওয়া যায়নি।',
+        detail: 'Pages Settings -> Functions -> Bindings-এ D1 database-কে DB নামে bind করুন।',
+      });
+    }
+
+    await ensureD1Table(db);
+
     const contentLength = Number(request.headers.get('content-length') || 0);
     if (contentLength > 4_000_000) {
       return jsonResponse(413, { error: 'Clinic state is too large to save.' });
@@ -82,17 +85,13 @@ export async function onRequest(context) {
       const isCheckOnly = url.searchParams.get('checkOnly') === 'true';
       const clientUpdatedAt = Number(url.searchParams.get('clientUpdatedAt') || 0);
 
-      // clientUpdatedAt থাকলে আগে শুধু updated_at চেক করে পরিবর্তন না থাকলে payload আনবে না
       if (!isCheckOnly && clientUpdatedAt > 0) {
-        const metaQuery = new URLSearchParams({
-          select: 'updated_at',
-          room_id: `eq.${roomId}`,
-          limit: '1',
-        });
-        const metaRes = await callSupabase(config, `clinic_sync_state?${metaQuery.toString()}`);
-        const metaRows = await metaRes.json();
-        const serverUpdatedAt = Number(Array.isArray(metaRows) ? metaRows[0]?.updated_at : 0) || 0;
+        const metaRow = await db
+          .prepare('SELECT updated_at FROM clinic_sync_state WHERE room_id = ? LIMIT 1')
+          .bind(roomId)
+          .first();
 
+        const serverUpdatedAt = Number(metaRow?.updated_at) || 0;
         if (serverUpdatedAt <= clientUpdatedAt) {
           return jsonResponse(200, {
             payload: null,
@@ -102,15 +101,15 @@ export async function onRequest(context) {
         }
       }
 
-      const query = new URLSearchParams({
-        select: isCheckOnly ? 'updated_at' : 'payload,updated_at',
-        room_id: `eq.${roomId}`,
-        limit: '1',
-      });
+      const row = await db
+        .prepare(
+          isCheckOnly
+            ? 'SELECT updated_at FROM clinic_sync_state WHERE room_id = ? LIMIT 1'
+            : 'SELECT payload, updated_at FROM clinic_sync_state WHERE room_id = ? LIMIT 1'
+        )
+        .bind(roomId)
+        .first();
 
-      const response = await callSupabase(config, `clinic_sync_state?${query.toString()}`);
-      const rows = await response.json();
-      const row = Array.isArray(rows) ? rows[0] : null;
       const serverUpdatedAt = Number(row?.updated_at) || 0;
 
       if (isCheckOnly) {
@@ -122,7 +121,7 @@ export async function onRequest(context) {
       }
 
       return jsonResponse(200, {
-        payload: row?.payload ?? null,
+        payload: parsePayload(row?.payload),
         updatedAt: serverUpdatedAt,
         unchanged: false,
       });
@@ -154,16 +153,12 @@ export async function onRequest(context) {
 
     const updatedAt = Number(payload.updatedAt) || Date.now();
 
-    const existingRes = await callSupabase(
-      config,
-      `clinic_sync_state?${new URLSearchParams({
-        select: 'updated_at',
-        room_id: `eq.${roomId}`,
-        limit: '1',
-      }).toString()}`
-    );
-    const existingRows = await existingRes.json();
-    const currentDbUpdatedAt = Number(Array.isArray(existingRows) ? existingRows[0]?.updated_at : 0) || 0;
+    const existingRow = await db
+      .prepare('SELECT updated_at FROM clinic_sync_state WHERE room_id = ? LIMIT 1')
+      .bind(roomId)
+      .first();
+
+    const currentDbUpdatedAt = Number(existingRow?.updated_at) || 0;
 
     if (currentDbUpdatedAt > 0 && updatedAt <= currentDbUpdatedAt) {
       return jsonResponse(200, {
@@ -173,17 +168,16 @@ export async function onRequest(context) {
       });
     }
 
-    await callSupabase(config, 'clinic_sync_state?on_conflict=room_id', {
-      method: 'POST',
-      headers: {
-        Prefer: 'resolution=merge-duplicates,return=minimal',
-      },
-      body: JSON.stringify({
-        room_id: roomId,
-        payload,
-        updated_at: updatedAt,
-      }),
-    });
+    await db
+      .prepare(
+        `INSERT INTO clinic_sync_state (room_id, payload, updated_at)
+         VALUES (?1, ?2, ?3)
+         ON CONFLICT(room_id) DO UPDATE SET
+           payload = excluded.payload,
+           updated_at = excluded.updated_at`
+      )
+      .bind(roomId, serializedPayload, updatedAt)
+      .run();
 
     return jsonResponse(200, { saved: true, updatedAt });
   } catch (error) {
