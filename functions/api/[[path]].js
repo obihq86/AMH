@@ -108,16 +108,16 @@ function getD1Binding(env) {
   return env?.DB || env?.CLINIC_DB || env?.D1_DB || null;
 }
 
-async function ensureD1Table(db) {
-  await db
-    .prepare(
-      `CREATE TABLE IF NOT EXISTS clinic_sync_state (
-        room_id TEXT PRIMARY KEY,
-        payload TEXT NOT NULL,
-        updated_at INTEGER NOT NULL
-      )`
-    )
-    .run();
+function parseUpdatedAt(value) {
+  if (typeof value === 'number') return Number.isFinite(value) ? value : 0;
+  if (typeof value === 'string') {
+    const trimmed = value.trim();
+    if (!trimmed) return 0;
+    if (/^\d+$/.test(trimmed)) return Number(trimmed);
+    const parsed = Date.parse(trimmed);
+    return Number.isNaN(parsed) ? 0 : parsed;
+  }
+  return 0;
 }
 
 function parsePayload(raw) {
@@ -128,6 +128,18 @@ function parsePayload(raw) {
   } catch {
     return null;
   }
+}
+
+async function ensureD1Table(db) {
+  await db
+    .prepare(
+      `CREATE TABLE IF NOT EXISTS clinic_sync_state (
+        room_id TEXT PRIMARY KEY,
+        state_json TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      )`
+    )
+    .run();
 }
 
 function getAuthConfig(env) {
@@ -180,7 +192,7 @@ async function handleClinicStateGet(url, db) {
       .prepare('SELECT updated_at FROM clinic_sync_state WHERE room_id = ? LIMIT 1')
       .bind(roomId)
       .first();
-    const serverUpdatedAt = Number(metaRow?.updated_at) || 0;
+    const serverUpdatedAt = parseUpdatedAt(metaRow?.updated_at);
     if (serverUpdatedAt <= clientUpdatedAt) {
       return json({
         payload: null,
@@ -194,14 +206,14 @@ async function handleClinicStateGet(url, db) {
     .prepare(
       isCheckOnly
         ? 'SELECT updated_at FROM clinic_sync_state WHERE room_id = ? LIMIT 1'
-        : 'SELECT payload, updated_at FROM clinic_sync_state WHERE room_id = ? LIMIT 1'
+        : 'SELECT state_json, updated_at FROM clinic_sync_state WHERE room_id = ? LIMIT 1'
     )
     .bind(roomId)
     .first();
 
-  const serverUpdatedAt = Number(row?.updated_at) || 0;
+  const serverUpdatedAt = parseUpdatedAt(row?.updated_at);
   return json({
-    payload: isCheckOnly ? null : parsePayload(row?.payload),
+    payload: isCheckOnly ? null : parsePayload(row?.state_json),
     updatedAt: serverUpdatedAt,
     unchanged: false,
   });
@@ -228,13 +240,13 @@ async function handleClinicStatePut(request, db) {
     return json({ error: 'Clinic state is too large to save.' }, 413);
   }
 
-  const updatedAt = Number(payload.updatedAt) || Date.now();
+  const updatedAt = parseUpdatedAt(payload.updatedAt) || Date.now();
 
   const existingRow = await db
     .prepare('SELECT updated_at FROM clinic_sync_state WHERE room_id = ? LIMIT 1')
     .bind(roomId)
     .first();
-  const existingUpdatedAt = Number(existingRow?.updated_at) || 0;
+  const existingUpdatedAt = parseUpdatedAt(existingRow?.updated_at);
 
   if (existingUpdatedAt > updatedAt) {
     return json({ saved: false, reason: 'Stale data', updatedAt: existingUpdatedAt }, 200);
@@ -242,13 +254,13 @@ async function handleClinicStatePut(request, db) {
 
   await db
     .prepare(
-      `INSERT INTO clinic_sync_state (room_id, payload, updated_at)
+      `INSERT INTO clinic_sync_state (room_id, state_json, updated_at)
        VALUES (?1, ?2, ?3)
        ON CONFLICT(room_id) DO UPDATE SET
-         payload = excluded.payload,
+         state_json = excluded.state_json,
          updated_at = excluded.updated_at`
     )
-    .bind(roomId, serialized, updatedAt)
+    .bind(roomId, serialized, String(updatedAt))
     .run();
 
   return json({ saved: true, updatedAt });
