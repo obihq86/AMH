@@ -12,7 +12,6 @@ const json = (data, status = 200, extraHeaders = {}) => new Response(JSON.string
   },
 });
 
-// Constant-time string comparison over UTF-8 bytes (no node:crypto needed)
 function timingSafeEqualString(left, right) {
   const encoder = new TextEncoder();
   const a = encoder.encode(String(left ?? ''));
@@ -52,9 +51,6 @@ async function signature(value, secret) {
   return await hmacSha256Base64Url(secret, value);
 }
 
-// scrypt is unavailable on a plain Cloudflare Pages runtime. We verify the stored
-// hash only when the platform exposes a synchronous scrypt (nodejs_compat); otherwise
-// we refuse the login cleanly instead of throwing an uncaught exception.
 async function verifyPin(pin, encodedHash) {
   if (!encodedHash || typeof encodedHash !== 'string') return false;
   const [algorithm, salt, expected] = encodedHash.split('$');
@@ -93,6 +89,7 @@ function parseCookies(header = '') {
 }
 
 async function hasValidSession(request, secret) {
+  if (!secret) return false;
   const token = parseCookies(request.headers.get('cookie') || '')[SESSION_COOKIE];
   if (!token) return false;
   const [payload, suppliedSignature] = token.split('.');
@@ -107,89 +104,110 @@ async function hasValidSession(request, secret) {
   }
 }
 
-function getServerConfig(env) {
-  const baseUrl = String(env?.SUPABASE_URL || '').trim().replace(/\/+$/, '');
-  const serviceKey = String(env?.SUPABASE_SERVICE_ROLE_KEY || '').trim();
-  const sessionSecret = String(env?.SUPABASE_SESSION_SECRET || '').trim();
-  const pinHash = String(env?.SUPABASE_PIN_HASH || '').trim();
-  return { baseUrl, serviceKey, sessionSecret, pinHash };
+function getD1Binding(env) {
+  return env?.DB || env?.CLINIC_DB || env?.D1_DB || null;
 }
 
-function supabaseHeaders(config, extra = {}) {
-  return {
-    apikey: config.serviceKey,
-    Authorization: `Bearer ${config.serviceKey}`,
-    'Content-Type': 'application/json',
-    ...extra,
-  };
+async function ensureD1Table(db) {
+  await db
+    .prepare(
+      `CREATE TABLE IF NOT EXISTS clinic_sync_state (
+        room_id TEXT PRIMARY KEY,
+        payload TEXT NOT NULL,
+        updated_at INTEGER NOT NULL
+      )`
+    )
+    .run();
 }
 
-async function fetchExistingUpdatedAt(config, roomId) {
-  const query = new URLSearchParams({ select: 'updated_at', room_id: `eq.${roomId}`, limit: '1' });
-  const response = await fetch(`${config.baseUrl}/rest/v1/clinic_sync_state?${query.toString()}`, {
-    headers: supabaseHeaders(config),
-  });
-  if (!response.ok) {
-    throw new Error(`Supabase read failed (${response.status}): ${await response.text()}`);
+function parsePayload(raw) {
+  if (!raw) return null;
+  if (typeof raw === 'object') return raw;
+  try {
+    return JSON.parse(raw);
+  } catch {
+    return null;
   }
-  const rows = await response.json();
-  const row = Array.isArray(rows) ? rows[0] : null;
-  return Number(row?.updated_at) || 0;
 }
 
-async function handleAuth(request, config) {
+function getAuthConfig(env) {
+  const sessionSecret = String(env?.SUPABASE_SESSION_SECRET || env?.SESSION_SECRET || '').trim();
+  const pinHash = String(env?.SUPABASE_PIN_HASH || env?.PIN_HASH || '').trim();
+  return { sessionSecret, pinHash };
+}
+
+async function handleAuth(request, authConfig) {
   if (request.method === 'DELETE') {
     return json({ authenticated: false }, 200, {
       'Set-Cookie': `${SESSION_COOKIE}=; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=0`,
     });
   }
   if (request.method === 'GET') {
-    return json({ authenticated: await hasValidSession(request, config.sessionSecret) });
+    return json({ authenticated: await hasValidSession(request, authConfig.sessionSecret) });
+  }
+
+  if (!authConfig.sessionSecret) {
+    return json({ error: 'Missing env SESSION_SECRET' }, 500);
   }
 
   const body = await request.json().catch(() => null);
   if (!body || typeof body !== 'object') {
     return json({ error: 'Invalid request body.' }, 400);
   }
-  if (!await verifyPin(body.pin, config.pinHash)) {
+  if (!await verifyPin(body.pin, authConfig.pinHash)) {
     return json({ error: 'Invalid PIN' }, 401);
   }
 
   const exp = Math.floor(Date.now() / 1000) + SESSION_SECONDS;
   const payload = toBase64Url(new TextEncoder().encode(JSON.stringify({ exp })));
-  const token = `${payload}.${await signature(payload, config.sessionSecret)}`;
+  const token = `${payload}.${await signature(payload, authConfig.sessionSecret)}`;
   return json({ authenticated: true }, 200, {
     'Set-Cookie': `${SESSION_COOKIE}=${token}; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=${SESSION_SECONDS}`,
   });
 }
 
-async function handleClinicStateGet(url, config) {
+async function handleClinicStateGet(url, db) {
   const roomId = url.searchParams.get('roomId');
   if (!ROOM_ID_RE.test(roomId || '')) {
     return json({ error: 'Invalid room identifier.' }, 400);
   }
-  const isCheckOnly = url.searchParams.get('checkOnly') === 'true';
-  const query = new URLSearchParams({
-    select: isCheckOnly ? 'updated_at' : 'payload,updated_at',
-    room_id: `eq.${roomId}`,
-    limit: '1',
-  });
 
-  const response = await fetch(`${config.baseUrl}/rest/v1/clinic_sync_state?${query.toString()}`, {
-    headers: supabaseHeaders(config),
-  });
-  if (!response.ok) {
-    throw new Error(`Supabase read failed (${response.status}): ${await response.text()}`);
+  const isCheckOnly = url.searchParams.get('checkOnly') === 'true';
+  const clientUpdatedAt = Number(url.searchParams.get('clientUpdatedAt') || 0);
+
+  if (!isCheckOnly && clientUpdatedAt > 0) {
+    const metaRow = await db
+      .prepare('SELECT updated_at FROM clinic_sync_state WHERE room_id = ? LIMIT 1')
+      .bind(roomId)
+      .first();
+    const serverUpdatedAt = Number(metaRow?.updated_at) || 0;
+    if (serverUpdatedAt <= clientUpdatedAt) {
+      return json({
+        payload: null,
+        updatedAt: serverUpdatedAt,
+        unchanged: true,
+      });
+    }
   }
-  const rows = await response.json();
-  const row = Array.isArray(rows) ? rows[0] : null;
+
+  const row = await db
+    .prepare(
+      isCheckOnly
+        ? 'SELECT updated_at FROM clinic_sync_state WHERE room_id = ? LIMIT 1'
+        : 'SELECT payload, updated_at FROM clinic_sync_state WHERE room_id = ? LIMIT 1'
+    )
+    .bind(roomId)
+    .first();
+
+  const serverUpdatedAt = Number(row?.updated_at) || 0;
   return json({
-    payload: isCheckOnly ? null : (row?.payload ?? null),
-    updatedAt: Number(row?.updated_at) || 0,
+    payload: isCheckOnly ? null : parsePayload(row?.payload),
+    updatedAt: serverUpdatedAt,
+    unchanged: false,
   });
 }
 
-async function handleClinicStatePut(request, config) {
+async function handleClinicStatePut(request, db) {
   const body = await request.json().catch(() => null);
   if (!body || typeof body !== 'object') {
     return json({ error: 'Invalid JSON body.' }, 400);
@@ -212,26 +230,26 @@ async function handleClinicStatePut(request, config) {
 
   const updatedAt = Number(payload.updatedAt) || Date.now();
 
-  const existingUpdatedAt = await fetchExistingUpdatedAt(config, roomId);
+  const existingRow = await db
+    .prepare('SELECT updated_at FROM clinic_sync_state WHERE room_id = ? LIMIT 1')
+    .bind(roomId)
+    .first();
+  const existingUpdatedAt = Number(existingRow?.updated_at) || 0;
+
   if (existingUpdatedAt > updatedAt) {
-    return json({ saved: false, reason: 'Stale data' }, 200);
+    return json({ saved: false, reason: 'Stale data', updatedAt: existingUpdatedAt }, 200);
   }
 
-  const upsertRes = await fetch(`${config.baseUrl}/rest/v1/clinic_sync_state?on_conflict=room_id`, {
-    method: 'POST',
-    headers: supabaseHeaders(config, {
-      Prefer: 'resolution=merge-duplicates,return=minimal',
-    }),
-    body: JSON.stringify({ room_id: roomId, payload, updated_at: updatedAt }),
-  });
-
-  if (!upsertRes.ok) {
-    return json({
-      error: 'Supabase upsert failed',
-      status: upsertRes.status,
-      details: await upsertRes.text(),
-    }, 502);
-  }
+  await db
+    .prepare(
+      `INSERT INTO clinic_sync_state (room_id, payload, updated_at)
+       VALUES (?1, ?2, ?3)
+       ON CONFLICT(room_id) DO UPDATE SET
+         payload = excluded.payload,
+         updated_at = excluded.updated_at`
+    )
+    .bind(roomId, serialized, updatedAt)
+    .run();
 
   return json({ saved: true, updatedAt });
 }
@@ -241,29 +259,32 @@ export const onRequest = async (context) => {
     const { request, env, params } = context;
     const route = params.path?.[0];
 
-    const config = getServerConfig(env);
-    if (!config.baseUrl) return json({ error: 'Missing env SUPABASE_URL' }, 500);
-    if (!config.serviceKey) return json({ error: 'Missing env SUPABASE_SERVICE_ROLE_KEY' }, 500);
-    if (!config.sessionSecret) return json({ error: 'Missing env SUPABASE_SESSION_SECRET' }, 500);
-    if (!/^https:\/\/[^/]+$/i.test(config.baseUrl)) {
-      return json({ error: 'SUPABASE_URL must be an HTTPS project URL.' }, 500);
-    }
-
     if (route === 'auth') {
       if (!['GET', 'POST', 'DELETE'].includes(request.method)) {
         return json({ error: 'Method not allowed' }, 405);
       }
-      return await handleAuth(request, config);
+      return await handleAuth(request, getAuthConfig(env));
     }
 
     if (route === 'clinic-state') {
       if (!['GET', 'PUT'].includes(request.method)) {
         return json({ error: 'Method not allowed' }, 405);
       }
-      if (request.method === 'GET') {
-        return await handleClinicStateGet(new URL(request.url), config);
+
+      const db = getD1Binding(env);
+      if (!db) {
+        return json({
+          error: 'Cloudflare D1 binding (DB) পাওয়া যায়নি।',
+          detail: 'Pages Settings -> Functions -> Bindings-এ D1 database-কে DB নামে bind করুন।',
+        }, 503);
       }
-      return await handleClinicStatePut(request, config);
+
+      await ensureD1Table(db);
+
+      if (request.method === 'GET') {
+        return await handleClinicStateGet(new URL(request.url), db);
+      }
+      return await handleClinicStatePut(request, db);
     }
 
     return json({ error: 'Not found' }, 404);
